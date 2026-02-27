@@ -1,0 +1,137 @@
+.ut-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ut-summary-header {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+
+  .summary-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    min-width: 150px;
+
+    .label { font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .value { font-size: 18px; font-weight: 700; color: #0f172a; }
+    .unit { font-size: 12px; color: #94a3b8; margin-left: 2px; }
+  }
+}
+
+.ut-table-wrapper {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  overflow: hidden;
+}
+
+table.ut-measure-table {
+  width: 100%;
+  table-layout: fixed; 
+  border-collapse: collapse;
+
+  th {
+    background: #f8fafc;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    padding: 8px 4px;
+    border-bottom: 1px solid #e2e8f0;
+    
+    &.text-left { text-align: left; padding-left: 10px; }
+    &.border-l { border-left: 1px solid #e2e8f0; }
+  }
+
+  // FIXED COLUMN SIZES
+  .col-idx { width: 35px; }
+  .col-feature { width: 15%; } // Allocated percentage
+  .col-tag { width: 25%; }     // Allocated percentage
+  
+  // DYNAMIC SIZING: Measurements take remaining space divided by count
+  .col-degree { 
+    width: calc(50% / var(--cols)); 
+    background: #fdfdfd;
+  }
+  
+  .col-actions { width: 85px; }
+
+  td {
+    padding: 2px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+
+    &.border-l { border-left: 1px solid #f1f5f9; }
+    &.relative-cell { position: relative; }
+  }
+}
+
+// Editable Header Input
+.header-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  text-align: center;
+  font-weight: 800;
+  color: #1e293b;
+  font-size: 12px;
+  text-transform: uppercase;
+  &:focus { outline: none; background: #fff; }
+}
+
+.ut-table-footer {
+  padding: 8px;
+  background: #f8fafc;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #e2e8f0;
+  button { font-size: 11px; height: 32px; }
+}
+
+.tiny-action-btn {
+  transform: scale(0.8);
+  margin: 0 -4px;
+}
+
+// Column Delete (X) on Hover
+.col-delete-btn {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  background: #ef4444;
+  color: white;
+  border-radius: 50%;
+  border: none;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+  display: none;
+  z-index: 10;
+}
+
+td.relative-cell:hover .col-delete-btn {
+  display: block;
+}
+
+// Minimal Highlight
+input.is-min {
+  background-color: #fef9c3 !important; // Light yellow
+  border: 1px solid #eab308 !important;
+  border-radius: 4px;
+}
+
+// STRIPPING MATERIAL OVERHEAD
+::ng-deep .compact-field {
+  width: 100% !important;
+  .mat-mdc-form-field-infix { padding: 4px 0 !important; min-height: 30px !important; }
+  .mat-mdc-text-field-wrapper { background-color: transparent !important; }
+  .mat-mdc-form-field-flex { align-items: center !important; min-height: 30px !important; }
+  .mat-mdc-form-field-subscript-wrapper { display: none; }
+  input.mat-mdc-input-element { font-size: 13px !important; }
+}

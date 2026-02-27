@@ -1,0 +1,74 @@
+<div class="main-container">
+  @if (loading) {
+    <div class="spinner-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  } @else {
+
+	<mat-card class="risk-matrix-card">
+	  <mat-card-header class="risk-matrix-header">
+	    <mat-card-title class="title">Parts Risk Matrix - ({{totalPartsCount}} Parts)</mat-card-title>
+	    
+	    <mat-card-actions class="header-actions">
+		    <button 
+		      mat-raised-button             color="primary" 
+		      aria-label="Create inspection plan for selected parts"
+		      (click)="createInspectionPlan()">
+		      
+		      <mat-icon>engineering</mat-icon>
+		      
+		      <span>Plan</span>
+		    </button>
+		</mat-card-actions>	 
+		     
+	  </mat-card-header>
+	  
+	  <mat-tab-group animationDuration="0ms">
+	  
+	    <mat-tab label="Economic Risk">
+			<risk-page
+			    type="Economic"
+				[riskData]="economicRiskData"
+				[futureRiskData]="futureEconomicRiskData" 
+		       	[selectedCells]="selectedInspectionCells"
+		       	[aggregatedRiskData] = "aggregatedRiskDataEconomic"
+		       	[aggregatedFutureRiskData] = "aggregatedFutureRiskDataEconomic"
+		       	[aggregatedCoFData] = "aggregatedCoFDataEconomic"
+		       	[aggregatedPoFData] = "aggregatedPoFData">
+			</risk-page>
+	    </mat-tab>
+	    
+	    <mat-tab label="Safety Risk">
+			<risk-page
+			    type="Safety"
+				[riskData]="safetyRiskData"
+				[futureRiskData]="futureSafetyRiskData" 
+		       	[selectedCells]="selectedInspectionCells"
+		       	[aggregatedRiskData] = "aggregatedRiskDataSafety"
+		       	[aggregatedFutureRiskData] = "aggregatedFutureRiskDataSafety"
+		       	[aggregatedCoFData] = "aggregatedCoFDataSafety"
+		       	[aggregatedPoFData] = "aggregatedPoFData">
+		       	
+			</risk-page>  		
+	    </mat-tab>
+	    
+	    <mat-tab label="Environment Risk">
+			<risk-page
+			    type="Environment"
+				[riskData]="environmentRiskData" 
+				[futureRiskData]="futureEnvironmentRiskData"
+		       	[selectedCells]="selectedInspectionCells"
+		       	[aggregatedRiskData] = "aggregatedRiskDataEnvironment"
+		       	[aggregatedFutureRiskData] = "aggregatedFutureRiskDataEnvironment"
+		       	[aggregatedCoFData] = "aggregatedCoFDataEnvironment"
+		       	[aggregatedPoFData] = "aggregatedPoFData">
+		       	
+			</risk-page>  		
+	    </mat-tab>
+	    
+	    
+	  </mat-tab-group>
+	
+	</mat-card>
+}
+</div>

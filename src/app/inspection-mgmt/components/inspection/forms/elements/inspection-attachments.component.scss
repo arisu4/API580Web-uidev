@@ -1,0 +1,86 @@
+.file-link {
+    cursor: pointer;
+    /* Optional: Add a hover effect for better feedback, e.g., underline */
+    text-decoration: none; 
+}
+
+.file-link:hover {
+    text-decoration: underline;
+    color: #3f51b5; /* Example: A Material primary color */
+}
+
+.header-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 1.5rem 0 1rem 0;
+  color: #374151;
+}
+
+.drop-zone {
+  border: 2px dashed #cbd5e1;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  background-color: #f8fafc;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &:hover {
+    background-color: #f1f5f9;
+    border-color: #64748b;
+  }
+
+  &.fileover {
+    background-color: #e2e8f0;
+    border-color: #3f51b5;
+    border-style: solid;
+  }
+}
+
+.upload-icon {
+  font-size: 48px;
+  height: 48px;
+  width: 48px;
+  color: #94a3b8;
+  margin-bottom: 12px;
+}
+
+.upload-text {
+  font-size: 1rem;
+  color: #475569;
+  margin: 0;
+
+  .browse-link {
+    color: #3f51b5;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+}
+
+.upload-subtext {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  margin-top: 8px;
+}
+
+.upload-queue {
+  margin-top: 1.5rem;
+  
+  .queue-title {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #64748b;
+    margin-bottom: 0.5rem;
+  }
+}
+
+.file-link {
+  cursor: pointer;
+  color: #3f51b5;
+  &:hover {
+    text-decoration: underline;
+  }
+}

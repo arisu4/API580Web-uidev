@@ -1,0 +1,196 @@
+<div class="asset-dashboard-container">
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading dashboard data...</p>
+  </div>
+
+  <div class="dashboard-content" *ngIf="!loading">
+    <!-- Asset Totals Cards -->
+    <div class="totals-section">
+      <h2 class="section-title">
+        <mat-icon>summarize</mat-icon>
+        Asset Summary
+      </h2>
+      <div class="totals-grid">
+        <mat-card class="metric-card">
+          <mat-card-content>
+            <mat-icon class="metric-icon">business</mat-icon>
+            <div class="metric-value">{{ assetTotals.totalFacilities }}</div>
+            <div class="metric-label">Facilities</div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+          <mat-card-content>
+            <mat-icon class="metric-icon">account_tree</mat-icon>
+            <div class="metric-value">{{ assetTotals.totalSystems }}</div>
+            <div class="metric-label">Systems</div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+          <mat-card-content>
+            <mat-icon class="metric-icon">precision_manufacturing</mat-icon>
+            <div class="metric-value">{{ assetTotals.totalEquipments }}</div>
+            <div class="metric-label">Equipments</div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+          <mat-card-content>
+            <mat-icon class="metric-icon">loop</mat-icon>
+            <div class="metric-value">{{ assetTotals.totalCorrosionLoops }}</div>
+            <div class="metric-label">Corrosion Loops</div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+          <mat-card-content>
+            <mat-icon class="metric-icon">local_offer</mat-icon>
+            <div class="metric-value">{{ assetTotals.totalTags }}</div>
+            <div class="metric-label">Tags</div>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="metric-card">
+          <mat-card-content>
+            <mat-icon class="metric-icon">extension</mat-icon>
+            <div class="metric-value">{{ assetTotals.totalParts }}</div>
+            <div class="metric-label">Parts</div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- Facility-wise Distribution Card -->
+    <div class="distribution-section">
+      <h2 class="section-title">
+        <mat-icon>business</mat-icon>
+        Facility-wise Distribution
+      </h2>
+      <div class="distribution-grid">
+        <mat-card class="distribution-card">
+          <mat-card-content>
+            <table mat-table [dataSource]="facilityDistribution" class="distribution-table">
+              <ng-container matColumnDef="facilityName">
+                <th mat-header-cell *matHeaderCellDef>Facility Name</th>
+                <td mat-cell *matCellDef="let element">{{ element.facilityName }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="systems">
+                <th mat-header-cell *matHeaderCellDef>Systems</th>
+                <td mat-cell *matCellDef="let element">{{ element.systems }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="equipments">
+                <th mat-header-cell *matHeaderCellDef>Equipments</th>
+                <td mat-cell *matCellDef="let element">{{ element.equipments }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="corrosionLoops">
+                <th mat-header-cell *matHeaderCellDef>Corrosion Loops</th>
+                <td mat-cell *matCellDef="let element">{{ element.corrosionLoops }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="tags">
+                <th mat-header-cell *matHeaderCellDef>Tags</th>
+                <td mat-cell *matCellDef="let element">{{ element.tags }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="parts">
+                <th mat-header-cell *matHeaderCellDef>Parts</th>
+                <td mat-cell *matCellDef="let element">{{ element.parts }}</td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+            </table>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="chart-card">
+          <mat-card-content>
+            <highcharts-chart
+              [Highcharts]="Highcharts"
+              [options]="partsChartOptions"
+              style="width: 100%; display: block;">
+            </highcharts-chart>
+            <p class="chart-hint"><mat-icon>info</mat-icon> Click on a facility to filter process units</p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+
+    <!-- Process Unit Distribution Section -->
+    <div class="distribution-section">
+      <h2 class="section-title">
+        <mat-icon>account_tree</mat-icon>
+        Process Unit Distribution
+        <span *ngIf="selectedFacilityName" class="filter-badge">
+          <mat-icon>filter_alt</mat-icon>
+          {{ selectedFacilityName }}
+          <button mat-icon-button (click)="clearFacilityFilter()" matTooltip="Clear filter">
+            <mat-icon>close</mat-icon>
+          </button>
+        </span>
+      </h2>
+      <div class="distribution-grid">
+        <mat-card class="distribution-card">
+          <mat-card-content>
+            <table mat-table [dataSource]="filteredProcessUnitDistribution" class="distribution-table">
+              <ng-container matColumnDef="facilityName">
+                <th mat-header-cell *matHeaderCellDef>Facility Name</th>
+                <td mat-cell *matCellDef="let element">{{ element.facilityName }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="unitName">
+                <th mat-header-cell *matHeaderCellDef>Process Unit</th>
+                <td mat-cell *matCellDef="let element">{{ element.unitName }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="equipments">
+                <th mat-header-cell *matHeaderCellDef>Equipments</th>
+                <td mat-cell *matCellDef="let element">{{ element.equipments }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="corrosionLoops">
+                <th mat-header-cell *matHeaderCellDef>Corrosion Loops</th>
+                <td mat-cell *matCellDef="let element">{{ element.corrosionLoops }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="tags">
+                <th mat-header-cell *matHeaderCellDef>Tags</th>
+                <td mat-cell *matCellDef="let element">{{ element.tags }}</td>
+              </ng-container>
+
+              <ng-container matColumnDef="parts">
+                <th mat-header-cell *matHeaderCellDef>Parts</th>
+                <td mat-cell *matCellDef="let element">{{ element.parts }}</td>
+              </ng-container>
+
+              <tr mat-header-row *matHeaderRowDef="processUnitColumns"></tr>
+              <tr mat-row *matRowDef="let row; columns: processUnitColumns;"></tr>
+            </table>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="chart-card">
+          <mat-card-content>
+            <highcharts-chart
+              *ngIf="processUnitsChartOptions.series"
+              [Highcharts]="Highcharts"
+              [options]="processUnitsChartOptions"
+              style="width: 100%; display: block;">
+            </highcharts-chart>
+            <div *ngIf="!processUnitsChartOptions.series" class="no-data">
+              <mat-icon>info</mat-icon>
+              <p>No process units to display</p>
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>

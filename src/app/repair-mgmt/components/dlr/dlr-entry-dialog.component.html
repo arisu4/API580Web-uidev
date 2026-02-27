@@ -1,0 +1,101 @@
+<div class="p-4 bg-white rounded-lg shadow-xl max-w-lg mx-auto">
+  <h2 mat-dialog-title class="text-2xl font-semibold text-gray-800 border-b pb-2 mb-4 flex items-center">
+    <mat-icon color="primary" class="mr-2">build</mat-icon> {{ isEditMode ? 'Edit DLR Record' : 'New DLR Record' }}
+    <button mat-icon-button mat-dialog-close class="close-button" aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </h2>
+
+  <form [formGroup]="dlrForm" (ngSubmit)="onSave()" class="grid grid-cols-1 md:grid-cols-2 gap-4" autocomplete="off">
+    <mat-dialog-content class="col-span-full grid grid-cols-1 md:grid-cols-2 gap-4">
+    
+      <mat-form-field appearance="outline" class="col-span-1">
+		  <mat-label>DLR Number</mat-label>
+		  <input matInput 
+		         type="text" 
+		         formControlName="dlrNumber" 
+		         [readonly]="isEditMode"
+		         placeholder="e.g. DLR150">
+		  
+		  @if (dlrForm.get('dlrNumber')?.hasError('required')) {
+		    <mat-error>DLR Number is required.</mat-error>
+		  }
+	  </mat-form-field>
+
+   	  @if(!isEditMode) {
+	      <mat-form-field appearance="outline" class="col-span-1">
+	        <mat-label>Part ID (Type Ahead)</mat-label>
+	        <input 
+	          type="text"
+	          placeholder="Search by ID or Name"
+	          matInput 
+	          formControlName="partId" 
+	          [matAutocomplete]="partAuto" 
+	          required>
+	        
+	        <mat-autocomplete #partAuto="matAutocomplete" [displayWith]="displayPart">
+	          @for (part of (filteredParts$ | async); track part.partId) {
+	            <mat-option [value]="part.partId">
+	              {{ part.partId }} - {{ part.partName }}
+	            </mat-option>
+	          }
+	        </mat-autocomplete>
+	
+	        @if (dlrForm.get('partId')?.hasError('required')) {
+	          <mat-error>Part ID is required.</mat-error>
+	        }
+	      </mat-form-field>
+      }
+
+      <mat-form-field appearance="outline" class="col-span-1">
+        <mat-label>Part Name (Read-Only)</mat-label>
+        <input matInput formControlName="partName" readonly>
+        @if (dlrForm.get('partName')?.hasError('required')) {
+          <mat-error>Part Name is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="col-span-1">
+        <mat-label>Repair Date</mat-label>
+        <input matInput [matDatepicker]="repairPicker" formControlName="repairDate" required>
+        <mat-datepicker-toggle matSuffix [for]="repairPicker"></mat-datepicker-toggle>
+        <mat-datepicker #repairPicker></mat-datepicker>
+        @if (dlrForm.get('repairDate')?.hasError('required')) {
+          <mat-error>Repair Date is required.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="col-span-1">
+        <mat-label>Defined Life (Years)</mat-label>
+        <input matInput type="number" formControlName="definedLifeYears" required min="1" max="50">
+        @if (dlrForm.get('definedLifeYears')?.hasError('required')) {
+          <mat-error>Life is required.</mat-error>
+        } @else if (dlrForm.get('definedLifeYears')?.hasError('min') || dlrForm.get('definedLifeYears')?.hasError('max')) {
+          <mat-error>Value must be between 1 and 50.</mat-error>
+        }
+      </mat-form-field>
+
+		<mat-form-field appearance="outline" class="col-span-full">
+		  <mat-label>Repair Method / Procedure</mat-label>
+		  <mat-select formControlName="repairMethod" required>
+		    @for (method of repairMethods; track method) {
+		      <mat-option [value]="method">{{ method }}</mat-option>
+		    }
+		  </mat-select>
+		  @if (dlrForm.get('repairMethod')?.hasError('required')) {
+		    <mat-error>Repair Method is required.</mat-error>
+		  }
+		</mat-form-field>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="col-span-full border-t pt-4 mt-2">
+      <button mat-flat-button [mat-dialog-close]="false" class="mr-2">
+        <mat-icon>cancel</mat-icon> Cancel
+      </button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="dlrForm.invalid">
+        <mat-icon>save</mat-icon> {{ isEditMode ? 'Update' : 'Create' }} DLR
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

@@ -1,0 +1,212 @@
+<!-- Ma      <mat-form-field appearance="outline" class="data-type-select">
+        <mat-label>Master Table</mat-label>
+        <mat-select [(value)]="selectedDataType" (selectionChange)="onDataTypeChange()">
+          <mat-option *ngFor="let dataType of masterDataTypes" [value]="dataType.id">
+            {{ dataType.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field> Management Page -->
+<div class="master-data-container">
+  
+  <!-- Search Container -->
+  <div class="search-container">
+    <div class="search-controls">
+      <!-- Data Type Dropdown -->
+      <mat-form-field appearance="outline" class="data-type-select">
+        <mat-label>Master Table</mat-label>
+        <mat-select [(value)]="selectedDataType" (selectionChange)="onDataTypeChange()">
+          <mat-option *ngFor="let dataType of masterDataTypes" [value]="dataType.id">
+            {{ dataType.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <!-- Search Input -->
+      <mat-form-field appearance="outline" class="search-input">
+        <mat-label>Search master data</mat-label>
+        <input 
+          matInput 
+          placeholder="Search by code, name, or description" 
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="onSearch()"
+          (input)="onSearch()"
+          autocomplete="off">
+        <mat-icon 
+          matSuffix 
+          class="search-icon" 
+          (click)="onSearch()"
+          matTooltip="Search">search</mat-icon>
+        <mat-icon 
+          matSuffix 
+          class="clear-icon" 
+          *ngIf="searchTerm" 
+          (click)="searchTerm = ''; onSearch()" 
+          matTooltip="Clear search">clear</mat-icon>
+      </mat-form-field>
+    </div>
+    
+    <div class="action-controls">
+      <!-- Add Button -->
+      <button 
+        *ngIf="canCreate()"
+        mat-icon-button 
+        matTooltip="Add Master Data"
+        (click)="openCreateDialog()"
+        [disabled]="loading"
+        class="add-button">
+        <!-- <mat-icon>add</mat-icon> -->
+          <!-- <mat-icon>add_circle</mat-icon> -->
+            <mat-icon class="custom-add-icon">add_circle</mat-icon>
+      </button>
+      
+      <!-- Import Button -->
+      <button 
+        *ngIf="canCreate()"
+        mat-icon-button 
+        matTooltip="Import Master Data (XLSX)"
+        (click)="openImportDialog()"
+        [disabled]="importing"
+        class="upload-button">
+        <mat-icon *ngIf="!importing">upload</mat-icon>
+        <mat-icon *ngIf="importing" class="rotating">hourglass_empty</mat-icon>
+      </button>
+      
+      <!-- Export Button -->
+      <button 
+        mat-icon-button 
+        matTooltip="Export All Master Data (XLSX)"
+        (click)="exportData()"
+        [disabled]="loading"
+        class="export-button">
+        <mat-icon *ngIf="!loading">download</mat-icon>
+        <mat-icon *ngIf="loading" class="rotating">hourglass_empty</mat-icon>
+      </button>
+      
+      <!-- Refresh Button -->
+      <button 
+        mat-icon-button 
+        matTooltip="Refresh data"
+        (click)="loadMasterData()"
+        [disabled]="loading"
+        class="refresh-button">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div class="loading-container" *ngIf="loading">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p>Loading master data...</p>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-container" *ngIf="!loading">
+    <table mat-table [dataSource]="filteredData" class="master-data-table" *ngIf="filteredData.length > 0">
+      
+      <!-- Dynamic Columns -->
+      <ng-container *ngFor="let column of currentTableConfig?.columns" [matColumnDef]="column.key">
+        <th mat-header-cell *matHeaderCellDef class="header-cell">{{ column.label }}</th>
+        <td mat-cell *matCellDef="let element" class="data-cell">
+          <ng-container [ngSwitch]="column.type">
+            <!-- String columns -->
+            <span *ngSwitchCase="'string'" 
+                  [ngClass]="{'code-badge': column.key.toLowerCase().includes('code'), 'name-text': column.key.toLowerCase().includes('name'), 'description-text': column.key.toLowerCase().includes('description')}"
+                  [title]="getColumnValue(element, column.key)">
+              {{ getColumnValue(element, column.key) }}
+            </span>
+            <!-- Boolean columns -->
+            <span *ngSwitchCase="'boolean'" 
+                  class="status-badge" 
+                  [ngClass]="getStatusClass(element[column.key])">
+              <mat-icon class="status-icon">{{ element[column.key] ? 'check_circle' : 'cancel' }}</mat-icon>
+              {{ getColumnValue(element, column.key) }}
+            </span>
+            <!-- Date columns -->
+            <span *ngSwitchCase="'date'" class="date-text">
+              {{ getColumnValue(element, column.key) }}
+            </span>
+            <!-- Number columns -->
+            <span *ngSwitchCase="'number'">
+              {{ getColumnValue(element, column.key) }}
+            </span>
+            <!-- Default -->
+            <span *ngSwitchDefault>
+              {{ getColumnValue(element, column.key) }}
+            </span>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef class="header-cell actions-header">Actions</th>
+        <td mat-cell *matCellDef="let element" class="data-cell actions-cell">
+          <button 
+            mat-icon-button 
+            [matMenuTriggerFor]="actionMenu"
+            matTooltip="More actions"
+            class="action-menu-trigger">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          
+          <mat-menu #actionMenu="matMenu" class="action-menu">
+            <button mat-menu-item (click)="onView(element)">
+              <mat-icon>visibility</mat-icon>
+              <span>View Details</span>
+            </button>
+            <button *ngIf="canUpdate()" mat-menu-item (click)="onEdit(element)">
+              <mat-icon>edit</mat-icon>
+              <span>Edit</span>
+            </button>
+            <mat-divider *ngIf="canUpdate() || canDelete()"></mat-divider>
+            <button *ngIf="canDelete()" mat-menu-item (click)="onDelete(element)" class="delete-action">
+              <mat-icon>delete</mat-icon>
+              <span>Delete</span>
+            </button>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="data-row"></tr>
+    </table>
+
+    <!-- No Data State -->
+    <div class="no-data-container" *ngIf="filteredData.length === 0">
+      <div class="no-data-content">
+        <mat-icon class="no-data-icon">{{ getNoDataIcon() }}</mat-icon>
+        <h3>{{ getNoDataMessage() }}</h3>
+        <p *ngIf="!searchTerm">Start by using the search to find specific master data entries.</p>
+        <p *ngIf="searchTerm">Try adjusting your search terms to see more results.</p>
+        <div class="no-data-actions">
+          <!-- <button 
+            *ngIf="!searchTerm && canCreate()"
+            mat-raised-button 
+            color="primary" 
+            (click)="openCreateDialog()">
+            <mat-icon>add</mat-icon>
+            Add Master Data
+          </button> -->
+          <button 
+            *ngIf="!searchTerm && canCreate()"
+            mat-raised-button 
+            (click)="openCreateDialog()"
+              class="create-first-button"
+            >
+            <mat-icon>add</mat-icon>
+            Add Master Data
+          </button>
+          <button 
+            mat-button 
+            (click)="searchTerm = ''; onSearch()"
+            *ngIf="searchTerm">
+            <mat-icon>clear</mat-icon>
+            Clear Search
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

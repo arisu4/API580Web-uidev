@@ -1,0 +1,118 @@
+@if (inspectionForm && thicknessReadings) {
+  <div [formGroup]="inspectionForm" class="rt-container">
+    
+    <div class="rt-summary-header">
+      <div class="summary-card">
+        <span class="label">Max Wall Loss</span>
+        <span class="value" [class.critical]="maxWallLoss??0 > 50">
+          {{ maxWallLoss | number:'1.0-0' }}%
+        </span>
+      </div>
+      <div class="summary-card">
+        <span class="label">Avg. Remaining</span>
+        <span class="value blue">
+          {{ avgRemainingWall !== null ? (avgRemainingWall | number:'1.2-2') : '---' }} mm
+        </span>
+      </div>
+    </div>
+
+    <div class="rt-table-wrapper">
+      <table class="rt-profile-table">
+        <thead>
+          <tr>
+            <th class="col-idx">#</th>
+            <th class="col-tag text-left">Location / Tag No</th>
+            <th class="col-num border-l">Min</th>
+            <th class="col-num border-l">Max</th>
+            <th class="col-num border-l">Nom</th>
+            <th class="col-loss border-l bg-blue">%L</th>
+            <th class="col-num border-l">OD</th>
+            <th class="col-remarks border-l text-left">Remarks</th>
+            <th class="col-actions"></th>
+          </tr>
+        </thead>
+        <tbody formArrayName="thicknessReadings">
+          @for (readingGroup of thicknessReadings.controls; track readingGroup; let i = $index) {
+            <tr [formGroupName]="i">
+              
+              <td class="text-center muted-text">{{ i + 1 }}</td>
+
+              <td>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+                  <input matInput formControlName="cmlTag" 
+                         [readonly]="isViewMode" 
+                         (paste)="onPaste($event, i)"
+                         placeholder="e.g., Fuel Line Pt 3">
+                </mat-form-field>
+              </td>
+
+              <ng-container formGroupName="measurementReadings">
+                <td class="border-l">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+                    <input matInput type="number" step="0.01" formControlName="minThk" 
+                           [readonly]="isViewMode" (paste)="onPaste($event, i)"
+                           placeholder="0.00" class="text-center">
+                  </mat-form-field>
+                </td>
+                <td class="border-l">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+                    <input matInput type="number" step="0.01" formControlName="maxThk" 
+                           [readonly]="isViewMode" (paste)="onPaste($event, i)"
+                           placeholder="0.00" class="text-center">
+                  </mat-form-field>
+                </td>
+                <td class="border-l">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+                    <input matInput type="number" step="0.01" formControlName="nominalThk" 
+                           [readonly]="isViewMode" (paste)="onPaste($event, i)"
+                           placeholder="7.11" class="text-center">
+                  </mat-form-field>
+                </td>
+                
+                <td class="border-l bg-blue-cell text-center font-bold">
+                  <span [class.critical]="calculateLoss(readingGroup) > 50">
+                    {{ calculateLoss(readingGroup) }}%
+                  </span>
+                </td>
+
+                <td class="border-l">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+                    <input matInput type="number" formControlName="pipeOd" 
+                           [readonly]="isViewMode" (paste)="onPaste($event, i)"
+                           placeholder="168.3" class="text-center">
+                  </mat-form-field>
+                </td>
+              </ng-container>
+
+              <td class="border-l">
+                <mat-form-field appearance="outline" subscriptSizing="dynamic" class="compact-field">
+                  <input matInput formControlName="remarks" 
+                         [readonly]="isViewMode" (paste)="onPaste($event, i)"
+                         placeholder="Observations...">
+                </mat-form-field>
+              </td>
+
+              <td class="text-center">
+                @if (!isViewMode) {
+                  <button mat-icon-button color="warn" type="button" 
+                          (click)="removeReading(i)" 
+                          class="tiny-action-btn">
+                    <mat-icon>delete_outline</mat-icon>
+                  </button>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      @if (!isViewMode) {
+        <div class="rt-table-footer">
+          <button mat-stroked-button color="primary" type="button" (click)="addReading()">
+            <mat-icon>add</mat-icon> Add Point
+          </button>
+        </div>
+      }
+    </div>
+  </div>
+}

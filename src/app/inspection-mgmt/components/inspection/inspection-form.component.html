@@ -1,0 +1,236 @@
+@if (loading) {
+  <div class="spinner-container flex justify-center items-center min-h-[400px]">
+    <mat-spinner></mat-spinner>
+  </div>
+} @else {
+  <div class="p-6 md:p-10 lg:p-12 bg-gray-100 min-h-screen">
+    <div class="max-w-5xl mx-auto p-6 bg-white shadow-lg rounded-xl space-y-6">
+
+      <form id="inspection-form" [formGroup]="inspectionForm" (ngSubmit)="onSubmit()" class="space-y-6">
+        
+         <h2 class="text-2xl font-semibold text-gray-800">
+          	{{inspectionCategory}} Inspection Report for Part <span class="part-highlight">{{partName}}</span>
+         </h2>
+        
+        <upload-report
+            [isViewMode]="isViewMode"
+            (onReportParsed)="handleParsedData($event)">
+        </upload-report>
+              
+        <hr class="border-gray-200">
+
+        <!-- General Information Fields -->
+	    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+	        
+	        <mat-form-field class="w-full">
+	            <mat-label>Report Number</mat-label>
+	            <input matInput formControlName="reportNumber" [readonly]="isViewMode">
+	        </mat-form-field>
+	        
+	        <mat-form-field class="w-full">
+	            <mat-label>Inspection Date</mat-label>
+	            <input matInput [matDatepicker]="picker" formControlName="inspectionDate" [disabled]="isViewMode">
+	            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+	            <mat-datepicker #picker></mat-datepicker>
+	        </mat-form-field>
+	
+	        <mat-form-field class="w-full">
+	            <mat-label>Lead Inspector Name</mat-label>
+	            <input matInput formControlName="inspectorName" [readonly]="isViewMode">
+	        </mat-form-field>
+	        	                
+	        <mat-form-field class="w-full">
+	            <mat-label>Drawing Reference</mat-label>
+	            <input matInput formControlName="drawingReference" [readonly]="isViewMode">
+	        </mat-form-field>	
+	        
+	    </div>
+          
+         <mat-form-field class="full-width-textarea mb-6" appearance="fill">
+	    	<mat-label>Overall Inspection Findings Summary</mat-label>
+	    	<textarea matInput formControlName="findings" [readonly]="isViewMode" rows="3"></textarea>
+	    </mat-form-field>
+                    
+        <hr class="border-gray-200">
+
+        <!-- Tabbed Sections for Detailed Information -->
+        
+        <mat-tab-group animationDuration="500ms" class="mat-elevation-z1 rounded-xl overflow-hidden">
+        
+          <!--  Measurements : Applicable for PT, RT, UT -->
+          @if (['UT', 'RT', 'PT'].includes(inspectionCategory)) {
+            <mat-tab label="Measurements">
+              <div class="p-4 bg-white min-h-[300px]">
+                @switch (inspectionCategory) {
+                  @case ('UT') {
+                    <ut-measurements-table 
+                      [inspectionForm]="inspectionForm"                      
+                      [isViewMode]="isViewMode"
+                      [initialData]="inspectionReport?.inspectionDataList">
+                    </ut-measurements-table>
+                  }
+                  @case ('RT') {
+                    <rt-measurements-table
+                      [inspectionForm]="inspectionForm" 
+                      [isViewMode]="isViewMode"
+                      [initialData]="inspectionReport?.inspectionDataList">
+                    </rt-measurements-table>
+                  }
+                  @case ('PT') {
+                    <pt-measurements-table 
+                      [inspectionForm]="inspectionForm"                     
+                      [isViewMode]="isViewMode">
+                    </pt-measurements-table>
+                  }
+                }
+              </div>
+            </mat-tab>
+          }
+
+            <mat-tab label="Anomalies">
+            
+                <div class="border p-4 rounded-lg bg-red-50 mt-4">
+                    <p><b>Detected Flaws</b></p>
+
+                    <div class="overflow-x-auto">
+                        <table class="bg-white table-auto anomaly-table">
+                            <thead>
+                                <tr class="bg-red-100 text-red-700">
+                                    <th class="py-2 px-4 border-b text-left">#</th>
+                                    <th class="py-2 px-4 border-b text-left">Type</th>
+                                    <th class="py-2 px-4 border-b text-left">Severity</th>
+                                    <th class="py-2 px-4 border-b text-left">Description</th>
+                                    <th class="py-2 px-4 border-b"></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @for (anomalyGroup of anomalies.controls; track anomalyGroup; let i = $index) {
+                                    <tr [formGroup]="anomalyGroup" class="hover:bg-red-50" 
+                                        [ngClass]="{'cursor-pointer': !isViewMode}"
+                                        (click)="openAnomalyDialog(anomalyGroup, i)">
+                                        <td class="py-2 px-4 border-b text-sm font-medium">{{ i + 1 }}</td>
+                                        <td class="py-2 px-4 border-b text-sm">{{ anomalyGroup.get('anomalyType')?.value }}</td>
+                                        <td class="py-2 px-4 border-b text-sm">{{ anomalyGroup.get('severity')?.value }}</td>
+                                        <td class="py-2 px-4 border-b text-sm">{{ anomalyGroup.get('description')?.value | slice:0:50 }}...</td>
+                                        <td class="py-1 px-4 border-b text-center">
+                                            @if (!isViewMode) {
+                                                <button mat-icon-button type="button" (click)="$event.stopPropagation(); removeAnomaly(i)" title="Delete">
+                                                    <mat-icon color="warn" style="font-size: 18px;">delete</mat-icon>
+                                                </button>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                                @if (anomalies.controls.length === 0) {
+                                    <tr>
+                                        <td colspan="5" class="py-4 text-center text-gray-500">No anomalies reported yet. Click 'Add New Anomaly' below.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                @if (!isViewMode) {
+                    <button mat-flat-button color="accent" type="button" (click)="openAnomalyDialog()" class="mt-6">
+                        <mat-icon>add</mat-icon> New Anomaly
+                    </button>
+                }
+            
+            </mat-tab>
+
+            <mat-tab label="Recommendations">
+              <div class="p-6">
+                <p><b>Recommendations</b></p>
+                
+                <mat-form-field class="full-width-textarea">
+                  <mat-label>Recommendeds</mat-label>
+                  <input matInput formControlName="recommendations">
+                </mat-form-field>
+                
+				<!-- Urgency not required now
+                <mat-form-field class="w-full mb-4">
+                  <mat-label>Urgency</mat-label>
+                  <mat-select formControlName="urgency">
+                    <mat-option *ngFor="let option of urgencyOptions" [value]="option">
+                      {{ option }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                -->
+
+                <div class="mb-4">
+                  <p class="text-gray-700 font-semibold mb-2">Actions:</p>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+                    <mat-checkbox *ngFor="let action of actionOptions" [value]="action" (change)="onActionChange(action, $event.checked)">
+                      {{ action }}
+                    </mat-checkbox>
+                  </div>
+                </div>
+
+                <mat-form-field class="full-width-textarea">
+                  <mat-label>Recommended Next Inspection Interval</mat-label>
+                  <input matInput formControlName="nextInspectionInterval">
+                </mat-form-field>
+              </div>
+            </mat-tab>
+            
+            <mat-tab label="Attachments">
+			    <div class="p-6">			        
+			        <inspection-attachments
+			            [isViewMode]="isViewMode"
+			            [uploadedFiles]="uploadedFiles"
+			            [filesToUpload]="filesToUpload"
+			            (fileSelected)="onFileSelected($event)"
+			            (filesDropped)="handleFilesDropped($event)"
+			            (fileRemoved)="removeFile($event)">
+			        </inspection-attachments>
+			
+			    </div>
+	        </mat-tab>
+
+        </mat-tab-group>
+        
+        <div class="button-container flex justify-end gap-3 pt-6 border-t mt-8">
+  
+		  @if (action === 'VIEW') {
+		    <button mat-raised-button color="primary" type="button"
+		      [routerLink]="['/inspection/', inspectionId, 'report', inspectionType]"
+		      [queryParams]="{ action: 'SUBMIT' }">
+		      <mat-icon>edit</mat-icon> Edit
+		    </button>
+		  } 
+		  
+		  @else if (action === 'REVIEW') {
+		    <button mat-raised-button color="primary" type="button" (click)="approve()">
+		      <mat-icon>check</mat-icon> Approve
+		    </button>
+		    <button mat-raised-button color="warn" type="button" (click)="reject()">
+		      <mat-icon>cancel</mat-icon> Reject
+		    </button>
+		  } 
+		  
+		  @else if (action === 'SUBMIT') {
+		    <button mat-raised-button color="primary" type="button" (click)="save()">
+		      <mat-icon>save</mat-icon> Save
+		    </button>
+		
+		    <button mat-raised-button color="warn" type="submit"
+		      [disabled]="!isSubmitButtonEnabled()">
+		      <mat-icon>done</mat-icon> Submit
+		    </button>
+		  }
+		  
+		  <button mat-stroked-button type="button" (click)="cancel()">
+		    <mat-icon>close</mat-icon> Cancel
+		  </button>
+		  
+		</div>
+
+        <!--  End Button container -->
+        
+      </form>
+
+    </div>
+  </div>
+}

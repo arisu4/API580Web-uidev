@@ -1,0 +1,243 @@
+<div class="facility-create-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>Create New Facility</h2>
+    <button 
+      mat-icon-button 
+      (click)="onCancel()"
+      class="close-button"
+      [disabled]="loading"
+      matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <div mat-dialog-content class="dialog-content">
+    <div class="create-info-display">
+      <mat-icon class="info-icon">add_business</mat-icon>
+      <span class="info-text">Fill in the details to create a new facility</span>
+    </div>
+    
+    <form [formGroup]="facilityForm" class="facility-form">
+          <div class="form-row">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ getDisplayNameForKey('facilityName') }}</mat-label>
+              <input 
+                matInput 
+                formControlName="facilityName"
+                placeholder="Enter facility name"
+                [disabled]="loading">
+              <mat-error *ngIf="facilityForm.get('facilityName')?.hasError('required')">
+                {{ getDisplayNameForKey('facilityName') }} is required
+              </mat-error>
+              <mat-error *ngIf="facilityForm.get('facilityName')?.hasError('minlength')">
+                {{ getDisplayNameForKey('facilityName') }} must be at least 2 characters long
+              </mat-error>
+            </mat-form-field>
+          </div>      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayNameForKey('location') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="location"
+            placeholder="Enter location"
+            [disabled]="loading">
+          <mat-error *ngIf="facilityForm.get('location')?.hasError('required')">
+            {{ getDisplayNameForKey('location') }} is required
+          </mat-error>
+          <mat-error *ngIf="facilityForm.get('location')?.hasError('minlength')">
+            {{ getDisplayNameForKey('location') }} must be at least 2 characters long
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayNameForKey('industrySector') }}</mat-label>
+          <mat-select formControlName="industrySector" [disabled]="loading">
+            <mat-option *ngFor="let sector of industrySectors$ | async" [value]="sector.id">
+              {{sector.name}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="facilityForm.get('industrySector')?.hasError('required')">
+            {{ getDisplayNameForKey('industrySector') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayNameForKey('facilityType') }}</mat-label>
+          <mat-select formControlName="facilityType" [disabled]="loading">
+            <mat-option *ngFor="let type of facilityTypes$ | async" [value]="type.id">
+              {{type.name}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="facilityForm.get('facilityType')?.hasError('required')">
+            {{ getDisplayNameForKey('facilityType') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayNameForKey('operatingPhilosophy') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="operatingPhilosophy"
+            placeholder="Enter operating philosophy"
+            [disabled]="loading">
+          <mat-error *ngIf="facilityForm.get('operatingPhilosophy')?.hasError('required')">
+            {{ getDisplayNameForKey('operatingPhilosophy') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayNameForKey('regulatoryRequirements') }}</mat-label>
+          <textarea 
+            matInput 
+            formControlName="regulatoryRequirements"
+            placeholder="Enter regulatory requirements"
+            rows="2"
+            [disabled]="loading">
+          </textarea>
+          <mat-error *ngIf="facilityForm.get('regulatoryRequirements')?.hasError('required')">
+            {{ getDisplayNameForKey('regulatoryRequirements') }} are required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayNameForKey('rbiProgramVersion') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="rbiProgramVersion"
+            placeholder="Enter RBI program version"
+            [disabled]="loading">
+          <mat-error *ngIf="facilityForm.get('rbiProgramVersion')?.hasError('required')">
+            {{ getDisplayNameForKey('rbiProgramVersion') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayNameForKey('installationType') }}</mat-label>
+          <mat-select formControlName="installationType" [disabled]="loading">
+            <mat-option *ngFor="let type of installationTypes$ | async" [value]="type.id">
+              {{type.name}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="facilityForm.get('installationType')?.hasError('required')">
+            {{ getDisplayNameForKey('installationType') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>{{ getDisplayNameForKey('designLife') }}</mat-label>
+          <input 
+            matInput 
+            type="number"
+            formControlName="designLife"
+            placeholder="Enter design life"
+            min="1"
+            [disabled]="loading">
+          <mat-error *ngIf="facilityForm.get('designLife')?.hasError('required')">
+            {{ getDisplayNameForKey('designLife') }} is required
+          </mat-error>
+          <mat-error *ngIf="facilityForm.get('designLife')?.hasError('min')">
+            {{ getDisplayNameForKey('designLife') }} must be at least 1 year
+          </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>{{ getDisplayNameForKey('manpowerCapacity') }}</mat-label>
+          <input 
+            matInput 
+            type="number"
+            formControlName="manpowerCapacity"
+            placeholder="Enter capacity"
+            min="1"
+            [disabled]="loading">
+          <mat-error *ngIf="facilityForm.get('manpowerCapacity')?.hasError('required')">
+            {{ getDisplayNameForKey('manpowerCapacity') }} is required
+          </mat-error>
+          <mat-error *ngIf="facilityForm.get('manpowerCapacity')?.hasError('min')">
+            Capacity must be at least 1
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>{{ getDisplayNameForKey('installationDate') }}</mat-label>
+          <input 
+            matInput 
+            [matDatepicker]="installationPicker"
+            formControlName="installationDate"
+            placeholder="Select date"
+            readonly
+            [disabled]="loading">
+          <mat-datepicker-toggle matSuffix [for]="installationPicker" [disabled]="loading"></mat-datepicker-toggle>
+          <mat-datepicker #installationPicker [disabled]="loading"></mat-datepicker>
+          <mat-error *ngIf="facilityForm.get('installationDate')?.hasError('required')">
+            {{ getDisplayNameForKey('installationDate') }} is required
+          </mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>{{ getDisplayNameForKey('ambientConditions') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="ambientConditions"
+            placeholder="Enter ambient conditions"
+            [disabled]="loading">
+          <mat-error *ngIf="facilityForm.get('ambientConditions')?.hasError('required')">
+            {{ getDisplayNameForKey('ambientConditions') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayNameForKey('lastRbiUpdateDate') }}</mat-label>
+          <input 
+            matInput 
+            [matDatepicker]="picker"
+            formControlName="lastRbiUpdateDate"
+            placeholder="Select date"
+            readonly
+            [disabled]="loading">
+          <mat-datepicker-toggle matSuffix [for]="picker" [disabled]="loading"></mat-datepicker-toggle>
+          <mat-datepicker #picker [disabled]="loading"></mat-datepicker>
+          <mat-error *ngIf="facilityForm.get('lastRbiUpdateDate')?.hasError('required')">
+            {{ getDisplayNameForKey('lastRbiUpdateDate') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  
+  <div mat-dialog-actions class="dialog-actions">
+    <button 
+      mat-button 
+      (click)="onCancel()"
+      class="cancel-button"
+      [disabled]="loading">
+      Cancel
+    </button>
+    <button 
+      mat-raised-button 
+      color="primary"
+      (click)="onSubmit()"
+      class="submit-button"
+      [disabled]="!facilityForm.valid || loading">
+      <mat-spinner diameter="20" *ngIf="loading" class="button-spinner"></mat-spinner>
+      {{ loading ? 'Creating...' : 'Create Facility' }}
+    </button>
+  </div>
+</div>

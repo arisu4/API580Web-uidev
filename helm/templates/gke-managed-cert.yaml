@@ -1,0 +1,12 @@
+{{- if and .Values.ingress.enabled (eq .Values.depenv "gke") -}}
+apiVersion: networking.gke.io/v1
+kind: ManagedCertificate
+metadata:
+  name: rbi-ssl-cert-v2
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "ui-angular-rbi.labels" . | nindent 4 }}
+spec:
+  domains:
+    - {{ (index .Values.ingress.hosts 0).host }}
+{{- end }}

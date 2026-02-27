@@ -1,0 +1,115 @@
+<div class="process-unit-edit-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>Edit Process Unit</h2>
+    <button 
+      mat-icon-button 
+      (click)="onCancel()"
+      class="close-button"
+      [disabled]="loading"
+      matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <div mat-dialog-content class="dialog-content">
+    <div class="process-unit-id-display">
+      <span class="id-label">{{ getDisplayName('unitId', 'Process Unit ID') }}:</span>
+      <span class="id-value">{{ processUnit.unitId }}</span>
+    </div>
+    
+    <form [formGroup]="processUnitForm" class="process-unit-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('unitName', 'Unit Name') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="unitName"
+            [placeholder]="'Enter ' + getDisplayName('unitName', 'unit name').toLowerCase()"
+            [disabled]="loading">
+          <mat-error *ngIf="processUnitForm.get('unitName')?.hasError('required')">
+            {{ getDisplayName('unitName', 'Unit name') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('description', 'Description') }}</mat-label>
+          <textarea 
+            matInput 
+            formControlName="description"
+            [placeholder]="'Enter ' + getDisplayName('description', 'description').toLowerCase()"
+            rows="3"
+            [disabled]="loading">
+          </textarea>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('areaName', 'Area Name') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="areaName"
+            [placeholder]="'Enter ' + getDisplayName('areaName', 'area name').toLowerCase()"
+            [disabled]="loading">
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('facilityName', 'Facility') }}</mat-label>
+          <mat-select formControlName="facilityId" [disabled]="loading">
+            <mat-option *ngFor="let facility of facilities$ | async" [value]="facility.facilityId">
+              {{facility.facilityName}}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="processUnitForm.get('facilityId')?.hasError('required')">
+            {{ getDisplayName('facilityName', 'Facility') }} is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('operatingConditionPressure', 'Operating Condition Pressure') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="operatingConditionPressure"
+            [placeholder]="'Enter ' + getDisplayName('operatingConditionPressure', 'operating condition pressure').toLowerCase()"
+            [disabled]="loading">
+        </mat-form-field>
+      </div>
+      
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('operatingConditionTemperature', 'Operating Condition Temperature') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="operatingConditionTemperature"
+            [placeholder]="'Enter ' + getDisplayName('operatingConditionTemperature', 'operating condition temperature').toLowerCase()"
+            [disabled]="loading">
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  
+  <div class="dialog-actions">
+    <button 
+      mat-button 
+      (click)="onCancel()"
+      class="cancel-button"
+      [disabled]="loading">
+      Cancel
+    </button>
+    <button 
+      mat-raised-button 
+      color="primary"
+      (click)="onSubmit()"
+      class="submit-button"
+      [disabled]="!processUnitForm.valid || loading">
+      <mat-spinner diameter="20" *ngIf="loading" class="button-spinner"></mat-spinner>
+      {{ loading ? 'Updating...' : 'Update Process Unit' }}
+    </button>
+  </div>
+</div>

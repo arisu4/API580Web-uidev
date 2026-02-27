@@ -1,0 +1,143 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title class="dialog-title">
+      <mat-icon class="title-icon">
+        {{ isEditMode ? 'edit' : 'add' }}
+      </mat-icon>
+      {{ title }}
+    </h2>
+    <button mat-icon-button
+            class="close-button"
+            (click)="onCancel()"
+            [disabled]="isLoading"
+            aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <form [formGroup]="permissionForm" (ngSubmit)="onSubmit()" class="permission-form">
+      <!-- Error Display -->
+      <div *ngIf="error" class="error-message">
+        <mat-icon>error</mat-icon>
+        <span>{{ error }}</span>
+      </div>
+
+      <!-- Form Grid -->
+      <div class="form-grid">
+        <!-- Permission Name -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Permission Name *</mat-label>
+          <input matInput
+                 formControlName="permissionName"
+                 placeholder="Enter permission name"
+                 [class.error]="isFieldInvalid('permissionName')">
+          <mat-error *ngIf="isFieldInvalid('permissionName')">
+            {{ getFieldError('permissionName') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Resource -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Resource *</mat-label>
+          <mat-select formControlName="resource" 
+                      [class.error]="isFieldInvalid('resource')">
+            <mat-option *ngFor="let resource of resources" [value]="resource.resourceName">
+              {{ resource.resourceName }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="isFieldInvalid('resource')">
+            {{ getFieldError('resource') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Action -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Action *</mat-label>
+          <mat-select formControlName="action" 
+                      [class.error]="isFieldInvalid('action')">
+            <mat-option *ngFor="let action of actions" [value]="action.actionName">
+              {{ action.actionName }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="isFieldInvalid('action')">
+            {{ getFieldError('action') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- System Module -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>System Module *</mat-label>
+          <mat-select formControlName="systemModule" 
+                      [class.error]="isFieldInvalid('systemModule')">
+            <mat-option *ngFor="let module of systemModules" [value]="module.moduleName">
+              {{ module.moduleName }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="isFieldInvalid('systemModule')">
+            {{ getFieldError('systemModule') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Permission Level -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Permission Level *</mat-label>
+          <mat-select formControlName="permissionLevel" 
+                      [class.error]="isFieldInvalid('permissionLevel')">
+            <mat-option *ngFor="let level of permissionLevels" [value]="level.levelName">
+              {{ level.levelName }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="isFieldInvalid('permissionLevel')">
+            {{ getFieldError('permissionLevel') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Description -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Description</mat-label>
+          <textarea matInput
+                    formControlName="description"
+                    placeholder="Enter permission description"
+                    rows="3"
+                    [class.error]="isFieldInvalid('description')"></textarea>
+          <mat-error *ngIf="isFieldInvalid('description')">
+            {{ getFieldError('description') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Active Status -->
+        <div class="checkbox-section full-width">
+          <mat-checkbox formControlName="isActive" class="active-checkbox">
+            Permission is active
+          </mat-checkbox>
+          <div class="checkbox-help-text">
+            Inactive permissions cannot be assigned to roles
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-button
+            type="button"
+            (click)="onCancel()"
+            [disabled]="isLoading"
+            class="cancel-button">
+      <mat-icon>cancel</mat-icon>
+      Cancel
+    </button>
+
+    <button mat-raised-button
+            color="primary"
+            type="submit"
+            (click)="onSubmit()"
+            [disabled]="permissionForm.invalid || isLoading"
+            class="submit-button">
+      <mat-icon *ngIf="!isLoading">{{ isEditMode ? 'update' : 'add' }}</mat-icon>
+      <mat-spinner *ngIf="isLoading" diameter="16" class="button-spinner"></mat-spinner>
+      {{ isLoading ? 'Processing...' : submitButtonText }}
+    </button>
+  </div>
+</div>

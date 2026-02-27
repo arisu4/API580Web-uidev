@@ -1,0 +1,47 @@
+<div class="cost-dashboard-container drill-down-view">
+  <div class="dashboard-title">
+    <mat-icon>precision_manufacturing</mat-icon>
+    <span>Technical Drill-down: {{ selectedPart.partName }}</span>
+  </div>
+
+  <div class="cost-breakdown-section">
+    <div class="section-header"><span class="label">Consequence Components</span></div>
+    <div class="component-list">
+      <div class="component-item">
+        <span>Asset Damage</span>
+        <strong>${{ selectedPart.unitRepairCost | number:'1.0-0' }}</strong>
+      </div>
+      <div class="component-item">
+        <span>Production Loss ({{selectedPart.repairDays}} days)</span>
+        <strong>${{ (selectedPart.productionLoss * selectedPart.repairDays) | number:'1.0-0' }}</strong>
+      </div>
+      <div class="component-item">
+        <span>Environmental Cleanup</span>
+        <strong>${{ (selectedPart.cleanupCost * selectedPart.inventoryVolume) | number:'1.0-0' }}</strong>
+      </div>
+    </div>
+  </div>
+
+  <div class="risk-mitigation-section">
+    <div class="section-header"><span class="label">Projected Mitigation</span></div>
+    <div class="chart-container">
+      <div class="chart-row">
+        <div class="row-label">Pre-Inspec.</div>
+        <div class="bar-wrapper">
+          <div class="bar risk-high" [style.width.%]="100">
+            <span class="bar-value">${{ risk | number:'1.0-0' }}</span>
+          </div>
+        </div>
+      </div>
+      <div class="chart-row">
+        <div class="row-label">Post-Inspec.</div>
+        <div class="bar-wrapper">
+          <div class="bar risk-mitigated" [style.width.%]="(mitigatedRisk / risk) * 100">
+            <span class="bar-value">${{ mitigatedRisk | number:'1.0-0' }}</span>
+          </div>
+          <div class="bar-savings-gap" [style.width.%]="100 - (mitigatedRisk / risk) * 100">SAVINGS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

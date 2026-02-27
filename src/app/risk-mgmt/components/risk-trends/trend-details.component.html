@@ -1,0 +1,49 @@
+<mat-card class="risk-trends-card">
+  <mat-card-header>
+    <mat-card-title><mat-icon color="warn">schedule</mat-icon> Risk Trend Projection (Overdue RID)</mat-card-title>
+    <mat-card-subtitle>{{currentRiskData.component}} - Thinning Rate: {{currentRiskData.thinningRate}} mm/year</mat-card-subtitle>
+  </mat-card-header>
+  
+  <mat-card-content>
+    
+    <!-- 1. Risk Trend Data Table -->
+    <h3 class="data-summary-header">Critical Risk Data Summary</h3>
+    <table mat-table [dataSource]="dataSource" class="risk-data-table">
+        
+      <!-- Metric Column -->
+      <ng-container matColumnDef="metric">
+        <th mat-header-cell *matHeaderCellDef> Metric </th>
+        <td mat-cell *matCellDef="let element"> <strong>{{element.metric}}</strong> </td>
+      </ng-container>
+
+      <!-- Value Column -->
+      <ng-container matColumnDef="value">
+        <th mat-header-cell *matHeaderCellDef> Value </th>
+        <td mat-cell *matCellDef="let element"> {{element.value}} </td>
+      </ng-container>
+
+      <!-- Status/Alert Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef> Status </th>
+        <td mat-cell *matCellDef="let element"> 
+            <span [ngClass]="{'alert-danger': element.status === 'Overdue' || element.status === 'High Risk'}">
+                {{element.status}}
+            </span>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+
+    <mat-divider></mat-divider>
+
+    <!-- 2. Risk Trend Chart (Highcharts) - REMOVED -->
+    <h3 class="data-summary-header">Risk Score Projection Over Time (Chart component temporarily removed)</h3>
+    <div style="padding: 20px; text-align: center; border: 1px solid #ccc; border-radius: 8px; margin-top: 16px; background-color: #f9f9f9;">
+        <p class="text-gray-600">Placeholder for the Highcharts Risk Trend Visualization.</p>
+        <p class="text-sm text-gray-400">The chart will be re-added once the Highcharts module loading issue is resolved.</p>
+    </div>
+
+  </mat-card-content>
+</mat-card>

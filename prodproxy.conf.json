@@ -1,0 +1,12 @@
+{
+  "/api/**": {
+    "target": "https://api.phoresoft.com/",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "warning",
+    "headers": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+  }
+}

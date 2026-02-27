@@ -1,0 +1,229 @@
+<div class="asset-container">
+  <!-- Search Section -->
+  <div class="search-container">
+    <mat-form-field appearance="outline" class="facility-select">
+      <mat-label>Facility</mat-label>
+      <mat-select 
+        [(ngModel)]="selectedFacilityId" 
+        (selectionChange)="onFacilityChange()"
+        placeholder="All facilities">
+        <mat-option [value]="null">All facilities</mat-option>
+        <mat-option *ngFor="let facility of facilities" [value]="facility.facilityId">
+          {{facility.facilityName}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="process-unit-select">
+      <mat-label>Process System</mat-label>
+      <mat-select 
+        [(ngModel)]="selectedProcessUnitId" 
+        (selectionChange)="onProcessUnitChange()"
+        placeholder="All process systems">
+        <mat-option [value]="null">All process systems</mat-option>
+        <mat-option *ngFor="let processUnit of getFilteredProcessUnits()" [value]="processUnit.unitId">
+          {{processUnit.unitName}}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="circuit-equipment-select">
+      <mat-label>Equipment/Loop</mat-label>
+      <mat-select 
+        [(ngModel)]="selectedCircuitOrEquipmentId" 
+        (selectionChange)="onCircuitOrEquipmentChange()"
+        placeholder="All equipment/loops">
+        <mat-option [value]="null">All equipment/loops</mat-option>
+        <mat-option *ngFor="let coe of getFilteredCircuitOrEquipments()" [value]="coe.coeId">
+          {{coe.coeName}} ({{coe.coeType === 1 ? 'Loop' : 'Equipment'}})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="search-input">
+      <mat-label>Search tags...</mat-label>
+      <input 
+        matInput 
+        [(ngModel)]="searchTerm" 
+        placeholder="Enter tag name, tag, or COE"
+        (keyup.enter)="onSearch()"
+        (input)="onSearch()">
+      <mat-icon 
+        matSuffix 
+        class="search-icon-clickable" 
+        (click)="onSearch()"
+        matTooltip="Search">
+        search
+      </mat-icon>
+    </mat-form-field>
+    <button 
+      mat-icon-button 
+      (click)="loadAssets()"
+      class="refresh-icon-btn"
+      matTooltip="Refresh data">
+      <mat-icon>refresh</mat-icon>
+    </button>
+    <button 
+      mat-icon-button 
+      *ngIf="canCreate()"
+      (click)="openCreateDialog()"
+      class="add-icon-btn"
+      matTooltip="Create new tag">
+      <!-- <mat-icon>add</mat-icon> -->
+        <mat-icon>add_circle</mat-icon>
+    </button>
+  </div>
+
+  <!-- Filter Indicators -->
+  <div class="filter-indicators" *ngIf="selectedFacility || selectedProcessUnit || selectedCorrosionLoop || selectedEquipment">
+    <div class="filter-label">Active Filters:</div>
+    <mat-chip-set class="filter-chips">
+      <mat-chip 
+        *ngIf="selectedFacility"
+        class="filter-chip"
+        [removable]="true"
+        (removed)="clearFacilityFilter()">
+        <mat-icon matChipAvatar>business</mat-icon>
+        Facility: {{ selectedFacility.facilityName }}
+        <mat-icon matChipRemove>cancel</mat-icon>
+      </mat-chip>
+      <mat-chip 
+        *ngIf="selectedProcessUnit"
+        class="filter-chip"
+        [removable]="true"
+        (removed)="clearProcessUnitFilter()">
+        <mat-icon matChipAvatar>account_tree</mat-icon>
+        Process System: {{ selectedProcessUnit.unitName }}
+        <mat-icon matChipRemove>cancel</mat-icon>
+      </mat-chip>
+      <mat-chip 
+        *ngIf="selectedCorrosionLoop"
+        class="filter-chip"
+        [removable]="true"
+        (removed)="clearCorrosionLoopFilter()">
+        <mat-icon matChipAvatar>loops</mat-icon>
+        Corrosion Loop: {{ selectedCorrosionLoop.coeName }}
+        <mat-icon matChipRemove>cancel</mat-icon>
+      </mat-chip>
+      <mat-chip 
+        *ngIf="selectedEquipment"
+        class="filter-chip"
+        [removable]="true"
+        (removed)="clearEquipmentFilter()">
+        <mat-icon matChipAvatar>engineering</mat-icon>
+        Equipment: {{ selectedEquipment.coeName }}
+        <mat-icon matChipRemove>cancel</mat-icon>
+      </mat-chip>
+    </mat-chip-set>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading tags...</p>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-container" *ngIf="!loading">
+    <table mat-table [dataSource]="dataSource" class="data-table">
+      
+      <!-- Dynamic Columns -->
+      <ng-container *ngFor="let column of columnDefinitions" [matColumnDef]="column.key">
+        <th mat-header-cell *matHeaderCellDef>{{ column.label }}</th>
+        <td mat-cell *matCellDef="let element">
+          <!-- Actions Column -->
+          <ng-container *ngIf="column.type === 'actions'">
+            <button 
+              mat-icon-button 
+              [matMenuTriggerFor]="actionMenu"
+              [matMenuTriggerData]="{asset: element}"
+              class="action-menu-trigger">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            
+            <mat-menu #actionMenu="matMenu">
+              <ng-template matMenuContent let-asset="asset">
+                <button mat-menu-item 
+                        (click)="onSelect(asset)" 
+                        class="select-action"
+                        [class.selected-state]="isSelected(asset)">
+                  <mat-icon>{{ isSelected(asset) ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+                  <span>{{ isSelected(asset) ? 'Deselect' : 'Select' }}</span>
+                </button>
+                <mat-divider></mat-divider>
+                <button mat-menu-item (click)="onView(asset)">
+                  <mat-icon>visibility</mat-icon>
+                  <span>View Details</span>
+                </button>
+                <button mat-menu-item *ngIf="canUpdate()" (click)="onEdit(asset)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Edit</span>
+                </button>
+                <button mat-menu-item (click)="onParts(asset)">
+                  <mat-icon>category</mat-icon>
+                  <span>Parts</span>
+                </button>
+                <mat-divider *ngIf="canDelete()"></mat-divider>
+                <button mat-menu-item *ngIf="canDelete()" (click)="onDelete(asset)" class="delete-action">
+                  <mat-icon>delete</mat-icon>
+                  <span>Delete</span>
+                </button>
+              </ng-template>
+            </mat-menu>
+          </ng-container>
+          
+          <!-- Risk Level Column with Badge -->
+          <ng-container *ngIf="column.key === 'riskLevel'">
+            <span 
+              class="risk-badge" 
+              [class.risk-low]="element.riskLevel === 'Low'"
+              [class.risk-medium]="element.riskLevel === 'Medium'"
+              [class.risk-high]="element.riskLevel === 'High'">
+              {{ element.riskLevel }}
+            </span>
+          </ng-container>
+          
+          <!-- Regular Data Columns -->
+          <ng-container *ngIf="column.type !== 'actions' && column.key !== 'riskLevel'">
+            <span [title]="getColumnValue(element, column.key)">
+              {{ getColumnValue(element, column.key) || 'N/A' }}
+            </span>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row 
+          *matRowDef="let row; columns: displayedColumns;" 
+          [class.selected-row]="isSelected(row)"></tr>
+    </table>
+    
+    <!-- Paginator -->
+    <mat-paginator 
+      [pageSizeOptions]="[20, 50, 100]"
+      [pageSize]="20"
+      showFirstLastButtons
+      aria-label="Select page of assets">
+    </mat-paginator>
+
+    <!-- No data message -->
+    <div *ngIf="dataSource.data.length === 0" class="no-data">
+      <mat-icon>{{ getNoDataIcon() }}</mat-icon>
+      <p>{{ getNoDataMessage() }}</p>
+      <!-- <button 
+        *ngIf="allAssets.length === 0 && !searchTerm && !selectedCorrosionLoop && !selectedEquipment" 
+        mat-raised-button 
+        color="primary" 
+        (click)="openCreateDialog()"
+        class="create-first-button">
+        <mat-icon>add</mat-icon>
+        Create Your First Tag
+      </button> -->
+      <button 
+      *ngIf="allAssets.length === 0 && !searchTerm && !selectedCorrosionLoop && !selectedEquipment" 
+      mat-raised-button 
+      (click)="openCreateDialog()"
+      class="create-first-button">
+      <mat-icon>add</mat-icon>
+      Create Your First Tag
+    </button>
+    </div>
+  </div>
+</div>

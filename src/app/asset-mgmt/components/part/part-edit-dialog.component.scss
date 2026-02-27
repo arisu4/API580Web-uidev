@@ -1,0 +1,478 @@
+// Part Edit Dialog Styles
+// Prevent horizontal scrollbars
+:host {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  box-sizing: border-box;
+  
+  * {
+    box-sizing: border-box;
+  }
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px 0 24px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 0;
+  overflow: hidden;
+  
+  h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #333;
+    font-size: 20px;
+    font-weight: 500;
+    
+    mat-icon {
+      color: #1976d2;
+      font-size: 24px;
+    }
+  }
+
+  .close-button {
+    color: black;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+
+  p {
+    margin-top: 16px;
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+.dialog-content {
+  padding: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  
+  // Custom scrollbar styling to match create dialog
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
+}
+
+.edit-part-tabs {
+  width: 100%;
+  max-width: 100%;
+
+  // Tab header styling
+  ::ng-deep .mat-mdc-tab-header {
+    border-bottom: 2px solid #e3f2fd;
+    background: #fafafa;
+    
+    .mat-mdc-tab-label-container {
+      .mdc-tab {
+        min-width: 90px;
+        padding: 0 12px;
+        height: 48px;
+        font-size: 13px;
+        font-weight: 500;
+        
+        &.mdc-tab--active {
+          .mdc-tab__text-label {
+            color: #1976d2;
+          }
+        }
+
+        &[aria-disabled="true"] {
+          .mdc-tab__text-label {
+            color: #bdbdbd;
+          }
+        }
+      }
+    }
+
+    .mat-mdc-tab-header-pagination {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  // Tab content styling - optimized for measurement groups
+  ::ng-deep .mat-mdc-tab-body-wrapper {
+    .mat-mdc-tab-body {
+      .mat-mdc-tab-body-content {
+        padding: 0;
+        overflow: visible;
+        
+        .tab-content {
+          padding: 20px;
+          
+          @media (max-width: 768px) {
+            padding: 16px;
+          }
+        }
+      }
+    }
+  }
+}
+
+.tab-content {
+  padding: 20px;
+  background: #fafafa;
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+
+  .form-section {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+
+    .section-title {
+      margin: 0 0 20px 0;
+      color: #1976d2;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border-bottom: 2px solid #e3f2fd;
+      padding-bottom: 8px;
+    }
+
+    .subsection-title {
+      margin: 24px 0 16px 0;
+      color: #1976d2;
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.9;
+      border-left: 3px solid #e3f2fd;
+      padding-left: 12px;
+    }
+
+    .coming-soon {
+      text-align: center;
+      color: #666;
+      font-style: italic;
+      padding: 40px 20px;
+      font-size: 16px;
+    }
+  }
+}
+
+// Form Styles
+.part-form {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  
+  .full-width {
+    width: 100%;
+    max-width: 100%;
+    margin-bottom: 16px;
+    box-sizing: border-box;
+  }
+
+  .form-row {
+    display: grid;
+    gap: 16px;
+    margin-bottom: 16px;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .form-field-half {
+      flex: 1;
+      margin-bottom: 16px;
+      min-width: 0; // Prevents flex items from overflowing
+      max-width: calc(50% - 8px); // Account for gap
+      box-sizing: border-box;
+      
+      @media (max-width: 768px) {
+        max-width: 100%;
+      }
+    }
+  }
+
+  // Measurement group styling to match create dialog
+  .measurement-group {
+    margin-bottom: 24px;
+    padding: 20px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    background-color: #fafafa;
+    
+    .group-title {
+      margin: 0 0 16px 0;
+      color: #1976d2;
+      font-size: 16px;
+      font-weight: 600;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e3f2fd;
+    }
+    
+    .form-row {
+      display: flex;
+      gap: 16px;
+      margin-bottom: 16px;
+      
+      @media (max-width: 768px) {
+        flex-direction: column;
+        gap: 0;
+      }
+      
+      .form-field-half {
+        flex: 1;
+        margin-bottom: 16px;
+        min-width: 0;
+        
+        @media (max-width: 768px) {
+          max-width: 100%;
+        }
+      }
+    }
+    
+    .full-width {
+      width: 100%;
+      margin-bottom: 16px;
+    }
+  }
+
+  // Material form field customization
+  mat-form-field {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    
+    &.mat-mdc-form-field {
+      .mat-mdc-text-field-wrapper {
+        width: 100%;
+        max-width: 100%;
+        
+        .mat-mdc-form-field-flex {
+          width: 100%;
+          
+          .mat-mdc-form-field-infix {
+            padding: 16px 0 16px 0;
+            width: 100%;
+            
+            .mat-mdc-input-element {
+              padding: 12px;
+              font-size: 14px;
+              width: 100%;
+              max-width: 100%;
+              box-sizing: border-box;
+            }
+          }
+        }
+      }
+
+      &.mat-focused {
+        .mat-mdc-form-field-outline {
+          .mat-mdc-form-field-outline-thick {
+            color: #1976d2;
+          }
+        }
+      }
+    }
+  }
+
+  // Select field styling
+  .mat-mdc-select {
+    .mat-mdc-select-trigger {
+      .mat-mdc-select-value {
+        font-size: 14px;
+      }
+    }
+  }
+
+  // Textarea styling
+  textarea.mat-mdc-input-element {
+    min-height: 80px;
+    resize: vertical;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+// Dialog Actions
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #e0e0e0;
+  background: #fafafa;
+  margin: 0 -24px -24px -24px;
+
+  .cancel-button {
+    color: #666;
+    
+    mat-icon {
+      margin-right: 8px;
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    &:hover {
+      background-color: #f0f0f0;
+    }
+  }
+
+  .submit-button {
+    min-width: 140px;
+    
+    mat-icon {
+      margin-right: 8px;
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+
+    &:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .dialog-header {
+    padding: 16px 8px 16px 20px;
+    margin: -20px -20px 0 -20px;
+
+    h2 {
+      font-size: 18px;
+      gap: 8px;
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+
+  .tab-content {
+    padding: 16px;
+
+    .form-section {
+      padding: 16px;
+
+      .section-title {
+        font-size: 1rem;
+      }
+    }
+  }
+
+  .dialog-actions {
+    padding: 16px 20px;
+    margin: 0 -20px -20px -20px;
+    
+    .submit-button {
+      min-width: 120px;
+    }
+  }
+
+  .edit-part-tabs {
+    ::ng-deep .mat-mdc-tab-header {
+      .mat-mdc-tab-label-container {
+        .mdc-tab {
+          min-width: 70px;
+          padding: 0 8px;
+          
+          .mdc-tab__text-label {
+            font-size: 11px;
+          }
+        }
+      }
+    }
+    
+    ::ng-deep .mat-mdc-tab-body-wrapper {
+      .mat-mdc-tab-body {
+        .mat-mdc-tab-body-content {
+          // Mobile specific scrolling adjustments
+          &::-webkit-scrollbar {
+            width: 4px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Print Support
+@media print {
+  .dialog-header,
+  .dialog-actions {
+    display: none !important;
+  }
+
+  .dialog-content {
+    padding: 0 !important;
+  }
+
+  .edit-part-tabs {
+    ::ng-deep .mat-mdc-tab-header {
+      display: none !important;
+    }
+
+    ::ng-deep .mat-mdc-tab-body-wrapper {
+      .mat-mdc-tab-body {
+        &.mat-mdc-tab-body-active {
+          .mat-mdc-tab-body-content {
+            overflow: visible !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+// Global dialog container styling to match create dialog
+::ng-deep .part-edit-dialog-panel {
+  .mat-mdc-dialog-container {
+    max-width: 1200px;
+    width: 95vw;
+    max-height: 90vh;
+  }
+}

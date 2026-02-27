@@ -1,0 +1,72 @@
+.dashboard-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Toolbar Styling */
+.toolbar-title {
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+/* Grid Layout for Cards */
+.status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.status-card {
+  transition: transform 0.3s ease-in-out;
+  cursor: pointer;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  /* The background color is now set directly in the HTML via [style.background-color] */
+}
+
+.status-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+
+.card-icon-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  /* Using a slightly darker shade of the card's background or a default light grey */
+  background-color: rgba(0, 0, 0, 0.05); /* Adjusted for better contrast with light card backgrounds */
+}
+
+.card-icon {
+  font-size: 32px;
+}
+
+.count-display {
+  font-size: 3em;
+  font-weight: 700;
+  text-align: center;
+  margin: 0;
+}
+
+/* Recent Activity Section */
+.recent-activity {
+  margin-top: 20px;
+  padding: 20px;
+  background: #f8f8f8;
+  border-radius: 8px;
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}

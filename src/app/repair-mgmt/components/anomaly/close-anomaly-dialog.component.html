@@ -1,0 +1,45 @@
+<h2 mat-dialog-title>
+  <mat-icon color="warn">warning</mat-icon> Finalize Anomaly Closure
+</h2>
+
+<mat-dialog-content [formGroup]="closeForm">
+  <p>Anomaly ID: <strong>#{{ data.anomalyId }}</strong></p>
+  <p>
+    A mandatory comment is required to close this anomaly. Please detail the root cause and resolution steps.
+  </p>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Resolution Notes / Engineer Comment</mat-label>
+    <textarea
+      matInput
+      rows="5"
+      formControlName="engineerComment"
+      placeholder="e.g., Root cause was buffer overflow; fixed by implementing bounds checking. Verified in staging."
+    ></textarea>
+    
+    @if (closeForm.get('engineerComment')?.hasError('required')) {
+      <mat-error>
+        The engineer comment is **required**.
+      </mat-error>
+    }
+    
+    @if (closeForm.get('engineerComment')?.hasError('minlength')) {
+      <mat-error>
+        Comment must be at least 20 characters long.
+      </mat-error>
+    }
+
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button
+    mat-raised-button
+    color="primary"
+    (click)="onSubmit()"
+    [disabled]="closeForm.invalid"
+  >
+    Submit & Close
+  </button>
+</mat-dialog-actions>

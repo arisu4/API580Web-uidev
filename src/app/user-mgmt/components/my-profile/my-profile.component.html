@@ -1,0 +1,237 @@
+<div class="profile-container">
+  <mat-card>
+    <mat-card-content>
+      <mat-tab-group animationDuration="0ms">
+        <!-- Profile Tab -->
+        <mat-tab label="Profile">
+          <div class="tab-content">
+            <div *ngIf="isLoading" class="loading-container">
+              <mat-spinner diameter="50"></mat-spinner>
+              <p>Loading profile...</p>
+            </div>
+
+            <form *ngIf="!isLoading" [formGroup]="profileForm" class="profile-form">
+              <div class="form-header">
+                <h3>Personal Information</h3>
+                <div class="action-buttons">
+                  <button *ngIf="!isEditMode"
+                          mat-icon-button
+                          color="primary"
+                          type="button"
+                          matTooltip="Edit Profile"
+                          (click)="toggleEditMode()">
+                    <mat-icon>edit</mat-icon>
+                  </button>
+                  
+                  <ng-container *ngIf="isEditMode">
+                    <button mat-icon-button
+                            color="primary"
+                            type="button"
+                            matTooltip="Save Changes"
+                            (click)="onSave()"
+                            [disabled]="profileForm.invalid || isLoading">
+                      <mat-spinner *ngIf="isLoading" diameter="20"></mat-spinner>
+                      <mat-icon *ngIf="!isLoading">save</mat-icon>
+                    </button>
+                    <button mat-icon-button
+                            type="button"
+                            matTooltip="Cancel Editing"
+                            (click)="onCancel()"
+                            [disabled]="isLoading">
+                      <mat-icon>close</mat-icon>
+                    </button>
+                  </ng-container>
+                </div>
+              </div>
+
+              <div class="form-grid">
+                <!-- First Name -->
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>First Name</mat-label>
+                  <input matInput
+                         formControlName="firstName"
+                         placeholder="Enter first name"
+                         [class.error]="isFieldInvalid('firstName')">
+                  <mat-error *ngIf="isFieldInvalid('firstName')">
+                    {{ getFieldError('firstName') }}
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Last Name -->
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Last Name</mat-label>
+                  <input matInput
+                         formControlName="lastName"
+                         placeholder="Enter last name"
+                         [class.error]="isFieldInvalid('lastName')">
+                  <mat-error *ngIf="isFieldInvalid('lastName')">
+                    {{ getFieldError('lastName') }}
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- User ID -->
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>User ID</mat-label>
+                  <input matInput
+                         formControlName="userid"
+                         placeholder="User ID"
+                         readonly>
+                  <mat-hint>User ID cannot be changed</mat-hint>
+                </mat-form-field>
+
+                <!-- Email -->
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Email</mat-label>
+                  <input matInput
+                         type="email"
+                         formControlName="email"
+                         placeholder="Enter email address"
+                         [class.error]="isFieldInvalid('email')">
+                  <mat-error *ngIf="isFieldInvalid('email')">
+                    {{ getFieldError('email') }}
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Phone Number -->
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Phone Number</mat-label>
+                  <input matInput
+                         formControlName="phoneNumber"
+                         placeholder="Enter phone number"
+                         [class.error]="isFieldInvalid('phoneNumber')">
+                  <mat-error *ngIf="isFieldInvalid('phoneNumber')">
+                    {{ getFieldError('phoneNumber') }}
+                  </mat-error>
+                </mat-form-field>
+
+                <!-- Status -->
+                <mat-form-field appearance="outline" class="half-width">
+                  <mat-label>Status</mat-label>
+                  <mat-select formControlName="status">
+                    <mat-option *ngFor="let status of statusOptions" [value]="status">
+                      {{ status }}
+                    </mat-option>
+                  </mat-select>
+                  <mat-hint>Status can only be changed by administrators</mat-hint>
+                </mat-form-field>
+              </div>
+            </form>
+          </div>
+        </mat-tab>
+
+        <!-- Password Tab -->
+        <mat-tab label="Password">
+          <div class="password-tab">
+            <div class="password-card">
+              <div class="password-header">
+                <p class="password-title">Change your account password</p>
+              </div>
+
+              <form (ngSubmit)="onPasswordSubmit()" #passwordForm="ngForm" class="password-form">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Current Password</mat-label>
+                  <input 
+                    matInput 
+                    [type]="hideCurrentPassword ? 'password' : 'text'"
+                    [(ngModel)]="currentPassword"
+                    name="currentPassword"
+                    placeholder="Enter current password"
+                    required
+                    maxlength="50"
+                    autocomplete="current-password">
+                  <button 
+                    mat-icon-button 
+                    matSuffix 
+                    type="button"
+                    (click)="hideCurrentPassword = !hideCurrentPassword"
+                    [attr.aria-label]="'Hide password'"
+                    [attr.aria-pressed]="hideCurrentPassword">
+                    <mat-icon>{{hideCurrentPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                  </button>
+                  <mat-error>Current password is required</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>New Password</mat-label>
+                  <input 
+                    matInput 
+                    [type]="hideNewPassword ? 'password' : 'text'"
+                    [(ngModel)]="newPassword"
+                    name="newPassword"
+                    placeholder="Enter new password"
+                    required
+                    minlength="6"
+                    maxlength="50"
+                    autocomplete="new-password">
+                  <button 
+                    mat-icon-button 
+                    matSuffix 
+                    type="button"
+                    (click)="hideNewPassword = !hideNewPassword"
+                    [attr.aria-label]="'Hide password'"
+                    [attr.aria-pressed]="hideNewPassword">
+                    <mat-icon>{{hideNewPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                  </button>
+                  <mat-error>Password must be at least 6 characters</mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Confirm New Password</mat-label>
+                  <input 
+                    matInput 
+                    [type]="hideConfirmPassword ? 'password' : 'text'"
+                    [(ngModel)]="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="Confirm new password"
+                    required
+                    maxlength="50"
+                    autocomplete="new-password">
+                  <button 
+                    mat-icon-button 
+                    matSuffix 
+                    type="button"
+                    (click)="hideConfirmPassword = !hideConfirmPassword"
+                    [attr.aria-label]="'Hide password'"
+                    [attr.aria-pressed]="hideConfirmPassword">
+                    <mat-icon>{{hideConfirmPassword ? 'visibility_off' : 'visibility'}}</mat-icon>
+                  </button>
+                  <mat-error>Please confirm your password</mat-error>
+                </mat-form-field>
+
+                <div class="button-container">
+                  <button 
+                    mat-button 
+                    type="button"
+                    (click)="resetPasswordForm()"
+                    [disabled]="isSubmittingPassword"
+                    class="reset-link">
+                    Clear Form
+                  </button>
+                  
+                  <button 
+                    mat-raised-button 
+                    color="primary" 
+                    type="submit"
+                    [disabled]="!passwordForm.valid || isSubmittingPassword"
+                    class="submit-button">
+                    <mat-spinner *ngIf="isSubmittingPassword" diameter="20" class="button-spinner"></mat-spinner>
+                    <span *ngIf="!isSubmittingPassword">Change Password</span>
+                  </button>
+                </div>
+
+                <div class="password-requirements">
+                  <p><strong>Password Requirements:</strong></p>
+                  <ul>
+                    <li>At least 6 characters long</li>
+                    <li>Different from current password</li>
+                    <li>New password and confirmation must match</li>
+                  </ul>
+                </div>
+              </form>
+            </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card-content>
+  </mat-card>
+</div>

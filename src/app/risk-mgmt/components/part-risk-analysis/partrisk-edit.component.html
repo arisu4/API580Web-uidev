@@ -1,0 +1,74 @@
+<div mat-dialog-title class="dialog-title">
+  <div class="header-container">
+    <div class="title-section">
+      <h2>Edit Part Risks</h2>
+      <span class="asset-count">{{ data.count }} part(s) selected</span>
+    </div>
+    <button 
+      mat-icon-button 
+      (click)="onCancel()"
+      class="close-button"
+      aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+</div>
+<div mat-dialog-content class="dialog-content">
+  <form [formGroup]="editForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Probability of Failure (PoF)</mat-label>
+      <mat-select formControlName="pof">
+        @for (value of pofValues; track value) {
+          <mat-option [value]="value">{{ value }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+	  <mat-label>CoF - Economic</mat-label>
+	  <mat-select formControlName="cofEconomic">
+	    @for (value of cofValues; track value) {
+	      <mat-option [value]="value">{{ value }}</mat-option>
+	    }
+	  </mat-select>
+	</mat-form-field>
+
+	<mat-form-field appearance="outline" class="full-width">
+	  <mat-label>CoF - Safety</mat-label>
+	  <mat-select formControlName="cofSafety">
+	    @for (value of cofValues; track value) {
+	      <mat-option [value]="value">{{ value }}</mat-option>
+	    }
+	  </mat-select>
+	</mat-form-field>
+
+	<mat-form-field appearance="outline" class="full-width">
+	  <mat-label>CoF - Environment</mat-label>
+	  <mat-select formControlName="cofEnvironment">
+	    @for (value of cofValues; track value) {
+	      <mat-option [value]="value">{{ value }}</mat-option>
+	    }
+	  </mat-select>
+	</mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Update Reason</mat-label>
+      <textarea
+        matInput
+        formControlName="updateReason"
+        cdkTextareaAutosize
+        cdkAutosizeMinRows="3"
+        placeholder="Enter reason for risk assessment change..."
+        required
+      ></textarea>
+      <mat-error *ngIf="editForm.get('updateReason')?.hasError('required')">
+        Update Reason is required.
+      </mat-error>
+    </mat-form-field>
+    
+  </form>
+</div>
+<div mat-dialog-actions class="dialog-actions">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onApply()" [disabled]="editForm.invalid">Apply</button>
+</div>

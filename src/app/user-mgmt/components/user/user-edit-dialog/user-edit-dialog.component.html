@@ -1,0 +1,183 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title class="dialog-title">
+      <mat-icon class="title-icon">
+        {{ isEditMode ? 'edit' : 'person_add' }}
+      </mat-icon>
+      {{ title }}
+    </h2>
+    <button mat-icon-button
+            class="close-button"
+            (click)="onCancel()"
+            [disabled]="isLoading"
+            aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <form [formGroup]="userForm" (ngSubmit)="onSubmit()" class="user-form">
+      <!-- Error Display -->
+      <div *ngIf="error" class="error-message">
+        <mat-icon>error</mat-icon>
+        <span>{{ error }}</span>
+      </div>
+
+      <!-- Form Grid -->
+      <div class="form-grid">
+        <!-- First Name -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>First Name *</mat-label>
+          <input matInput
+                 formControlName="firstName"
+                 placeholder="Enter first name"
+                 [class.error]="isFieldInvalid('firstName')">
+          <mat-error *ngIf="isFieldInvalid('firstName')">
+            {{ getFieldError('firstName') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Last Name -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Last Name *</mat-label>
+          <input matInput
+                 formControlName="lastName"
+                 placeholder="Enter last name"
+                 [class.error]="isFieldInvalid('lastName')">
+          <mat-error *ngIf="isFieldInvalid('lastName')">
+            {{ getFieldError('lastName') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- User ID -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>User ID *</mat-label>
+          <input matInput
+                 formControlName="userid"
+                 placeholder="Enter user ID"
+                 [class.error]="isFieldInvalid('userid')">
+          <mat-error *ngIf="isFieldInvalid('userid')">
+            {{ getFieldError('userid') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Email *</mat-label>
+          <input matInput
+                 type="email"
+                 formControlName="email"
+                 placeholder="Enter email address"
+                 [class.error]="isFieldInvalid('email')">
+          <mat-error *ngIf="isFieldInvalid('email')">
+            {{ getFieldError('email') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Phone Number -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Phone Number</mat-label>
+          <input matInput
+                 formControlName="phoneNumber"
+                 placeholder="Enter phone number"
+                 [class.error]="isFieldInvalid('phoneNumber')">
+          <mat-error *ngIf="isFieldInvalid('phoneNumber')">
+            {{ getFieldError('phoneNumber') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Status -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Status *</mat-label>
+          <mat-select formControlName="status" 
+                      [class.error]="isFieldInvalid('status')">
+            <mat-option *ngFor="let status of statusOptions" [value]="status">
+              {{ status }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="isFieldInvalid('status')">
+            {{ getFieldError('status') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Roles -->
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>Roles</mat-label>
+          <mat-select formControlName="roles" 
+                      multiple
+                      [class.error]="isFieldInvalid('roles')">
+            <mat-option *ngFor="let role of availableRoles" [value]="role.id">
+              {{ role.roleName }}
+            </mat-option>
+          </mat-select>
+          <mat-hint>Select one or more roles for this user</mat-hint>
+          <mat-error *ngIf="isFieldInvalid('roles')">
+            {{ getFieldError('roles') }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Password Fields - Only for Create Mode -->
+        <ng-container *ngIf="!isEditMode">
+          <!-- Password -->
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Password *</mat-label>
+            <input matInput
+                   type="password"
+                   formControlName="password"
+                   placeholder="Enter password"
+                   [class.error]="isFieldInvalid('password')">
+            <mat-hint>Must contain uppercase, lowercase, number, and special character</mat-hint>
+            <mat-error *ngIf="isFieldInvalid('password')">
+              {{ getFieldError('password') }}
+            </mat-error>
+          </mat-form-field>
+
+          <!-- Confirm Password -->
+          <mat-form-field appearance="outline" class="half-width">
+            <mat-label>Confirm Password *</mat-label>
+            <input matInput
+                   type="password"
+                   formControlName="confirmPassword"
+                   placeholder="Confirm password"
+                   [class.error]="isFieldInvalid('confirmPassword')">
+            <mat-error *ngIf="isFieldInvalid('confirmPassword')">
+              {{ getFieldError('confirmPassword') }}
+            </mat-error>
+          </mat-form-field>
+        </ng-container>
+
+        <!-- Password Change Required -->
+        <div class="checkbox-section full-width">
+          <mat-checkbox formControlName="passwordChangeRequired" class="password-change-checkbox">
+            Require password change on first login
+          </mat-checkbox>
+          <div class="checkbox-help-text">
+            User will be prompted to change their password when they first log in
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-button
+            type="button"
+            (click)="onCancel()"
+            [disabled]="isLoading"
+            class="cancel-button">
+      <mat-icon>cancel</mat-icon>
+      Cancel
+    </button>
+
+    <button mat-raised-button
+            color="primary"
+            type="submit"
+            (click)="onSubmit()"
+            [disabled]="userForm.invalid || isLoading"
+            class="submit-button">
+      <mat-icon *ngIf="!isLoading">{{ isEditMode ? 'save' : 'person_add' }}</mat-icon>
+      <mat-spinner *ngIf="isLoading" diameter="16" class="button-spinner"></mat-spinner>
+      {{ isLoading ? 'Processing...' : submitButtonText }}
+    </button>
+  </div>
+</div>

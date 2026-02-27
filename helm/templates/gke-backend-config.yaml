@@ -1,0 +1,21 @@
+{{- if and .Values.healthCheck.enabled (eq .Values.depenv "gke") -}}
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: ui-angular-rbi-backend-config
+  namespace: {{ .Release.Namespace }}
+  labels:
+    {{- include "ui-angular-rbi.labels" . | nindent 4 }}
+spec:
+  healthCheck:
+    checkIntervalSec: {{ .Values.healthCheck.periodSeconds }}
+    timeoutSec: {{ .Values.healthCheck.timeoutSeconds }}
+    healthyThreshold: {{ .Values.healthCheck.successThreshold }}
+    unhealthyThreshold: {{ .Values.healthCheck.failureThreshold }}
+    type: HTTP
+    requestPath: {{ .Values.healthCheck.path }}
+    port: {{ .Values.service.targetPort }}
+  timeoutSec: 30
+  connectionDraining:
+    drainingTimeoutSec: 60
+{{- end }}

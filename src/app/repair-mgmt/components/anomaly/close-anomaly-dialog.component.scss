@@ -1,0 +1,34 @@
+/* Styles to ensure the comment field takes the full width of the dialog */
+.full-width {
+  width: 100%;
+}
+
+/* Style the title section for better visual hierarchy */
+mat-dialog-title {
+  display: flex; /* Allows icon and text to align */
+  align-items: center;
+  gap: 10px; /* Space between the icon and the text */
+  border-bottom: 1px solid #eee; /* Subtle separator */
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+}
+
+/* Style the icon within the title (using Angular Material's warn color) */
+mat-dialog-title mat-icon {
+  color: var(--mat-dialog-title-icon-color, #ffc107); /* Standard yellow/amber for warning */
+}
+
+/* Style the content area */
+mat-dialog-content {
+  padding-top: 5px; /* Add slight padding at the top */
+}
+
+/* Styles for the button actions area */
+mat-dialog-actions {
+  padding-top: 15px;
+}
+
+/* Ensure the text area itself uses available width */
+textarea {
+  resize: vertical; /* Allow resizing only vertically, not horizontally */
+}

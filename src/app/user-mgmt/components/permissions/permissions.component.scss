@@ -1,0 +1,251 @@
+// Permission Management Component Styles
+// Following User/Role component design pattern exactly
+
+.permissions-container {
+  padding: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.search-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 0 4px;
+
+  .search-input-wrapper {
+    flex: 1;
+    
+    .search-input {
+      width: 100%;
+      max-width: 400px;
+
+      .mat-mdc-form-field-subscript-wrapper {
+        display: none;
+      }
+    }
+  }
+
+  .search-icon-clickable {
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: #1976d2;
+    }
+  }
+
+  .action-buttons {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    
+    .refresh-icon-btn, .add-icon-btn {
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      min-width: 40px;
+      padding: 0;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background-color: rgba(0, 0, 0, 0.04);
+        transform: scale(1.05);
+      }
+
+      .mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+
+    .add-icon-btn {
+      // color: #1976d2;
+      // color: rgb(63 83 181);
+      color: rgba(89, 0, 0, 1);
+      // &:hover {
+      //   background-color: rgba(25, 118, 210, 0.04);
+      // }
+    }
+  }
+}
+
+.table-container {
+  flex: 1;
+  overflow: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  background: white;
+
+  .data-table {
+    width: 100%;
+    background: transparent;
+
+    .mat-mdc-header-row {
+      // background-color: #f8f9fa;
+      // background-color: #ef8a90;
+      background-color: rgb(70 0 0);
+      border-bottom: 2px solid #e9ecef;
+    }
+
+    .mat-mdc-header-cell {
+      font-weight: 600;
+      // color: #495057;
+      // color: rgba(0, 0, 0, 1);
+      color: #fff;
+      padding: 16px 12px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+      // border-right: 1px solid #e9ecef;
+     
+
+      &:last-child {
+        border-right: none;
+        text-align: center;
+      }
+    }
+
+    .mat-mdc-cell {
+      padding: 12px;
+      border-right: 1px solid #f1f3f4;
+      font-size: 14px;
+      color: #333;
+
+      &:last-child {
+        border-right: none;
+        text-align: center;
+      }
+    }
+
+    .mat-mdc-row {
+      border-bottom: 1px solid #f1f3f4;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #f8f9fa;
+      }
+
+      &:last-child {
+        border-bottom: none;
+      }
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  flex: 1;
+
+  mat-spinner {
+    margin-bottom: 20px;
+  }
+
+  p {
+    color: #666;
+    font-size: 16px;
+    margin: 0;
+  }
+}
+
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: #999;
+  flex: 1;
+
+  mat-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    margin-bottom: 20px;
+    color: #ccc;
+  }
+
+  p {
+    margin: 0 0 10px 0;
+    color: #666;
+    font-size: 16px;
+  }
+
+  .create-first-button {
+    margin-top: 20px;
+    background-color: #F00;
+    
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+      margin-bottom: 0;
+    }
+  }
+}
+
+.action-menu-trigger {
+  color: #666;
+  transition: all 0.2s ease;
+
+  &:hover {
+    color: #333;
+    background-color: rgba(0, 0, 0, 0.04);
+    transform: scale(1.05);
+  }
+}
+
+// Menu Styles
+::ng-deep {
+  .mat-mdc-menu-panel {
+    .mat-mdc-menu-item {
+      font-size: 14px;
+      
+      &.delete-action {
+        color: #d32f2f;
+        
+        .mat-icon {
+          color: #d32f2f;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 768px) {
+  .search-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    .search-input-wrapper .search-input {
+      max-width: none;
+    }
+
+    .action-buttons {
+      justify-content: flex-end;
+    }
+  }
+
+  .table-container .data-table {
+    .mat-mdc-header-cell,
+    .mat-mdc-cell {
+      padding: 8px;
+      font-size: 13px;
+    }
+  }
+}
+
+
+//new add
+

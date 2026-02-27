@@ -1,0 +1,213 @@
+<div class="facility-container">
+  <!-- Search Section -->
+  <div class="search-container">
+    <mat-form-field appearance="outline" class="search-input">
+      <mat-label>Search facilities...</mat-label>
+      <input 
+        matInput 
+        [(ngModel)]="searchTerm" 
+        placeholder="Name, ID, location, or industry"
+        (keyup.enter)="onSearch()">
+      <button 
+        mat-icon-button 
+        matSuffix 
+        (click)="onSearch()"
+        class="search-icon-btn"
+        matTooltip="Search">
+        <mat-icon>search</mat-icon>
+      </button>
+    </mat-form-field>
+    
+    <div class="refresh-container">
+      <button
+        *ngIf="canInitiatePreInspection()"
+        mat-icon-button
+        color="primary"
+        (click)="onInitiatePreInspection2()"
+        class="inspection-icon-btn"
+        matTooltip="Initiate Pre-Inspection">
+        <!-- <img src="assets/inspection-22.png" alt="Inspection" style="width: 24px; height: 24px;"> -->
+         <!-- <img src="assets/Inspection-23.png" alt="Inspection" style="width: 30px; height: 30px;"> -->
+         <img src="assets/falityicon.png" class="custom-icon" alt="Inspection">
+      </button>
+      
+      <!-- <button 
+        *ngIf="canCreate()"
+        mat-icon-button 
+        color="primary" 
+        (click)="onAdd()"
+        class="add-icon-btn"
+        matTooltip="Add New Facility"> -->
+        <!-- <mat-icon>add</mat-icon> -->
+        <!-- <mat-icon>add_circle</mat-icon>
+      </button> -->
+      <button 
+  *ngIf="canCreate()"
+  mat-icon-button 
+  (click)="onAdd()"
+  class="add-icon-btn"
+  matTooltip="Add New Facility">
+  <mat-icon class="custom-add-icon">add_circle</mat-icon>
+
+</button>
+      
+      <!-- Combined Import/Export Button with Dropdown -->
+      <!-- <button 
+        *ngIf="canCreate()"
+        mat-icon-button 
+        color="primary" 
+        [matMenuTriggerFor]="importExportMenu"
+        class="import-export-btn"
+        [disabled]="loading || uploading"
+        matTooltip="Import/Export Data"> -->
+        <!-- <mat-icon *ngIf="!uploading">import_export</mat-icon> -->
+        <!-- <mat-icon *ngIf="!uploading">file_download</mat-icon>
+        <mat-icon *ngIf="uploading" class="spinner-icon">autorenew</mat-icon>
+      </button> -->
+
+        <button 
+        *ngIf="canCreate()"
+        mat-icon-button 
+        color="primary" 
+        [matMenuTriggerFor]="importExportMenu"
+        class="import-export-btn"
+        [disabled]="loading || uploading"
+        matTooltip="Import/Export Data">
+        <!-- <mat-icon *ngIf="!uploading">import_export</mat-icon> -->
+        <mat-icon class="custom-add-icon" *ngIf="!uploading">file_download</mat-icon>
+        <mat-icon *ngIf="uploading" class="spinner-icon">autorenew</mat-icon>
+      </button>
+      
+      <mat-menu #importExportMenu="matMenu">
+        <button mat-menu-item 
+                (click)="onUpload()" 
+                [disabled]="uploading"
+                class="import-menu-item">
+          <mat-icon>upload</mat-icon>
+          <span>Import from Excel</span>
+        </button>
+        <button mat-menu-item 
+                (click)="onDownloadTemplate()" 
+                [disabled]="loading || uploading"
+                class="export-menu-item">
+          <mat-icon>download</mat-icon>
+          <span>Export to Excel</span>
+        </button>
+      </mat-menu>
+      
+      <button 
+        mat-icon-button 
+        color="accent" 
+        (click)="onRefresh()"
+        class="refresh-icon-btn"
+        [disabled]="loading || uploading"
+        matTooltip="Refresh all data">
+        <!-- <mat-icon>refresh</mat-icon> -->
+        <mat-icon>sync</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Hidden file input for upload -->
+  <input 
+    type="file" 
+    #fileInput 
+    (change)="onFileSelected($event)"
+    accept=".xlsx,.xls"
+    style="display: none;">
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading || uploading" class="loading-container">
+    <mat-spinner diameter="50"></mat-spinner>
+    <p *ngIf="loading">Loading facilities...</p>
+    <p *ngIf="uploading">Uploading file...</p>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-container" *ngIf="!loading && !uploading">
+    <table mat-table [dataSource]="filteredData" class="data-table">
+      <!-- Dynamic columns generated from view configuration -->
+      <ng-container *ngFor="let column of columnConfig" [matColumnDef]="column.key">
+        <th mat-header-cell *matHeaderCellDef 
+            [style.width]="column.width">
+          {{ column.displayName }}
+        </th>
+        <td mat-cell *matCellDef="let element" [ngSwitch]="column.key">
+          <!-- Special handling for actions column -->
+          <ng-container *ngSwitchCase="'actions'">
+            <button 
+              mat-icon-button 
+              [matMenuTriggerFor]="actionMenu"
+              [matMenuTriggerData]="{facility: element}"
+              class="action-menu-trigger">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            
+            <mat-menu #actionMenu="matMenu">
+              <ng-template matMenuContent let-facility="facility">
+                <button mat-menu-item 
+                        (click)="onSelect(facility)" 
+                        class="select-action"
+                        [class.selected-state]="isSelected(facility)">
+                  <mat-icon>{{ isSelected(facility) ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+                  <span>{{ isSelected(facility) ? 'Deselect' : 'Select' }}</span>
+                </button>
+                <mat-divider></mat-divider>
+                <button 
+                  *ngIf="canInitiatePreInspection()"
+                  mat-menu-item 
+                  (click)="onInitiatePreInspection(facility)">
+                  <mat-icon>
+                    <img src="assets/inspection-22.png" alt="Inspection" style="width: 20px; height: 20px;">
+                  </mat-icon>
+                  <span>Initiate Pre-Inspection</span>
+                </button>
+                <mat-divider *ngIf="canInitiatePreInspection()"></mat-divider>
+                <button mat-menu-item (click)="onView(facility)">
+                  <mat-icon>visibility</mat-icon>
+                  <span>View Details</span>
+                </button>
+                <button 
+                  *ngIf="canUpdate()"
+                  mat-menu-item 
+                  (click)="onEdit(facility)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Edit</span>
+                </button>
+                <button mat-menu-item (click)="onProcessUnits(facility)">
+                  <mat-icon>engineering</mat-icon>
+                  <span>Process System</span>
+                </button>
+                <mat-divider *ngIf="canDelete()"></mat-divider>
+                <button 
+                  *ngIf="canDelete()"
+                  mat-menu-item 
+                  (click)="onDelete(facility)" 
+                  class="delete-action">
+                  <mat-icon>delete</mat-icon>
+                  <span>Delete</span>
+                </button>
+              </ng-template>
+            </mat-menu>
+          </ng-container>
+          
+          <!-- Generic data display for all other columns -->
+          <ng-container *ngSwitchDefault>
+            {{ getColumnValue(element, column.key) }}
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row 
+          *matRowDef="let row; columns: displayedColumns;" 
+          [class.selected-row]="isSelected(row)"></tr>
+    </table>
+
+    <!-- No data message -->
+    <div *ngIf="filteredData.length === 0" class="no-data">
+      <mat-icon>search_off</mat-icon>
+      <p>No facilities found matching your search criteria.</p>
+    </div>
+  </div>
+</div>

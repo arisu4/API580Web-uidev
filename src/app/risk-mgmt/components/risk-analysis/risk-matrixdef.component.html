@@ -1,0 +1,98 @@
+<div class="main-container">
+  @if (loading) {
+    <div class="spinner-container">
+      <mat-spinner></mat-spinner>
+    </div>
+  } @else {
+
+	<mat-card class="risk-matrix-card">
+	  <mat-card-header>
+	    <mat-card-title class="title">Risk Matrix Definition</mat-card-title>
+	  </mat-card-header>
+	  <mat-card-content class="matrix-container">
+	    <div class="matrix-header">
+	      <span class="cof-axis-label">Consequence of Failure (CoF)</span>
+	      <div class="cof-labels-wrapper">
+	        @for(label of cofLabels; track label) {
+	          <span class="cof-label">{{ label }}</span>
+	        }
+	      </div>
+	    </div>
+	    
+	    <div class="matrix-content">
+	      <span class="pof-axis-label">Probability of Failure (PoF)</span>
+	      
+	      <div class="risk-grid-wrapper">
+	        <div class="pof-labels-wrapper">
+	          @for(label of pofLabels; track label) {
+	            <span class="pof-label">{{ label }}</span>
+	          }
+	        </div>
+	        
+	        <mat-grid-list [cols]="columns" rowHeight="80px" class="risk-grid">
+	          @for(risk of riskMatrixData; track risk) {
+	            <mat-grid-tile [style.background]="getRiskColor(risk.risk_level)">
+	              <div class="tile-content">
+	        		<div class="risk-level">{{ risk.risk_level }}</div>
+	      		  </div>
+	            </mat-grid-tile>
+	          }
+	        </mat-grid-list>
+	      </div>
+	    </div>
+	    	    
+	    <!--  Aggregate Tables -->
+	    <div class="table-container">
+	
+		    <div class="aggregate-table">
+		    <h3>PoF Definition</h3>
+		    <table>
+		      <thead>
+		        <tr>
+		          <th>PoF Category</th>
+		          <th>Description</th>
+		        </tr>
+		      </thead>
+		      <tbody>
+		        @for(pof of aggregatedPoFData; track pof) {
+		          <tr>
+		            <td [style.background-color]="getRiskColor(pof.pof_level)">{{ pof.pof_level }}</td>
+		            <td style="text-align: center;">
+		              <p>{{pof.description}}</p>
+		            </td>
+		          </tr>
+		        }
+		      </tbody>
+		    </table>
+		  </div>
+		
+		  <div class="aggregate-table">
+		    <h3>CoF Definition</h3>
+		    <table>
+		      <thead>
+		        <tr>
+		          <th>CoF Category</th>
+		          <th>Economic</th>
+   		          <th>Safety</th>
+   		          <th>Environment</th>
+		        </tr>
+		      </thead>
+		      <tbody>
+		        @for(cof of aggregatedCoFData; track cof) {
+		          <tr>
+		            <td [style.background-color]="getRiskColor(cof.cof_level)">{{ cof.cof_level }}</td>
+		            <td style="text-align: center;">{{cof.ecoDesc}}</td>
+		            <td style="text-align: center;">{{cof.safetyDesc}}</td>
+   		            <td style="text-align: center;">{{cof.envDesc}}</td>
+		          </tr>
+		        }
+		      </tbody>
+		    </table>
+		  </div>
+	
+	  </div>    
+	    
+	  </mat-card-content>
+	</mat-card>
+}
+</div>

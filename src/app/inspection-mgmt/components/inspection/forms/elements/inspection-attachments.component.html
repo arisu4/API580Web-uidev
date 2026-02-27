@@ -1,0 +1,51 @@
+@if(isViewMode) {
+    <h3 class="header-title">Uploaded Photos/Sketches:</h3>
+    
+    <mat-list>
+        @for(file of uploadedFiles; track file; let i = $index) {
+            <mat-list-item>
+                <mat-icon matListItemIcon>attach_file</mat-icon>
+                <div matListItemTitle class="file-link" (click)="onPreviewClick(file)">
+                    {{ file.fileName }} ({{ (file.fileSize / 1024 / 1024) | number:'1.2-2' }} MB)
+                </div>
+                <button mat-icon-button (click)="onFileRemove(i)" matListItemMeta>
+                    <mat-icon color="warn">delete</mat-icon>
+                </button>
+            </mat-list-item>
+        }
+    </mat-list>
+    
+} @else {
+    <h3 class="header-title">Submit Photos/Sketches:</h3>
+    
+    <div class="drop-zone" 
+         appDragDrop 
+         (fileDropped)="onFileDropped($event)"
+         (click)="fileInput.click()">
+        
+        <mat-icon class="upload-icon">cloud_upload</mat-icon>
+        <p class="upload-text">Drag and drop files here or <span class="browse-link">browse</span></p>
+        <p class="upload-subtext">Images, PDFs, Excel, or Word (Max 10MB recommended)</p>
+        
+        <input type="file" #fileInput multiple hidden
+               (change)="onNewFileSelected($event)" 
+               accept="image/*, application/pdf, .xlsx, .xls, .doc, .docx">
+    </div>
+
+    @if(filesToUpload.length > 0) {
+        <div class="upload-queue">
+            <h4 class="queue-title">Files ready for upload:</h4>
+            <mat-list>
+                @for(file of filesToUpload; track file; let i = $index) {
+                    <mat-list-item>
+                        <mat-icon matListItemIcon>insert_drive_file</mat-icon>
+                        <div matListItemTitle>{{ file.name }} ({{ (file.size / 1024 / 1024) | number:'1.2-2' }} MB)</div>
+                        <button mat-icon-button (click)="onFileRemove(i)" matListItemMeta>
+                            <mat-icon>close</mat-icon>
+                        </button>
+                    </mat-list-item>
+                }
+            </mat-list>
+        </div>
+    }
+}

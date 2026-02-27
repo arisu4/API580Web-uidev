@@ -1,0 +1,56 @@
+<div class="preinspection-container">
+  <div class="preinspection-card">
+    <div class="preinspection-header">
+      <p class="preinspection-title">Submit Pre-inspection Request</p>
+    </div>
+
+    <form [formGroup]="requestForm" (ngSubmit)="onSubmit()" class="preinspection-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Job Type</mat-label>
+        <input 
+          matInput 
+          formControlName="jobType"
+          readonly>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Facility Name</mat-label>
+        <input 
+          matInput 
+          formControlName="facilityName"
+          readonly>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Request Name</mat-label>
+        <input 
+          matInput 
+          formControlName="name"
+          placeholder="Enter request name">
+        <mat-error *ngIf="requestForm.controls.name.invalid && requestForm.controls.name.touched">
+          Request Name is required
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Description (Optional)</mat-label>
+        <textarea 
+          matInput 
+          formControlName="description"
+          placeholder="Enter description"
+          rows="3"></textarea>
+      </mat-form-field>
+
+      <div class="button-container">
+        <button 
+          mat-raised-button 
+          color="primary" 
+          type="submit" 
+          class="submit-button"
+          [disabled]="!requestForm.valid">
+          Submit Request
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

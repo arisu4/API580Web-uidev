@@ -1,0 +1,99 @@
+/* src/app/risk-trends/risk-trends.component.scss */
+
+.risk-trends-card {
+    max-width: 900px;
+    margin: 20px auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+}
+
+mat-card-header {
+    padding-bottom: 0;
+}
+
+mat-card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #3f51b5; /* Angular Material Primary Color */
+}
+
+mat-card-subtitle {
+    font-size: 1em;
+    color: #607d8b; /* Grey-blue for subtitle */
+    margin-top: 5px;
+}
+
+.data-summary-header {
+    margin-top: 30px;
+    margin-bottom: 15px;
+    font-size: 1.25em;
+    font-weight: 500;
+    border-bottom: 2px solid #eeeeee;
+    padding-bottom: 5px;
+}
+
+/* --- Risk Data Table Styling --- */
+
+.risk-data-table {
+    width: 100%;
+    margin-bottom: 20px;
+    
+    /* Remove default Mat table shadows for a cleaner look inside the card */
+    box-shadow: none; 
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+	
+	.mat-mdc-header-cell {
+	  font-weight: 600;
+	  color: #424242;
+	  background-color: lightcyan;
+	  white-space: nowrap;
+	}
+
+}
+
+
+.risk-data-table th.mat-header-cell {
+    background-color: #fafafa;
+    font-weight: 600;
+    color: #333;
+}
+
+.risk-data-table td.mat-cell {
+    padding: 10px 12px;
+}
+
+/* Style for the first column (Metric Name) */
+.risk-data-table td:first-child {
+    width: 45%;
+    font-weight: 500;
+}
+
+/* --- Alerting Styles (Acceptance Criteria) --- */
+
+/* Used for 'Overdue' or 'High Risk' status */
+.alert-danger {
+    color: #c0392b; /* Deep Red for danger/overdue */
+    font-weight: bold;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: #fcebeb; /* Very light red background */
+    display: inline-block;
+    text-transform: uppercase;
+}
+
+/* --- Chart Container --- */
+
+.chart-container {
+    /* Define height for the chart to ensure Highcharts renders correctly */
+    height: 450px; 
+    width: 100%;
+    padding: 10px 0;
+}
+
+/* Optional: Add custom styling for specific tooltips or labels if needed for Highcharts, 
+   but it's generally best to manage those via the chartOptions in TypeScript. */

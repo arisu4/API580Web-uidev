@@ -1,0 +1,155 @@
+<div class="main-container">
+  @if (loading) {
+  <div class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+  } @else {
+  <mat-card class="risk-ranking-card">
+    <mat-card-header class="card-header">
+      <mat-card-title class="title">Asset Risk Ranking</mat-card-title>
+      <p class="last-assessed">Last assessed on: {{ lastAssessedOn | date:'medium' }}</p>
+    </mat-card-header>
+    <mat-card-content>
+      <div class="search-and-edit-container">
+        <!-- Search field for filtering the table -->
+        <mat-form-field appearance="outline" class="full-width-input">
+          <mat-label>Search Assets</mat-label>
+          <input matInput (keyup)="applyFilter($event)" placeholder="Filter by any value">
+          @if (filterValue()) {
+          <button matSuffix mat-icon-button aria-label="Clear" (click)="clearFilter()">
+            <mat-icon>close</mat-icon>
+          </button>
+          } @else {
+          <mat-icon matSuffix>search</mat-icon>
+          }
+        </mat-form-field>
+        
+        <div class="action-buttons">
+          <button 
+            mat-icon-button 
+            color="primary" 
+            [matMenuTriggerFor]="importExportMenu"
+            class="import-export-btn"
+            [disabled]="loading"
+            matTooltip="Import/Export Data">
+            <mat-icon>import_export</mat-icon>
+          </button>
+          
+          <mat-menu #importExportMenu="matMenu">
+            <button mat-menu-item 
+                    (click)="onImportExcel()" 
+                    [disabled]="loading"
+                    class="import-menu-item">
+              <mat-icon>upload</mat-icon>
+              <span>Import from Excel</span>
+            </button>
+            <button mat-menu-item 
+                    (click)="onExportExcel()" 
+                    [disabled]="loading"
+                    class="export-menu-item">
+              <mat-icon>download</mat-icon>
+              <span>Export to Excel</span>
+            </button>
+          </mat-menu>
+          
+          <button 
+            mat-icon-button 
+            color="primary" 
+            [disabled]="!selection.hasValue()" 
+            (click)="onEditClick()"
+            class="edit-icon-btn"
+            matTooltip="Edit Selected">
+            <mat-icon>edit</mat-icon>
+          </button>
+          
+          <button 
+            mat-icon-button 
+            color="primary" 
+            [disabled]="!edited" 
+            (click)="onSaveClick()"
+            class="save-icon-btn"
+            matTooltip="Save Changes">
+            <mat-icon>save</mat-icon>
+          </button>
+        </div>
+
+      </div>
+
+      <div class="table-container">
+        <mat-table [dataSource]="dataSource" matSort>
+          <!-- Checkbox Column -->
+          <ng-container matColumnDef="select">
+            <mat-header-cell *matHeaderCellDef>
+              <mat-checkbox (change)="$event ? toggleAllRows() : null" [checked]="selection.hasValue() && isAllSelected()"
+                [indeterminate]="selection.hasValue() && !isAllSelected()" [aria-label]="checkboxLabel()">
+              </mat-checkbox>
+            </mat-header-cell>
+            <mat-cell *matCellDef="let row">
+              <mat-checkbox (click)="$event.stopPropagation()" (change)="$event ? selection.toggle(row) : null"
+                [checked]="selection.isSelected(row)" [aria-label]="checkboxLabel(row)">
+              </mat-checkbox>
+            </mat-cell>
+          </ng-container>
+
+          <!-- Asset Name Column -->
+          <ng-container matColumnDef="assetName">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> Asset </mat-header-cell>
+            <mat-cell *matCellDef="let element">
+              <a [routerLink]="['/risk/assets', element.id]" class="asset-link">
+                {{ element.assetName }}
+              </a>
+            </mat-cell>
+          </ng-container>
+
+          <!-- PoF Column -->
+          <ng-container matColumnDef="pof">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> PoF </mat-header-cell>
+            <mat-cell *matCellDef="let element" [ngStyle]="{'color': getRiskColor(element.pof)}">
+              {{ element.pof }}
+            </mat-cell>
+          </ng-container>
+
+          <!-- CoF Column -->
+          <ng-container matColumnDef="cof">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> CoF </mat-header-cell>
+            <mat-cell *matCellDef="let element" [ngStyle]="{'color': getRiskColor(element.cof)}">
+              {{ element.cof }}
+            </mat-cell>
+          </ng-container>
+
+          <!-- Risk Level Column -->
+          <ng-container matColumnDef="riskLevel">
+            <mat-header-cell *matHeaderCellDef mat-sort-header> Risk </mat-header-cell>
+            <mat-cell *matCellDef="let element" [ngStyle]="{'color': getRiskColor(element.riskLevel)}">
+              {{ element.riskLevel }}
+            </mat-cell>
+          </ng-container>
+
+          <mat-header-row *matHeaderRowDef="displayedColumns" class="bold-header-row"></mat-header-row>
+          <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+        </mat-table>
+
+        <!-- Paginator for handling multiple pages of data -->
+        <mat-paginator [pageSizeOptions]="[20, 50, 100]" showFirstLastButtons></mat-paginator>
+
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <hr>
+
+  <div class="button-container">
+    <!-- Plan Inspection may not be required for Assets. 
+    <a mat-raised-button color="primary"
+    	[disabled]="!selection.hasValue()" (click)="planInspection()">
+      Plan Inspection
+    </a>
+    --->
+
+    <!-- Button 2 -->
+    <a [routerLink]="['/risk/assets/matrix']" mat-raised-button color="accent">
+      Back to Risk Matrix
+    </a>
+  </div>
+  }
+</div>

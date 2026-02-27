@@ -1,0 +1,1645 @@
+<div class="dialog-header">
+  <h2 mat-dialog-title>
+    <mat-icon>edit</mat-icon>
+    Edit Part
+  </h2>
+  <button mat-icon-button mat-dialog-close class="close-button">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<!-- Loading Spinner -->
+<div *ngIf="isLoading" class="loading-container">
+  <mat-spinner diameter="50"></mat-spinner>
+  <p>Loading part data...</p>
+</div>
+
+<div *ngIf="!isLoading">
+  <mat-dialog-content class="dialog-content">
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" class="edit-part-tabs">
+      
+      <!-- Basic Tab -->
+      <mat-tab label="Basic">
+        <div class="tab-content">
+          <form [formGroup]="partForm" class="part-form">
+            <div class="form-section">
+              <h3 class="section-title">Basic Part Information</h3>
+              
+              <!-- Part Name -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Part Name</mat-label>
+                <input matInput 
+                       formControlName="partName"
+                       placeholder="Enter part name"
+                       [class.error]="partForm.get('partName')?.invalid && partForm.get('partName')?.touched">
+                <mat-error *ngIf="partForm.get('partName')?.invalid && partForm.get('partName')?.touched">
+                  {{getFieldErrorMessage('partName')}}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Part Description -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Part Description</mat-label>
+                <textarea matInput 
+                         formControlName="partDescription"
+                         placeholder="Enter detailed part description"
+                         rows="3"
+                         [class.error]="partForm.get('partDescription')?.invalid && partForm.get('partDescription')?.touched">
+                </textarea>
+                <mat-error *ngIf="partForm.get('partDescription')?.invalid && partForm.get('partDescription')?.touched">
+                  {{getFieldErrorMessage('partDescription')}}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Asset Selection -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Asset</mat-label>
+                <mat-select formControlName="assetId"
+                           [class.error]="partForm.get('assetId')?.invalid && partForm.get('assetId')?.touched">
+                  <mat-option *ngFor="let asset of assets" [value]="asset.assetId">
+                    {{asset.assetName}}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="partForm.get('assetId')?.invalid && partForm.get('assetId')?.touched">
+                  {{getFieldErrorMessage('assetId')}}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Part Type Selection -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Part Type</mat-label>
+                <mat-select formControlName="partTypeId"
+                           [class.error]="partForm.get('partTypeId')?.invalid && partForm.get('partTypeId')?.touched">
+                  <mat-option *ngFor="let partType of partTypes" [value]="partType.id">
+                    {{partType.name}}
+                  </mat-option>
+                </mat-select>
+                <mat-error *ngIf="partForm.get('partTypeId')?.invalid && partForm.get('partTypeId')?.touched">
+                  {{getFieldErrorMessage('partTypeId')}}
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- General Tab -->
+      <mat-tab label="General">
+        <div class="tab-content">
+          <form [formGroup]="generalForm" class="general-form">
+            <div class="form-section">
+              <h3 class="section-title">General Information</h3>
+              
+              <!-- Basic General Fields -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Detailed Assessment</mat-label>
+                <input matInput formControlName="detailedAssessment" placeholder="Assessment details">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Reference</mat-label>
+                <input matInput formControlName="reference" placeholder="Reference number">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Service Start Date</mat-label>
+                <input matInput [matDatepicker]="serviceStartDatePicker" formControlName="serviceStartDate">
+                <mat-datepicker-toggle matSuffix [for]="serviceStartDatePicker"></mat-datepicker-toggle>
+                <mat-datepicker #serviceStartDatePicker></mat-datepicker>
+              </mat-form-field>
+
+              <!-- MIC Information -->
+              <h4 class="subsection-title">MIC Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>MIC Diagnosed</mat-label>
+                  <mat-select formControlName="micDiagnosed">
+                    <mat-option value="YES">Yes</mat-option>
+                    <mat-option value="NO">No</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>MIC Cleaning</mat-label>
+                  <mat-select formControlName="micCleaning">
+                    <mat-option value="YES">Yes</mat-option>
+                    <mat-option value="NO">No</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>MIC Dead Legs Controlled</mat-label>
+                <mat-select formControlName="micDeallegsControlled">
+                  <mat-option value="YES">Yes</mat-option>
+                  <mat-option value="NO">No</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <!-- Operating Information -->
+              <h4 class="subsection-title">Operating Information</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Isolatable Section</mat-label>
+                <input matInput formControlName="isolatableSection" placeholder="Section details">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>External Key</mat-label>
+                <input matInput formControlName="externalKey" placeholder="External reference">
+              </mat-form-field>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Product Service</mat-label>
+                  <input matInput formControlName="productService" placeholder="Service type">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Flow Rate</mat-label>
+                  <input matInput type="number" formControlName="flowRate" placeholder="Flow rate">
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Product Service Description</mat-label>
+                <textarea matInput formControlName="productServiceDescription" 
+                         placeholder="Detailed product service description" rows="2"></textarea>
+              </mat-form-field>
+
+              <!-- Pressure Information -->
+              <h4 class="subsection-title">Pressure Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Min Operating Pressure</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="minOperatingPressure">
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Max Operating Pressure</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="maxOperatingPressure">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Min Actual Pressure</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="minActualPressure">
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Max Actual Pressure</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="maxActualPressure">
+                </mat-form-field>
+              </div>
+
+              <!-- Temperature Information -->
+              <h4 class="subsection-title">Temperature Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Min Operating Temperature</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="minOperatingTemperature">
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Max Operating Temperature</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="maxOperatingTemperature">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Min Actual Temperature</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="minActualTemperature">
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Max Actual Temperature</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="maxActualTemperature">
+                </mat-form-field>
+              </div>
+
+              <!-- Environment Information -->
+              <h4 class="subsection-title">Environment Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Water Present</mat-label>
+                  <mat-select formControlName="waterPresent">
+                    <mat-option value="YES">Yes</mat-option>
+                    <mat-option value="NO">No</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Sand Present</mat-label>
+                  <mat-select formControlName="sandPresent">
+                    <mat-option value="YES">Yes</mat-option>
+                    <mat-option value="NO">No</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Notes -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Notes</mat-label>
+                <textarea matInput formControlName="notes" 
+                         placeholder="Additional notes and comments" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- Design Tab -->
+      <mat-tab label="Design">
+        <div class="tab-content">
+          <form [formGroup]="designForm" class="design-form">
+            <div class="form-section">
+              <h3 class="section-title">Design Information</h3>
+              
+              <!-- Basic Design Fields -->
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Nominal Thickness</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="nominalThickness">
+                  <mat-hint>mm or inches</mat-hint>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Outside Diameter</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="outsideDiameter">
+                  <mat-hint>mm or inches</mat-hint>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Length</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="length">
+                  <mat-hint>mm or inches</mat-hint>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Design Life</mat-label>
+                  <input matInput type="number" formControlName="designLife" placeholder="Years">
+                </mat-form-field>
+              </div>
+
+              <!-- Material Information -->
+              <h4 class="subsection-title">Material Information</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Material</mat-label>
+                <input matInput formControlName="material" placeholder="Material grade/specification">
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Material Description</mat-label>
+                <textarea matInput formControlName="materialDescription" 
+                         placeholder="Detailed material description" rows="2"></textarea>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Joint Efficiency</mat-label>
+                <input matInput type="number" step="0.01" min="0" max="1" formControlName="jointEfficiency">
+                <mat-hint>0.0 to 1.0</mat-hint>
+              </mat-form-field>
+
+              <!-- Design Pressure & Temperature -->
+              <h4 class="subsection-title">Design Pressure & Temperature</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Min Design Pressure</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="minDesignPressure">
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Max Design Pressure</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="maxDesignPressure">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Min Design Temperature</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="minDesignTemperature">
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Max Design Temperature</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="maxDesignTemperature">
+                </mat-form-field>
+              </div>
+
+              <!-- Insulation Information -->
+              <h4 class="subsection-title">Insulation Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Insulated</mat-label>
+                  <mat-select formControlName="insulated">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Insulation Condition</mat-label>
+                  <mat-select formControlName="insulationCondition">
+                    <mat-option *ngFor="let option of conditionOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Insulation Date</mat-label>
+                <input matInput [matDatepicker]="insulationDatePicker" formControlName="insulationDate">
+                <mat-datepicker-toggle matSuffix [for]="insulationDatePicker"></mat-datepicker-toggle>
+                <mat-datepicker #insulationDatePicker></mat-datepicker>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Water Retaining</mat-label>
+                <mat-select formControlName="waterRetaining">
+                  <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                    {{ option.label }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <!-- Coating Information -->
+              <h4 class="subsection-title">Coating Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Internal Coating</mat-label>
+                  <mat-select formControlName="internalCoating">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Internal Coating Condition</mat-label>
+                  <mat-select formControlName="internalCoatingCondition">
+                    <mat-option *ngFor="let option of conditionOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Internal Coating Date</mat-label>
+                <input matInput [matDatepicker]="internalCoatingDatePicker" formControlName="internalCoatingDate">
+                <mat-datepicker-toggle matSuffix [for]="internalCoatingDatePicker"></mat-datepicker-toggle>
+                <mat-datepicker #internalCoatingDatePicker></mat-datepicker>
+              </mat-form-field>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>External Coating</mat-label>
+                  <mat-select formControlName="externalCoating">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>External Coating Condition</mat-label>
+                  <mat-select formControlName="externalCoatingCondition">
+                    <mat-option *ngFor="let option of conditionOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>External Coating Date</mat-label>
+                  <input matInput [matDatepicker]="externalCoatingDatePicker" formControlName="externalCoatingDate">
+                  <mat-datepicker-toggle matSuffix [for]="externalCoatingDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #externalCoatingDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Coating Type</mat-label>
+                  <input matInput formControlName="coatingType" placeholder="Coating type specification">
+                </mat-form-field>
+              </div>
+
+              <!-- Liner Information -->
+              <h4 class="subsection-title">Liner Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Liner</mat-label>
+                  <mat-select formControlName="liner">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Liner Type</mat-label>
+                  <input matInput formControlName="linerType" placeholder="Liner type">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Liner Date</mat-label>
+                  <input matInput [matDatepicker]="linerDatePicker" formControlName="linerDate">
+                  <mat-datepicker-toggle matSuffix [for]="linerDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #linerDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Liner Condition</mat-label>
+                  <mat-select formControlName="linerCondition">
+                    <mat-option *ngFor="let option of conditionOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Liner Material</mat-label>
+                  <input matInput formControlName="linerMaterial" placeholder="Liner material specification">
+                </mat-form-field>
+                
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Liner Thickness</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="linerThickness">
+                  <mat-hint>mm or inches</mat-hint>
+                </mat-form-field>
+              </div>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- CO2 Corr. Tab -->
+      <mat-tab label="Co2 Corr.">
+        <div class="tab-content">
+          <form [formGroup]="co2CorrosionForm" class="co2-corrosion-form">
+            <div class="form-section">
+              <h3 class="section-title">CO2 Corrosion Measurements</h3>
+              
+              <!-- Basic Information -->
+              <h4 class="subsection-title">Basic Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Measurement Date</mat-label>
+                  <input matInput [matDatepicker]="measurementDatePicker" formControlName="measurementDate">
+                  <mat-datepicker-toggle matSuffix [for]="measurementDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #measurementDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 Corrosion Allocated</mat-label>
+                  <mat-select formControlName="co2CorrosionAllocated">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 Corrosion Active</mat-label>
+                  <mat-select formControlName="co2CorrosionActive">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Expert POF CO2 Corrosion -->
+              <h4 class="subsection-title">Expert POF CO2 Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert POF CO2 Corrosion</mat-label>
+                  <mat-select formControlName="useExpertPofCo2Corrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert POF CO2 Corrosion</mat-label>
+                  <input matInput formControlName="expertPofCo2Corrosion" placeholder="Expert POF value">
+                </mat-form-field>
+              </div>
+
+              <!-- Initial Damage CO2 Corrosion -->
+              <h4 class="subsection-title">Initial Damage CO2 Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Date</mat-label>
+                  <input matInput [matDatepicker]="initialDamageDatePicker" formControlName="initialDamageDateCo2Corrosion">
+                  <mat-datepicker-toggle matSuffix [for]="initialDamageDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #initialDamageDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Mean</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="initialDamageMeanCo2Corrosion">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage SD</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageSdCo2Corrosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage COV</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageCovCo2Corrosion">
+                </mat-form-field>
+              </div>
+
+              <!-- Expert Rate CO2 Corrosion -->
+              <h4 class="subsection-title">Expert Rate CO2 Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Rate CO2 Corrosion</mat-label>
+                  <mat-select formControlName="useExpertRateCo2Corrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Mean CO2 Corrosion</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="expertMeanCo2Corrosion">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert SD CO2 Corrosion</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertSdCo2Corrosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert COV CO2 Corrosion</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertCovCo2Corrosion">
+                </mat-form-field>
+              </div>
+
+              <!-- Chemical Properties -->
+              <h4 class="subsection-title">Chemical Properties</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 H2S Pressure</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="co2H2sPressure">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 Content Volume</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="co2ContentVolume">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 Fugacity</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="co2Fugacity">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 Scaling</mat-label>
+                  <input matInput formControlName="co2Scaling" placeholder="Scaling factor">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>pH</mat-label>
+                  <input matInput type="number" step="0.1" min="0" max="14" formControlName="ph">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 Condensation Rate</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="co2CondensationRate">
+                </mat-form-field>
+              </div>
+
+              <!-- Additional Factors -->
+              <h4 class="subsection-title">Additional Factors</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Glycol Weight Fraction</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="glycolWeightFraction">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 H2S Factor</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="co2H2sFactor">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>CO2 Inhibitor Efficiency</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="co2InhibitorEfficiency">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Water Wetting</mat-label>
+                  <mat-select formControlName="waterWetting">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Corrosion Type</mat-label>
+                  <input matInput formControlName="corrosionType" placeholder="Type of corrosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Local Rate Factor</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="expertLocalRateFactor">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Uniform Rate Factor</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="expertUniformRateFactor">
+                </mat-form-field>
+              </div>
+
+              <!-- Inspection Controls -->
+              <h4 class="subsection-title">Inspection Controls</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Suppress Inspection Date CO2 Corrosion</mat-label>
+                  <mat-select formControlName="suppressInspDateCo2Corrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Date CO2 Corrosion</mat-label>
+                  <mat-select formControlName="useExpertInspDateCo2Corrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Inspection Date CO2 Corrosion</mat-label>
+                  <input matInput [matDatepicker]="expertInspDatePicker" formControlName="expertInspDateCo2Corrosion">
+                  <mat-datepicker-toggle matSuffix [for]="expertInspDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #expertInspDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Task CO2 Corrosion</mat-label>
+                  <mat-select formControlName="useExpertInspTaskCo2Corrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Expert Inspection Task CO2 Corrosion</mat-label>
+                <input matInput formControlName="expertInspTaskCo2Corrosion" placeholder="Expert inspection task details">
+              </mat-form-field>
+
+              <!-- Notes -->
+              <h4 class="subsection-title">Notes</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Notes</mat-label>
+                <textarea matInput formControlName="notes" 
+                         placeholder="Additional notes and comments" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- External Corr. Tab -->
+      <mat-tab label="Ext. Corr.">
+        <div class="tab-content">
+          <form [formGroup]="externalCorrosionForm" class="external-corrosion-form">
+            <div class="form-section">
+              <h3 class="section-title">External Corrosion Measurements</h3>
+              
+              <!-- Basic Information -->
+              <h4 class="subsection-title">Basic Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Measurement Date</mat-label>
+                  <input matInput [matDatepicker]="extMeasurementDatePicker" formControlName="measurementDate">
+                  <mat-datepicker-toggle matSuffix [for]="extMeasurementDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #extMeasurementDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>External Corrosion Allocated</mat-label>
+                  <mat-select formControlName="externalCorrosionAllocated">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>External Corrosion Active</mat-label>
+                  <mat-select formControlName="externalCorrosionActive">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Expert POF External Corrosion -->
+              <h4 class="subsection-title">Expert POF External Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert POF External Corrosion</mat-label>
+                  <mat-select formControlName="useExpertPofExternalCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert POF External Corrosion</mat-label>
+                  <input matInput formControlName="expertPofExternalCorrosion" placeholder="Expert POF value">
+                </mat-form-field>
+              </div>
+
+              <!-- Initial Damage External Corrosion -->
+              <h4 class="subsection-title">Initial Damage External Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Date</mat-label>
+                  <input matInput [matDatepicker]="extInitialDamageDatePicker" formControlName="initialDamageDateExternalCorrosion">
+                  <mat-datepicker-toggle matSuffix [for]="extInitialDamageDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #extInitialDamageDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Mean</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="initialDamageMeanExternalCorrosion">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage SD</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageSdExternalCorrosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage COV</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageCovExternalCorrosion">
+                </mat-form-field>
+              </div>
+
+              <!-- Expert Rate External Corrosion -->
+              <h4 class="subsection-title">Expert Rate External Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Rate External Corrosion</mat-label>
+                  <mat-select formControlName="useExpertRateExternalCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Mean External Corrosion</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="expertMeanExternalCorrosion">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert SD External Corrosion</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertSdExternalCorrosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert COV External Corrosion</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertCovExternalCorrosion">
+                </mat-form-field>
+              </div>
+
+              <!-- Inspection Controls -->
+              <h4 class="subsection-title">Inspection Controls</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Suppress Inspection Date External Corrosion</mat-label>
+                  <mat-select formControlName="suppressInspDateExternalCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Date External Corrosion</mat-label>
+                  <mat-select formControlName="useExpertInspDateExternalCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Inspection Date External Corrosion</mat-label>
+                  <input matInput [matDatepicker]="extExpertInspDatePicker" formControlName="expertInspDateExternalCorrosion">
+                  <mat-datepicker-toggle matSuffix [for]="extExpertInspDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #extExpertInspDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Task External Corrosion</mat-label>
+                  <mat-select formControlName="useExpertInspTaskExternalCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Expert Inspection Task External Corrosion</mat-label>
+                <input matInput formControlName="expertInspTaskExternalCorrosion" placeholder="Expert inspection task details">
+              </mat-form-field>
+
+              <!-- Notes -->
+              <h4 class="subsection-title">Notes</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Notes</mat-label>
+                <textarea matInput formControlName="notes" 
+                         placeholder="Additional notes and comments" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- External SCC Tab -->
+      <mat-tab label="Ext. SCC">
+        <div class="tab-content">
+          <form [formGroup]="externalSccForm" class="external-scc-form">
+            <div class="form-section">
+              <h3 class="section-title">External SCC Measurements</h3>
+              
+              <!-- Basic Information -->
+              <h4 class="subsection-title">Basic Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Measurement Date</mat-label>
+                  <input matInput [matDatepicker]="sccMeasurementDatePicker" formControlName="measurementDate">
+                  <mat-datepicker-toggle matSuffix [for]="sccMeasurementDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #sccMeasurementDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>External SCC Allocated</mat-label>
+                  <mat-select formControlName="externalSccAllocated">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>External SCC Active</mat-label>
+                  <mat-select formControlName="externalSccActive">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Expert POF External SCC -->
+              <h4 class="subsection-title">Expert POF External SCC</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert POF External SCC</mat-label>
+                  <mat-select formControlName="useExpertPofExternalScc">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert POF External SCC</mat-label>
+                  <input matInput formControlName="expertPofExternalScc" placeholder="Expert POF value">
+                </mat-form-field>
+              </div>
+
+              <!-- Inspection Controls -->
+              <h4 class="subsection-title">Inspection Controls</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Suppress Inspection Date External SCC</mat-label>
+                  <mat-select formControlName="suppressInspDateExternalScc">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Date External SCC</mat-label>
+                  <mat-select formControlName="useExpertInspDateExternalScc">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Expert Inspection Date External SCC</mat-label>
+                  <input matInput [matDatepicker]="sccExpertInspDatePicker" formControlName="expertInspDateExternalScc">
+                  <mat-datepicker-toggle matSuffix [for]="sccExpertInspDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #sccExpertInspDatePicker></mat-datepicker>
+                </mat-form-field>
+              </div>
+
+              <!-- Notes -->
+              <h4 class="subsection-title">Notes</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Notes</mat-label>
+                <textarea matInput formControlName="notes" 
+                         placeholder="Additional notes and comments" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- Sand Erosion Tab -->
+      <mat-tab label="Sand Eros.">
+        <div class="tab-content">
+          <form [formGroup]="sandErosionForm" class="sand-erosion-form">
+            <div class="form-section">
+              <h3 class="section-title">Sand Erosion Measurements</h3>
+              
+              <!-- Basic Information -->
+              <h4 class="subsection-title">Basic Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Measurement Date</mat-label>
+                  <input matInput [matDatepicker]="sandMeasurementDatePicker" formControlName="measurementDate">
+                  <mat-datepicker-toggle matSuffix [for]="sandMeasurementDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #sandMeasurementDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Sand Erosion Allocated</mat-label>
+                  <mat-select formControlName="sandErosionAllocated">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Sand Erosion Active</mat-label>
+                  <mat-select formControlName="sandErosionActive">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Expert POF Sand Erosion -->
+              <h4 class="subsection-title">Expert POF Sand Erosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert POF Sand Erosion</mat-label>
+                  <mat-select formControlName="useExpertPofSandErosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert POF Sand Erosion</mat-label>
+                  <input matInput formControlName="expertPofSandErosion" placeholder="Expert POF value">
+                </mat-form-field>
+              </div>
+
+              <!-- Initial Damage Sand Erosion -->
+              <h4 class="subsection-title">Initial Damage Sand Erosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Date</mat-label>
+                  <input matInput [matDatepicker]="sandInitialDamageDatePicker" formControlName="initialDamageDateSandErosion">
+                  <mat-datepicker-toggle matSuffix [for]="sandInitialDamageDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #sandInitialDamageDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Mean</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="initialDamageMeanSandErosion">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage SD</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageSdSandErosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage COV</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageCovSandErosion">
+                </mat-form-field>
+              </div>
+
+              <!-- Expert Rate Sand Erosion -->
+              <h4 class="subsection-title">Expert Rate Sand Erosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Rate Sand Erosion</mat-label>
+                  <mat-select formControlName="useExpertRateSandErosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Mean Sand Erosion</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="expertMeanSandErosion">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert SD Sand Erosion</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertSdSandErosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert COV Sand Erosion</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertCovSandErosion">
+                </mat-form-field>
+              </div>
+
+              <!-- Flow Properties -->
+              <h4 class="subsection-title">Flow Properties</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Total Mass Flow</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="totalMassFlow">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Sand Mass Flow</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="sandMassFlow">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Gas Fraction Volume</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="gasFractionVolume">
+                </mat-form-field>
+              </div>
+
+              <!-- Inspection Controls -->
+              <h4 class="subsection-title">Inspection Controls</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Suppress Inspection Date Sand Erosion</mat-label>
+                  <mat-select formControlName="suppressInspDateSandErosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Date Sand Erosion</mat-label>
+                  <mat-select formControlName="useExpertInspDateSandErosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Inspection Date Sand Erosion</mat-label>
+                  <input matInput [matDatepicker]="sandExpertInspDatePicker" formControlName="expertInspDateSandErosion">
+                  <mat-datepicker-toggle matSuffix [for]="sandExpertInspDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #sandExpertInspDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Task Sand Erosion</mat-label>
+                  <mat-select formControlName="useExpertInspTaskSandErosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Expert Inspection Task Sand Erosion</mat-label>
+                <input matInput formControlName="expertInspTaskSandErosion" placeholder="Expert inspection task details">
+              </mat-form-field>
+
+              <!-- Notes -->
+              <h4 class="subsection-title">Notes</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Notes</mat-label>
+                <textarea matInput formControlName="notes" 
+                         placeholder="Additional notes and comments" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- Water Corrosion Tab -->
+      <mat-tab label="Water Corr.">
+        <div class="tab-content">
+          <form [formGroup]="waterCorrosionForm" class="water-corrosion-form">
+            <div class="form-section">
+              <h3 class="section-title">Water Corrosion Measurements</h3>
+              
+              <!-- Basic Information -->
+              <h4 class="subsection-title">Basic Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Measurement Date</mat-label>
+                  <input matInput [matDatepicker]="waterMeasurementDatePicker" formControlName="measurementDate">
+                  <mat-datepicker-toggle matSuffix [for]="waterMeasurementDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #waterMeasurementDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Water Corrosion Allocated</mat-label>
+                  <mat-select formControlName="waterCorrosionAllocated">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Water Corrosion Active</mat-label>
+                  <mat-select formControlName="waterCorrosionActive">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Expert POF Water Corrosion -->
+              <h4 class="subsection-title">Expert POF Water Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert POF Water Corrosion</mat-label>
+                  <mat-select formControlName="useExpertPofWaterCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert POF Water Corrosion</mat-label>
+                  <input matInput formControlName="expertPofWaterCorrosion" placeholder="Expert POF value">
+                </mat-form-field>
+              </div>
+
+              <!-- Initial Damage Water Corrosion -->
+              <h4 class="subsection-title">Initial Damage Water Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Date</mat-label>
+                  <input matInput [matDatepicker]="waterInitialDamageDatePicker" formControlName="initialDamageDateWaterCorrosion">
+                  <mat-datepicker-toggle matSuffix [for]="waterInitialDamageDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #waterInitialDamageDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Mean</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="initialDamageMeanWaterCorrosion">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage SD</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageSdWaterCorrosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage COV</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageCovWaterCorrosion">
+                </mat-form-field>
+              </div>
+
+              <!-- Expert Rate Water Corrosion -->
+              <h4 class="subsection-title">Expert Rate Water Corrosion</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Rate Water Corrosion</mat-label>
+                  <mat-select formControlName="useExpertRateWaterCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Mean Water Corrosion</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="expertMeanWaterCorrosion">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert SD Water Corrosion</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertSdWaterCorrosion">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert COV Water Corrosion</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertCovWaterCorrosion">
+                </mat-form-field>
+              </div>
+
+              <!-- Chemical Properties -->
+              <h4 class="subsection-title">Chemical Properties</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Cl Concentration Weight</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="clConcentrationWeight">
+                </mat-form-field>
+              </div>
+
+              <!-- Inspection Controls -->
+              <h4 class="subsection-title">Inspection Controls</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Suppress Inspection Date Water Corrosion</mat-label>
+                  <mat-select formControlName="suppressInspDateWaterCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Date Water Corrosion</mat-label>
+                  <mat-select formControlName="useExpertInspDateWaterCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Inspection Date Water Corrosion</mat-label>
+                  <input matInput [matDatepicker]="waterExpertInspDatePicker" formControlName="expertInspDateWaterCorrosion">
+                  <mat-datepicker-toggle matSuffix [for]="waterExpertInspDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #waterExpertInspDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Task Water Corrosion</mat-label>
+                  <mat-select formControlName="useExpertInspTaskWaterCorrosion">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Expert Inspection Task Water Corrosion</mat-label>
+                <input matInput formControlName="expertInspTaskWaterCorrosion" placeholder="Expert inspection task details">
+              </mat-form-field>
+
+              <!-- Notes -->
+              <h4 class="subsection-title">Notes</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Notes</mat-label>
+                <textarea matInput formControlName="notes" 
+                         placeholder="Additional notes and comments" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- MIC Tab -->
+      <mat-tab label="MIC">
+        <div class="tab-content">
+          <form [formGroup]="micForm" class="mic-form">
+            <div class="form-section">
+              <h3 class="section-title">MIC Measurements</h3>
+              
+              <!-- Basic Information -->
+              <h4 class="subsection-title">Basic Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Measurement Date</mat-label>
+                  <input matInput [matDatepicker]="micMeasurementDatePicker" formControlName="measurementDate">
+                  <mat-datepicker-toggle matSuffix [for]="micMeasurementDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #micMeasurementDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>MIC Allocated</mat-label>
+                  <mat-select formControlName="micAllocated">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>MIC Active</mat-label>
+                  <mat-select formControlName="micActive">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <!-- Expert POF MIC -->
+              <h4 class="subsection-title">Expert POF MIC</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert POF MIC</mat-label>
+                  <mat-select formControlName="useExpertPofMic">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert POF MIC</mat-label>
+                  <input matInput formControlName="expertPofMic" placeholder="Expert POF value">
+                </mat-form-field>
+              </div>
+
+              <!-- Inspection Controls -->
+              <h4 class="subsection-title">Inspection Controls</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Suppress Inspection Date MIC</mat-label>
+                  <mat-select formControlName="suppressInspDateMic">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Date MIC</mat-label>
+                  <mat-select formControlName="useExpertInspDateMic">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Expert Inspection Date MIC</mat-label>
+                  <input matInput [matDatepicker]="micExpertInspDatePicker" formControlName="expertInspDateMic">
+                  <mat-datepicker-toggle matSuffix [for]="micExpertInspDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #micExpertInspDatePicker></mat-datepicker>
+                </mat-form-field>
+              </div>
+
+              <!-- Notes -->
+              <h4 class="subsection-title">Notes</h4>
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Notes</mat-label>
+                <textarea matInput formControlName="notes" 
+                         placeholder="Additional notes and comments" rows="3"></textarea>
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+      <!-- Other Degradation Tab -->
+      <mat-tab label="Other Deg.">
+        <div class="tab-content">
+          <form [formGroup]="otherDegradationForm" class="other-degradation-form">
+            <div class="form-section">
+              <h3 class="section-title">Other Degradation Measurements</h3>
+              
+              <!-- Basic Information -->
+              <h4 class="subsection-title">Basic Information</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Measurement Date</mat-label>
+                  <input matInput [matDatepicker]="otherMeasurementDatePicker" formControlName="measurementDate">
+                  <mat-datepicker-toggle matSuffix [for]="otherMeasurementDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #otherMeasurementDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Other Degradation Active</mat-label>
+                  <mat-select formControlName="otherDegradationActive">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Other Degradation Type</mat-label>
+                  <input matInput formControlName="otherDegradationType" placeholder="Type of degradation">
+                </mat-form-field>
+              </div>
+
+              <!-- Expert POF and Rate Data -->
+              <h4 class="subsection-title">Expert Assessment</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert POF</mat-label>
+                  <input matInput formControlName="expertPof" placeholder="Expert POF value">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Mean</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="expertMean">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert SD</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertSd">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert COV</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="expertCov">
+                </mat-form-field>
+              </div>
+
+              <!-- Initial Damage -->
+              <h4 class="subsection-title">Initial Damage</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Date</mat-label>
+                  <input matInput [matDatepicker]="otherInitialDamageDatePicker" formControlName="initialDamageDate">
+                  <mat-datepicker-toggle matSuffix [for]="otherInitialDamageDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #otherInitialDamageDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage Mean</mat-label>
+                  <input matInput type="number" step="0.01" formControlName="initialDamageMean">
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage SD</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageSd">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Initial Damage COV</mat-label>
+                  <input matInput type="number" step="0.001" formControlName="initialDamageCov">
+                </mat-form-field>
+              </div>
+
+              <!-- Inspection Controls -->
+              <h4 class="subsection-title">Inspection Controls</h4>
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Suppress Inspection Date Other</mat-label>
+                  <mat-select formControlName="suppressInspDateOther">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Date Other</mat-label>
+                  <mat-select formControlName="useExpertInspDateOther">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="form-row">
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Expert Inspection Date Other</mat-label>
+                  <input matInput [matDatepicker]="otherExpertInspDatePicker" formControlName="expertInspDateOther">
+                  <mat-datepicker-toggle matSuffix [for]="otherExpertInspDatePicker"></mat-datepicker-toggle>
+                  <mat-datepicker #otherExpertInspDatePicker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="form-field-half">
+                  <mat-label>Use Expert Inspection Task Other</mat-label>
+                  <mat-select formControlName="useExpertInspTaskOther">
+                    <mat-option *ngFor="let option of yesNoOptions" [value]="option.value">
+                      {{ option.label }}
+                    </mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>Expert Inspection Task Other</mat-label>
+                <input matInput formControlName="expertInspTaskOther" placeholder="Expert inspection task details">
+              </mat-form-field>
+            </div>
+          </form>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </mat-dialog-content>
+
+  <!-- Dialog Actions -->
+  <mat-dialog-actions class="dialog-actions">
+    <button mat-button 
+            type="button" 
+            (click)="onCancel()" 
+            class="cancel-button">
+      <mat-icon>cancel</mat-icon>
+      Cancel
+    </button>
+    
+    <button mat-raised-button 
+            color="primary" 
+            type="submit" 
+            (click)="onSubmit()"
+            [disabled]="partForm.invalid"
+            class="submit-button">
+      <mat-icon>save</mat-icon>
+      Update Part
+    </button>
+  </mat-dialog-actions>
+</div>

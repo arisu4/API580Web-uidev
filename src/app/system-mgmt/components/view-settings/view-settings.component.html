@@ -1,0 +1,97 @@
+<div class="view-settings-container">
+  <!-- View Selection Only -->
+  <div class="view-selection-section">
+    <mat-form-field appearance="outline" class="view-select">
+      <mat-label>Select View to Configure</mat-label>
+      <mat-select [(value)]="selectedView" (selectionChange)="onViewSelectionChange()">
+        <mat-option *ngFor="let view of viewOptions" [value]="view.name">
+          {{ view.displayName }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    
+    <mat-checkbox 
+      *ngIf="isAdmin" 
+      [(ngModel)]="isDefault" 
+      (change)="onDefaultCheckboxChange()"
+      class="default-checkbox">
+      Default
+    </mat-checkbox>
+  </div>
+
+  <!-- Embedded Column Configuration Content -->
+  <div class="column-config-content" *ngIf="selectedView && !loading">
+    <div class="config-header">
+      <h2>Configure {{ getSelectedViewDisplayName() }} Columns</h2>
+      <div class="save-actions">
+        <button 
+          mat-icon-button 
+          (click)="resetToDefaults()" 
+          [disabled]="saving"
+          matTooltip="Reset to Defaults"
+          matTooltipPosition="below">
+          <mat-icon>restore</mat-icon>
+        </button>
+        <button 
+          mat-icon-button 
+          (click)="showAllColumns()"
+          [disabled]="saving"
+          matTooltip="Show All Columns"
+          matTooltipPosition="below">
+          <mat-icon>visibility</mat-icon>
+        </button>
+        <button 
+          *ngIf="canUpdate()"
+          mat-icon-button 
+          color="primary" 
+          (click)="saveConfiguration()" 
+          [disabled]="saving"
+          matTooltip="{{ saving ? 'Saving...' : 'Save Configuration' }}"
+          matTooltipPosition="below">
+          <mat-icon>{{ saving ? 'hourglass_empty' : 'save' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+
+    <div class="instructions">
+      <p>Configure which columns to display, their names, and order. Drag and drop to reorder columns.</p>
+    </div>
+
+    <div class="column-list" cdkDropList (cdkDropListDropped)="drop($event)">
+      <div 
+        *ngFor="let column of workingColumns; trackBy: trackByKey" 
+        class="column-item"
+        cdkDrag>
+        
+        <div class="drag-handle" cdkDragHandle>
+          <mat-icon>drag_handle</mat-icon>
+        </div>
+
+        <mat-checkbox 
+          [(ngModel)]="column.visible"
+          class="column-checkbox">
+        </mat-checkbox>
+
+        <div class="column-info">
+          <div class="column-key">{{ column.key }}</div>
+          
+          <mat-form-field appearance="outline" class="column-name-field">
+            <mat-label>Display Name</mat-label>
+            <input 
+              matInput 
+              [(ngModel)]="column.displayName"
+              [disabled]="!column.visible"
+              placeholder="Column display name">
+          </mat-form-field>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-container" *ngIf="loading">
+    <mat-progress-spinner mode="indeterminate" diameter="40"></mat-progress-spinner>
+    <p>Loading configuration...</p>
+  </div>
+</div>

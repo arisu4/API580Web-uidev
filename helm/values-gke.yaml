@@ -1,0 +1,118 @@
+# GKE-specific configuration for API580Web (Angular Frontend)
+depenv: gke
+replicaCount: 1
+
+# Termination grace period for Spot instances (max 25s for GKE Autopilot with Spot)
+terminationGracePeriodSeconds: 25
+
+image:
+  repository: gcr.io/dev-rbi/api580web
+  pullPolicy: Always
+  tag: "latest"
+
+# GKE Autopilot optimized resources for Nginx
+resources:
+  requests:
+    cpu: 100m
+    memory: 256Mi
+  limits:
+    cpu: 250m
+    memory: 512Mi
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+  annotations:
+    cloud.google.com/backend-config: '{"ports": {"80": "ui-angular-rbi-backend-config"}}'
+    cloud.google.com/neg: '{"ingress": true}'
+
+# Ingress configuration - Handles both /rbi-api and /rbi-ui paths
+ingress:
+  enabled: true
+  includeRestApi: true  # Set to true to include /rbi-api path for rest-rbi service
+  ingressClassName: "gce"
+  annotations:
+    kubernetes.io/ingress.class: "gce"
+    # Static IP (must be pre-created: gcloud compute addresses create rest-rbi-ip --global)
+    kubernetes.io/ingress.global-static-ip-name: "rest-rbi-ip"
+    # Google-managed SSL certificate
+    networking.gke.io/managed-certificates: "rbi-ssl-cert-v2"
+    ingress.gcp.cloud.google.com/managed-certificates: "rbi-ssl-cert-v2"
+    # Allow HTTP (will redirect to HTTPS automatically)
+    kubernetes.io/ingress.allow-http: "true"
+    # Remove nginx annotations from base values.yaml
+    nginx.ingress.kubernetes.io/ssl-redirect: null
+    nginx.ingress.kubernetes.io/force-ssl-redirect: null
+  hosts:
+    - host: dev.gke.rbi.phoresoft.com
+      paths:
+        - path: /rbi-api
+          pathType: Prefix
+          backend:
+            service:
+              name: rest-rbi
+              port:
+                number: 80
+        - path: /rbi-ui
+          pathType: Prefix
+
+
+# Health checks for GKE Load Balancer
+healthCheck:
+  enabled: true
+  path: /health
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+  successThreshold: 1
+
+# Security context for GKE Autopilot
+securityContext:
+  capabilities:
+    drop:
+    - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 101  # Nginx user
+  allowPrivilegeEscalation: false
+
+podSecurityContext:
+  fsGroup: 101
+  runAsNonRoot: true
+  runAsUser: 101
+
+# Service account
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+# Pod annotations for Spot instance configuration
+podAnnotations:
+  # Request Spot VM for cost savings (GKE Autopilot)
+  cloud.google.com/gke-spot: "true"
+
+# Disable autoscaling for initial deployment
+autoscaling:
+  enabled: false
+
+# Tolerations for GKE Spot instances
+tolerations:
+  - key: cloud.google.com/gke-spot
+    operator: Equal
+    value: "true"
+    effect: NoSchedule
+
+# Node selector - empty for GKE Autopilot (Autopilot handles node provisioning)
+nodeSelector: {}
+
+# Config map for environment-specific configurations
+config:
+  enabled: true
+  data:
+    BASE_HREF: "/rbi-ui/"
+    CONTEXT_PATH: "/rbi-ui"
+    API_BASE_URL: "https://dev.gke.rbi.phoresoft.com/rbi-api"
+    ENVIRONMENT: "production"

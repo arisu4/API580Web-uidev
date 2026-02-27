@@ -1,0 +1,59 @@
+<h2 mat-dialog-title>Preview: {{ data.fileName }}</h2>
+
+<mat-dialog-content class="mat-typography file-preview-container">
+
+    @if (isLoading) {
+        <div class="loading-overlay">
+            <mat-spinner diameter="50"></mat-spinner>
+            <p>Loading file content...</p>
+        </div>
+    }
+
+    @if (errorMessage) {
+        <div class="error-message">
+            <mat-icon color="warn">error</mat-icon>
+            <p>{{ errorMessage }}</p>
+        </div>
+    }
+    
+    @if (fileUrl && isExcel && !isLoading) {
+        <div class="unsupported-excel-preview">
+            <mat-icon color="primary" class="large-icon">table_chart</mat-icon>
+            <h3>Excel File Preview Not Supported</h3>
+            <p>Web browsers cannot display raw Excel data. Please use the **Download File** button below to view the contents.</p>
+        </div>
+    }
+
+    @if (fileUrl && isImage && !isLoading) {
+        <div class="image-preview">
+            <img [src]="fileUrl" [alt]="data.fileName">
+        </div>
+    }
+
+    @if (fileUrl && (!isImage || isPdf) && !isLoading) {
+        <div class="iframe-preview">
+            <iframe [src]="fileUrl" frameborder="0"></iframe>
+            
+            @if (!isPdf && !isImage) {
+                <div class="unsupported-hint">
+                    <mat-icon>warning</mat-icon>
+                    <p>This file type might not display correctly in the browser. You may need to download it to view it properly.</p>
+                </div>
+            }
+        </div>
+    }
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <a 
+        mat-button 
+        [disabled]="!fileUrl" 
+        [href]="fileUrl" 
+        download="{{data.fileName}}" 
+        target="_blank">
+        Download File
+    </a>
+    
+    <button mat-button mat-dialog-close (click)="onClose()">Close</button>
+</mat-dialog-actions>

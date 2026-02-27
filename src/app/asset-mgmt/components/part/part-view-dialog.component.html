@@ -1,0 +1,1687 @@
+<div class="dialog-header">
+  <h2 mat-dialog-title>
+    <mat-icon>visibility</mat-icon>
+    View Part Details
+  </h2>
+  <button mat-icon-button mat-dialog-close class="close-button">
+    <mat-icon>close</mat-icon>
+  </button>
+</div>
+
+<!-- Loading Spinner -->
+<div *ngIf="isLoading" class="loading-container">
+  <mat-spinner diameter="50"></mat-spinner>
+  <p>Loading part details...</p>
+</div>
+
+<div *ngIf="!isLoading">
+  <mat-dialog-content class="dialog-content">
+    <mat-tab-group [(selectedIndex)]="selectedTabIndex" class="view-part-tabs">
+      
+      <!-- Basic Tab -->
+      <mat-tab label="Basic">
+        <div class="tab-content">
+          <div class="form-section">
+            <h3 class="section-title">Basic Part Information</h3>
+            
+            <div class="detail-field">
+              <label class="field-label">Part Name:</label>
+              <span class="field-value">{{ partData?.partName || 'N/A' }}</span>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Part Description:</label>
+              <span class="field-value multiline">{{ partData?.partDescription || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Asset:</label>
+                <span class="field-value">{{ getAssetName(partData?.assetId) || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Part Type:</label>
+                <span class="field-value">{{ getPartTypeName(partData?.partTypeId) || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field" *ngIf="partData?.partId">
+              <label class="field-label">Part ID:</label>
+              <span class="field-value">{{ partData?.partId }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- General Tab -->
+      <mat-tab label="General">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="generalData; else noGeneralData">
+            <h3 class="section-title">General Information</h3>
+            
+            <!-- Basic General Fields -->
+            <div class="detail-field">
+              <label class="field-label">Detailed Assessment:</label>
+              <span class="field-value">{{ generalData.detailedAssessment || 'N/A' }}</span>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Reference:</label>
+              <span class="field-value">{{ generalData.reference || 'N/A' }}</span>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Service Start Date:</label>
+              <span class="field-value">{{ generalData.serviceStartDate ? (generalData.serviceStartDate | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <!-- MIC Information -->
+            <h4 class="subsection-title">MIC Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">MIC Diagnosed:</label>
+                <span class="field-value">{{ generalData.micDiagnosed || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">MIC Cleaning:</label>
+                <span class="field-value">{{ generalData.micCleaning || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">MIC Dead Legs Controlled:</label>
+              <span class="field-value">{{ generalData.micDeallegsControlled || 'N/A' }}</span>
+            </div>
+
+            <!-- Operating Information -->
+            <h4 class="subsection-title">Operating Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Isolatable Section:</label>
+              <span class="field-value">{{ generalData.isolatableSection || 'N/A' }}</span>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">External Key:</label>
+              <span class="field-value">{{ generalData.externalKey || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Product Service:</label>
+                <span class="field-value">{{ generalData.productService || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Flow Rate:</label>
+                <span class="field-value">{{ generalData.flowRate || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Product Service Description:</label>
+              <span class="field-value multiline">{{ generalData.productServiceDescription || 'N/A' }}</span>
+            </div>
+
+            <!-- Pressure Information -->
+            <h4 class="subsection-title">Pressure Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Min Operating Pressure:</label>
+                <span class="field-value">{{ generalData.minOperatingPressure || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Max Operating Pressure:</label>
+                <span class="field-value">{{ generalData.maxOperatingPressure || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Min Actual Pressure:</label>
+                <span class="field-value">{{ generalData.minActualPressure || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Max Actual Pressure:</label>
+                <span class="field-value">{{ generalData.maxActualPressure || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Temperature Information -->
+            <h4 class="subsection-title">Temperature Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Min Operating Temperature:</label>
+                <span class="field-value">{{ generalData.minOperatingTemperature || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Max Operating Temperature:</label>
+                <span class="field-value">{{ generalData.maxOperatingTemperature || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Min Actual Temperature:</label>
+                <span class="field-value">{{ generalData.minActualTemperature || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Max Actual Temperature:</label>
+                <span class="field-value">{{ generalData.maxActualTemperature || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Environment Information -->
+            <h4 class="subsection-title">Environment Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Water Present:</label>
+                <span class="field-value">{{ generalData.waterPresent || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Sand Present:</label>
+                <span class="field-value">{{ generalData.sandPresent || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="detail-field" *ngIf="generalData.notes">
+              <label class="field-label">Notes:</label>
+              <span class="field-value multiline">{{ generalData.notes }}</span>
+            </div>
+          </div>
+
+          <!-- No data template -->
+          <ng-template #noGeneralData>
+            <div class="form-section">
+              <h3 class="section-title">General Information</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <p>No general information available for this part.</p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <!-- Design Tab -->
+      <mat-tab label="Design">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="designData; else noDesignData">
+            <h3 class="section-title">Design Information</h3>
+            
+            <!-- Basic Design Fields -->
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Nominal Thickness:</label>
+                <span class="field-value">{{ designData.nominalThickness || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Outside Diameter:</label>
+                <span class="field-value">{{ designData.outsideDiameter || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Length:</label>
+                <span class="field-value">{{ designData.length || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Design Life:</label>
+                <span class="field-value">{{ designData.designLife || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Material Information -->
+            <h4 class="subsection-title">Material Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Material:</label>
+              <span class="field-value">{{ designData.material || 'N/A' }}</span>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Material Description:</label>
+              <span class="field-value multiline">{{ designData.materialDescription || 'N/A' }}</span>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Joint Efficiency:</label>
+              <span class="field-value">{{ designData.jointEfficiency || 'N/A' }}</span>
+            </div>
+
+            <!-- Design Pressure & Temperature -->
+            <h4 class="subsection-title">Design Pressure & Temperature</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Min Design Pressure:</label>
+                <span class="field-value">{{ designData.minDesignPressure || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Max Design Pressure:</label>
+                <span class="field-value">{{ designData.maxDesignPressure || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Min Design Temperature:</label>
+                <span class="field-value">{{ designData.minDesignTemperature || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Max Design Temperature:</label>
+                <span class="field-value">{{ designData.maxDesignTemperature || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Insulation Information -->
+            <h4 class="subsection-title">Insulation Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Insulated:</label>
+                <span class="field-value">{{ designData.insulated || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Insulation Condition:</label>
+                <span class="field-value">{{ designData.insulationCondition || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Insulation Date:</label>
+              <span class="field-value">{{ designData.insulationDate ? (designData.insulationDate | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Water Retaining:</label>
+              <span class="field-value">{{ designData.waterRetaining || 'N/A' }}</span>
+            </div>
+
+            <!-- Coating Information -->
+            <h4 class="subsection-title">Coating Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Internal Coating:</label>
+                <span class="field-value">{{ designData.internalCoating || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Internal Coating Condition:</label>
+                <span class="field-value">{{ designData.internalCoatingCondition || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Internal Coating Date:</label>
+              <span class="field-value">{{ designData.internalCoatingDate ? (designData.internalCoatingDate | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">External Coating:</label>
+                <span class="field-value">{{ designData.externalCoating || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">External Coating Condition:</label>
+                <span class="field-value">{{ designData.externalCoatingCondition || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">External Coating Date:</label>
+                <span class="field-value">{{ designData.externalCoatingDate ? (designData.externalCoatingDate | date:'mediumDate') : 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Coating Type:</label>
+                <span class="field-value">{{ designData.coatingType || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Liner Information -->
+            <h4 class="subsection-title">Liner Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Liner:</label>
+                <span class="field-value">{{ designData.liner || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Liner Type:</label>
+                <span class="field-value">{{ designData.linerType || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Liner Date:</label>
+                <span class="field-value">{{ designData.linerDate ? (designData.linerDate | date:'mediumDate') : 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Liner Condition:</label>
+                <span class="field-value">{{ designData.linerCondition || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Liner Material:</label>
+                <span class="field-value">{{ designData.linerMaterial || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Liner Thickness:</label>
+                <span class="field-value">{{ designData.linerThickness || 'N/A' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- No data template -->
+          <ng-template #noDesignData>
+            <div class="form-section">
+              <h3 class="section-title">Design Information</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <p>No design information available for this part.</p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <!-- Co2 Corr. Tab -->
+      <mat-tab label="Co2 Corr.">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="co2CorrosionData && co2CorrosionData.length > 0; else noCo2CorrosionData">
+            <h3 class="section-title">CO2 Corrosion Measurements</h3>
+            
+            <!-- Measurements Table -->
+            <div class="measurements-table-container">
+              <table mat-table [dataSource]="co2CorrosionData" class="measurements-table">
+                
+                <!-- Measurement Date Column -->
+                <ng-container matColumnDef="measurementDate">
+                  <th mat-header-cell *matHeaderCellDef>Measurement Date</th>
+                  <td mat-cell *matCellDef="let measurement">
+                    {{ measurement.measurementDate ? (measurement.measurementDate | date:'mediumDate') : 'N/A' }}
+                  </td>
+                </ng-container>
+
+                <!-- CO2 Corrosion Allocated Column -->
+                <ng-container matColumnDef="co2CorrosionAllocated">
+                  <th mat-header-cell *matHeaderCellDef>CO2 Allocated</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.co2CorrosionAllocated || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- CO2 Corrosion Active Column -->
+                <ng-container matColumnDef="co2CorrosionActive">
+                  <th mat-header-cell *matHeaderCellDef>CO2 Active</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.co2CorrosionActive || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Corrosion Type Column -->
+                <ng-container matColumnDef="corrosionType">
+                  <th mat-header-cell *matHeaderCellDef>Corrosion Type</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.corrosionType || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- CO2 Content Volume Column -->
+                <ng-container matColumnDef="co2ContentVolume">
+                  <th mat-header-cell *matHeaderCellDef>CO2 Content Volume</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.co2ContentVolume || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- pH Column -->
+                <ng-container matColumnDef="ph">
+                  <th mat-header-cell *matHeaderCellDef>pH</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.ph || 'N/A' }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="co2CorrosionColumns"></tr>
+                <tr mat-row *matRowDef="let measurement; columns: co2CorrosionColumns;"
+                    [class.selected-row]="selectedCo2Measurement === measurement"
+                    (click)="selectCo2Measurement(measurement)"
+                    class="clickable-row">
+                </tr>
+              </table>
+            </div>
+
+            <!-- Measurement Details Panel (shown when a row is selected) -->
+            <div class="measurement-details-panel" *ngIf="selectedCo2Measurement">
+              <h4 class="details-panel-title">
+                <mat-icon>info</mat-icon>
+                Measurement Details
+              </h4>
+
+              <!-- Basic Information -->
+            <div class="detail-field">
+              <label class="field-label">Measurement Date:</label>
+              <span class="field-value">{{ selectedCo2Measurement.measurementDate ? (selectedCo2Measurement.measurementDate | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">CO2 Corrosion Allocated:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2CorrosionAllocated || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">CO2 Corrosion Active:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2CorrosionActive || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Expert PoF Information -->
+            <h4 class="subsection-title">Expert Probability of Failure (PoF)</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert PoF CO2 Corrosion:</label>
+                <span class="field-value">{{ selectedCo2Measurement.useExpertPofCo2Corrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert PoF CO2 Corrosion:</label>
+                <span class="field-value">{{ selectedCo2Measurement.expertPofCo2Corrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Initial Damage Information -->
+            <h4 class="subsection-title">Initial Damage Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Initial Damage Date:</label>
+              <span class="field-value">{{ selectedCo2Measurement.initialDamageDateCo2Corrosion ? (selectedCo2Measurement.initialDamageDateCo2Corrosion | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Initial Damage Mean:</label>
+                <span class="field-value">{{ selectedCo2Measurement.initialDamageMeanCo2Corrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Initial Damage SD:</label>
+                <span class="field-value">{{ selectedCo2Measurement.initialDamageSdCo2Corrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Initial Damage CoV:</label>
+              <span class="field-value">{{ selectedCo2Measurement.initialDamageCovCo2Corrosion || 'N/A' }}</span>
+            </div>
+
+            <!-- Expert Rate Information -->
+            <h4 class="subsection-title">Expert Rate Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Use Expert Rate CO2 Corrosion:</label>
+              <span class="field-value">{{ selectedCo2Measurement.useExpertRateCo2Corrosion || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Expert Mean:</label>
+                <span class="field-value">{{ selectedCo2Measurement.expertMeanCo2Corrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert SD:</label>
+                <span class="field-value">{{ selectedCo2Measurement.expertSdCo2Corrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert CoV:</label>
+              <span class="field-value">{{ selectedCo2Measurement.expertCovCo2Corrosion || 'N/A' }}</span>
+            </div>
+
+            <!-- Process Conditions -->
+            <h4 class="subsection-title">Process Conditions</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">CO2/H2S Pressure:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2H2sPressure || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">CO2 Content Volume:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2ContentVolume || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">CO2 Fugacity:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2Fugacity || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">CO2 Scaling:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2Scaling || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">pH:</label>
+                <span class="field-value">{{ selectedCo2Measurement.ph || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">CO2 Condensation Rate:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2CondensationRate || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Chemical Composition -->
+            <h4 class="subsection-title">Chemical Composition</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Glycol Weight Fraction:</label>
+                <span class="field-value">{{ selectedCo2Measurement.glycolWeightFraction || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">CO2/H2S Factor:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2H2sFactor || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">CO2 Inhibitor Efficiency:</label>
+                <span class="field-value">{{ selectedCo2Measurement.co2InhibitorEfficiency || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Water Wetting:</label>
+                <span class="field-value">{{ selectedCo2Measurement.waterWetting || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Corrosion Analysis -->
+            <h4 class="subsection-title">Corrosion Analysis</h4>
+            <div class="detail-field">
+              <label class="field-label">Corrosion Type:</label>
+              <span class="field-value">{{ selectedCo2Measurement.corrosionType || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Expert Local Rate Factor:</label>
+                <span class="field-value">{{ selectedCo2Measurement.expertLocalRateFactor || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert Uniform Rate Factor:</label>
+                <span class="field-value">{{ selectedCo2Measurement.expertUniformRateFactor || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Inspection Information -->
+            <h4 class="subsection-title">Inspection Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Suppress Inspection Date:</label>
+                <span class="field-value">{{ selectedCo2Measurement.suppressInspDateCo2Corrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Date:</label>
+                <span class="field-value">{{ selectedCo2Measurement.useExpertInspDateCo2Corrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert Inspection Date:</label>
+              <span class="field-value">{{ selectedCo2Measurement.expertInspDateCo2Corrosion ? (selectedCo2Measurement.expertInspDateCo2Corrosion | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Task:</label>
+                <span class="field-value">{{ selectedCo2Measurement.useExpertInspTaskCo2Corrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert Inspection Task:</label>
+                <span class="field-value">{{ selectedCo2Measurement.expertInspTaskCo2Corrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="detail-field" *ngIf="selectedCo2Measurement.notes">
+              <label class="field-label">Notes:</label>
+              <span class="field-value multiline">{{ selectedCo2Measurement.notes }}</span>
+            </div>
+            </div>
+          </div>
+
+          <!-- No data template -->
+          <ng-template #noCo2CorrosionData>
+            <div class="form-section">
+              <h3 class="section-title">CO2 Corrosion Measurements</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <p>No CO2 corrosion measurement data available for this part.</p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <!-- External Corr. Tab -->
+      <mat-tab label="External Corr.">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="externalCorrosionData && externalCorrosionData.length > 0; else noExternalCorrosionData">
+            <h3 class="section-title">External Corrosion Measurements</h3>
+            
+            <!-- Measurements Table -->
+            <div class="measurements-table-container">
+              <table mat-table [dataSource]="externalCorrosionData" class="measurements-table">
+                
+                <!-- Measurement Date Column -->
+                <ng-container matColumnDef="measurementDate">
+                  <th mat-header-cell *matHeaderCellDef>Measurement Date</th>
+                  <td mat-cell *matCellDef="let measurement">
+                    {{ measurement.measurementDate ? (measurement.measurementDate | date:'mediumDate') : 'N/A' }}
+                  </td>
+                </ng-container>
+
+                <!-- External Corrosion Allocated Column -->
+                <ng-container matColumnDef="externalCorrosionAllocated">
+                  <th mat-header-cell *matHeaderCellDef>Allocated</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.externalCorrosionAllocated || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- External Corrosion Active Column -->
+                <ng-container matColumnDef="externalCorrosionActive">
+                  <th mat-header-cell *matHeaderCellDef>Active</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.externalCorrosionActive || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Use Expert PoF Column -->
+                <ng-container matColumnDef="useExpertPofExternalCorrosion">
+                  <th mat-header-cell *matHeaderCellDef>Use Expert PoF</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.useExpertPofExternalCorrosion || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Expert Mean Column -->
+                <ng-container matColumnDef="expertMeanExternalCorrosion">
+                  <th mat-header-cell *matHeaderCellDef>Expert Mean</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.expertMeanExternalCorrosion || 'N/A' }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="externalCorrosionColumns"></tr>
+                <tr mat-row *matRowDef="let measurement; columns: externalCorrosionColumns;"
+                    [class.selected-row]="selectedExternalMeasurement === measurement"
+                    (click)="selectExternalMeasurement(measurement)"
+                    class="clickable-row">
+                </tr>
+              </table>
+            </div>
+
+            <!-- Measurement Details Panel (shown when a row is selected) -->
+            <div class="measurement-details-panel" *ngIf="selectedExternalMeasurement">
+              <h4 class="details-panel-title">
+                <mat-icon>info</mat-icon>
+                Measurement Details
+              </h4>
+
+              <!-- Basic Information -->
+            <div class="detail-field">
+              <label class="field-label">Measurement Date:</label>
+              <span class="field-value">{{ selectedExternalMeasurement.measurementDate ? (selectedExternalMeasurement.measurementDate | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">External Corrosion Allocated:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.externalCorrosionAllocated || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">External Corrosion Active:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.externalCorrosionActive || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Expert PoF Information -->
+            <h4 class="subsection-title">Expert Probability of Failure (PoF)</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert PoF External Corrosion:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.useExpertPofExternalCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert PoF External Corrosion:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.expertPofExternalCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Initial Damage Information -->
+            <h4 class="subsection-title">Initial Damage Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Initial Damage Date:</label>
+              <span class="field-value">{{ selectedExternalMeasurement.initialDamageDateExternalCorrosion ? (selectedExternalMeasurement.initialDamageDateExternalCorrosion | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Initial Damage Mean:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.initialDamageMeanExternalCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Initial Damage SD:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.initialDamageSdExternalCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Initial Damage CoV:</label>
+              <span class="field-value">{{ selectedExternalMeasurement.initialDamageCovExternalCorrosion || 'N/A' }}</span>
+            </div>
+
+            <!-- Expert Rate Information -->
+            <h4 class="subsection-title">Expert Rate Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Use Expert Rate External Corrosion:</label>
+              <span class="field-value">{{ selectedExternalMeasurement.useExpertRateExternalCorrosion || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Expert Mean:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.expertMeanExternalCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert SD:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.expertSdExternalCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert CoV:</label>
+              <span class="field-value">{{ selectedExternalMeasurement.expertCovExternalCorrosion || 'N/A' }}</span>
+            </div>
+
+            <!-- Inspection Information -->
+            <h4 class="subsection-title">Inspection Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Suppress Inspection Date:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.suppressInspDateExternalCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Date:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.useExpertInspDateExternalCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert Inspection Date:</label>
+              <span class="field-value">{{ selectedExternalMeasurement.expertInspDateExternalCorrosion ? (selectedExternalMeasurement.expertInspDateExternalCorrosion | date:'mediumDate') : 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Task:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.useExpertInspTaskExternalCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert Inspection Task:</label>
+                <span class="field-value">{{ selectedExternalMeasurement.expertInspTaskExternalCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="detail-field" *ngIf="selectedExternalMeasurement.notes">
+              <label class="field-label">Notes:</label>
+              <span class="field-value multiline">{{ selectedExternalMeasurement.notes }}</span>
+            </div>
+            </div>
+          </div>
+
+          <!-- No data template -->
+          <ng-template #noExternalCorrosionData>
+            <div class="form-section">
+              <h3 class="section-title">External Corrosion Measurements</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <p>No external corrosion measurement data available for this part.</p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <!-- External SCC Tab -->
+      <mat-tab label="External SCC">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="externalSccData && externalSccData.length > 0; else noExternalSccData">
+            <h3 class="section-title">External SCC Measurements</h3>
+            
+            <!-- Measurements Table -->
+            <div class="measurements-table-container">
+              <table mat-table [dataSource]="externalSccData" class="measurements-table">
+                
+                <!-- Measurement Date Column -->
+                <ng-container matColumnDef="measurementDate">
+                  <th mat-header-cell *matHeaderCellDef>Measurement Date</th>
+                  <td mat-cell *matCellDef="let measurement">
+                    {{ measurement.measurementDate || 'N/A' }}
+                  </td>
+                </ng-container>
+
+                <!-- External SCC Allocated Column -->
+                <ng-container matColumnDef="externalSccAllocated">
+                  <th mat-header-cell *matHeaderCellDef>SCC Allocated</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.externalSccAllocated || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- External SCC Active Column -->
+                <ng-container matColumnDef="externalSccActive">
+                  <th mat-header-cell *matHeaderCellDef>SCC Active</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.externalSccActive || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Use Expert PoF Column -->
+                <ng-container matColumnDef="useExpertPofExternalScc">
+                  <th mat-header-cell *matHeaderCellDef>Use Expert PoF</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.useExpertPofExternalScc || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Expert PoF Column -->
+                <ng-container matColumnDef="expertPofExternalScc">
+                  <th mat-header-cell *matHeaderCellDef>Expert PoF</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.expertPofExternalScc || 'N/A' }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="externalSccColumns"></tr>
+                <tr mat-row *matRowDef="let measurement; columns: externalSccColumns;"
+                    [class.selected-row]="selectedExternalSccMeasurement === measurement"
+                    (click)="selectExternalSccMeasurement(measurement)"
+                    class="clickable-row">
+                </tr>
+              </table>
+            </div>
+
+            <!-- Measurement Details Panel (shown when a row is selected) -->
+            <div class="measurement-details-panel" *ngIf="selectedExternalSccMeasurement">
+              <h4 class="details-panel-title">
+                <mat-icon>info</mat-icon>
+                Measurement Details
+              </h4>
+
+              <!-- Basic Information -->
+            <div class="detail-field">
+              <label class="field-label">Measurement Date:</label>
+              <span class="field-value">{{ selectedExternalSccMeasurement.measurementDate || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">External SCC Allocated:</label>
+                <span class="field-value">{{ selectedExternalSccMeasurement.externalSccAllocated || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">External SCC Active:</label>
+                <span class="field-value">{{ selectedExternalSccMeasurement.externalSccActive || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Expert PoF Information -->
+            <h4 class="subsection-title">Expert Probability of Failure (PoF)</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert PoF External SCC:</label>
+                <span class="field-value">{{ selectedExternalSccMeasurement.useExpertPofExternalScc || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert PoF External SCC:</label>
+                <span class="field-value">{{ selectedExternalSccMeasurement.expertPofExternalScc || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Inspection Information -->
+            <h4 class="subsection-title">Inspection Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Suppress Inspection Date:</label>
+                <span class="field-value">{{ selectedExternalSccMeasurement.suppressInspDateExternalScc || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Date:</label>
+                <span class="field-value">{{ selectedExternalSccMeasurement.useExpertInspDateExternalScc || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert Inspection Date:</label>
+              <span class="field-value">{{ selectedExternalSccMeasurement.expertInspDateExternalScc || 'N/A' }}</span>
+            </div>
+
+            <!-- Notes -->
+            <div class="detail-field" *ngIf="selectedExternalSccMeasurement.notes">
+              <label class="field-label">Notes:</label>
+              <span class="field-value multiline">{{ selectedExternalSccMeasurement.notes }}</span>
+            </div>
+            </div>
+          </div>
+
+          <!-- No data template -->
+          <ng-template #noExternalSccData>
+            <div class="form-section">
+              <h3 class="section-title">External SCC Measurements</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <p>No external SCC measurement data available for this part.</p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Sand Ero.">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="sandErosionData && sandErosionData.length > 0; else noSandErosionData">
+            <h3 class="section-title">Sand Erosion Measurements</h3>
+            
+            <!-- Measurements Table -->
+            <div class="measurements-table-container">
+              <table mat-table [dataSource]="sandErosionData" class="measurements-table">
+                
+                <!-- Measurement Date Column -->
+                <ng-container matColumnDef="measurementDate">
+                  <th mat-header-cell *matHeaderCellDef>Measurement Date</th>
+                  <td mat-cell *matCellDef="let measurement">
+                    {{ measurement.measurementDate || 'N/A' }}
+                  </td>
+                </ng-container>
+
+                <!-- Sand Erosion Allocated Column -->
+                <ng-container matColumnDef="sandErosionAllocated">
+                  <th mat-header-cell *matHeaderCellDef>Allocated</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.sandErosionAllocated || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Sand Erosion Active Column -->
+                <ng-container matColumnDef="sandErosionActive">
+                  <th mat-header-cell *matHeaderCellDef>Active</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.sandErosionActive || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Use Expert PoF Column -->
+                <ng-container matColumnDef="useExpertPofSandErosion">
+                  <th mat-header-cell *matHeaderCellDef>Use Expert PoF</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.useExpertPofSandErosion || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Expert Mean Column -->
+                <ng-container matColumnDef="expertMeanSandErosion">
+                  <th mat-header-cell *matHeaderCellDef>Expert Mean</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.expertMeanSandErosion || 'N/A' }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="sandErosionColumns"></tr>
+                <tr mat-row *matRowDef="let measurement; columns: sandErosionColumns;"
+                    [class.selected-row]="selectedSandErosionMeasurement === measurement"
+                    (click)="selectSandErosionMeasurement(measurement)"
+                    class="clickable-row">
+                </tr>
+              </table>
+            </div>
+
+            <!-- Measurement Details Panel (shown when a row is selected) -->
+            <div class="measurement-details-panel" *ngIf="selectedSandErosionMeasurement">
+              <h4 class="details-panel-title">
+                <mat-icon>info</mat-icon>
+                Measurement Details
+              </h4>
+
+              <!-- Basic Information -->
+            <div class="detail-field">
+              <label class="field-label">Measurement Date:</label>
+              <span class="field-value">{{ selectedSandErosionMeasurement.measurementDate || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Sand Erosion Allocated:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.sandErosionAllocated || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Sand Erosion Active:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.sandErosionActive || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Expert PoF Information -->
+            <h4 class="subsection-title">Expert Probability of Failure (PoF)</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert PoF Sand Erosion:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.useExpertPofSandErosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert PoF Sand Erosion:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.expertPofSandErosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Initial Damage Information -->
+            <h4 class="subsection-title">Initial Damage Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Initial Damage Date:</label>
+              <span class="field-value">{{ selectedSandErosionMeasurement.initialDamageDateSandErosion || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Initial Damage Mean:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.initialDamageMeanSandErosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Initial Damage SD:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.initialDamageSdSandErosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Initial Damage CoV:</label>
+              <span class="field-value">{{ selectedSandErosionMeasurement.initialDamageCovSandErosion || 'N/A' }}</span>
+            </div>
+
+            <!-- Expert Rate Information -->
+            <h4 class="subsection-title">Expert Rate Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Use Expert Rate Sand Erosion:</label>
+              <span class="field-value">{{ selectedSandErosionMeasurement.useExpertRateSandErosion || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Expert Mean:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.expertMeanSandErosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert SD:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.expertSdSandErosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert CoV:</label>
+              <span class="field-value">{{ selectedSandErosionMeasurement.expertCovSandErosion || 'N/A' }}</span>
+            </div>
+
+            <!-- Flow Conditions -->
+            <h4 class="subsection-title">Flow Conditions</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Total Mass Flow:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.totalMassFlow || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Sand Mass Flow:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.sandMassFlow || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Gas Fraction Volume:</label>
+              <span class="field-value">{{ selectedSandErosionMeasurement.gasFractionVolume || 'N/A' }}</span>
+            </div>
+
+            <!-- Inspection Information -->
+            <h4 class="subsection-title">Inspection Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Suppress Inspection Date:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.suppressInspDateSandErosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Date:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.useExpertInspDateSandErosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert Inspection Date:</label>
+              <span class="field-value">{{ selectedSandErosionMeasurement.expertInspDateSandErosion || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Task:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.useExpertInspTaskSandErosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert Inspection Task:</label>
+                <span class="field-value">{{ selectedSandErosionMeasurement.expertInspTaskSandErosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="detail-field" *ngIf="selectedSandErosionMeasurement.notes">
+              <label class="field-label">Notes:</label>
+              <span class="field-value multiline">{{ selectedSandErosionMeasurement.notes }}</span>
+            </div>
+            </div>
+          </div>
+
+          <!-- No data template -->
+          <ng-template #noSandErosionData>
+            <div class="form-section">
+              <h3 class="section-title">Sand Erosion Measurements</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <p>No sand erosion measurement data available for this part.</p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Water Corr.">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="waterCorrosionData && waterCorrosionData.length > 0; else noWaterCorrosionData">
+            <h3 class="section-title">Water Corrosion Measurements</h3>
+            
+            <!-- Measurements Table -->
+            <div class="measurements-table-container">
+              <table mat-table [dataSource]="waterCorrosionData" class="measurements-table">
+                
+                <!-- Measurement Date Column -->
+                <ng-container matColumnDef="measurementDate">
+                  <th mat-header-cell *matHeaderCellDef>Measurement Date</th>
+                  <td mat-cell *matCellDef="let measurement">
+                    {{ measurement.measurementDate || 'N/A' }}
+                  </td>
+                </ng-container>
+
+                <!-- Water Corrosion Allocated Column -->
+                <ng-container matColumnDef="waterCorrosionAllocated">
+                  <th mat-header-cell *matHeaderCellDef>Allocated</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.waterCorrosionAllocated || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Water Corrosion Active Column -->
+                <ng-container matColumnDef="waterCorrosionActive">
+                  <th mat-header-cell *matHeaderCellDef>Active</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.waterCorrosionActive || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Use Expert PoF Column -->
+                <ng-container matColumnDef="useExpertPofWaterCorrosion">
+                  <th mat-header-cell *matHeaderCellDef>Use Expert PoF</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.useExpertPofWaterCorrosion || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Expert Mean Column -->
+                <ng-container matColumnDef="expertMeanWaterCorrosion">
+                  <th mat-header-cell *matHeaderCellDef>Expert Mean</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.expertMeanWaterCorrosion || 'N/A' }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="waterCorrosionColumns"></tr>
+                <tr mat-row *matRowDef="let measurement; columns: waterCorrosionColumns;"
+                    [class.selected-row]="selectedWaterCorrosionMeasurement === measurement"
+                    (click)="selectWaterCorrosionMeasurement(measurement)"
+                    class="clickable-row">
+                </tr>
+              </table>
+            </div>
+
+            <!-- Measurement Details Panel (shown when a row is selected) -->
+            <div class="measurement-details-panel" *ngIf="selectedWaterCorrosionMeasurement">
+              <h4 class="details-panel-title">
+                <mat-icon>info</mat-icon>
+                Measurement Details
+              </h4>
+
+              <!-- Basic Information -->
+            <div class="detail-field">
+              <label class="field-label">Measurement Date:</label>
+              <span class="field-value">{{ selectedWaterCorrosionMeasurement.measurementDate || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Water Corrosion Allocated:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.waterCorrosionAllocated || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Water Corrosion Active:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.waterCorrosionActive || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Expert PoF Information -->
+            <h4 class="subsection-title">Expert Probability of Failure (PoF)</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert PoF Water Corrosion:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.useExpertPofWaterCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert PoF Water Corrosion:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.expertPofWaterCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Initial Damage Information -->
+            <h4 class="subsection-title">Initial Damage Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Initial Damage Date:</label>
+              <span class="field-value">{{ selectedWaterCorrosionMeasurement.initialDamageDateWaterCorrosion || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Initial Damage Mean:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.initialDamageMeanWaterCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Initial Damage SD:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.initialDamageSdWaterCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Initial Damage CoV:</label>
+              <span class="field-value">{{ selectedWaterCorrosionMeasurement.initialDamageCovWaterCorrosion || 'N/A' }}</span>
+            </div>
+
+            <!-- Expert Rate Information -->
+            <h4 class="subsection-title">Expert Rate Information</h4>
+            <div class="detail-field">
+              <label class="field-label">Use Expert Rate Water Corrosion:</label>
+              <span class="field-value">{{ selectedWaterCorrosionMeasurement.useExpertRateWaterCorrosion || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Expert Mean:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.expertMeanWaterCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert SD:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.expertSdWaterCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert CoV:</label>
+              <span class="field-value">{{ selectedWaterCorrosionMeasurement.expertCovWaterCorrosion || 'N/A' }}</span>
+            </div>
+
+            <!-- Chemical Composition -->
+            <h4 class="subsection-title">Chemical Composition</h4>
+            <div class="detail-field">
+              <label class="field-label">Chloride Concentration (Weight):</label>
+              <span class="field-value">{{ selectedWaterCorrosionMeasurement.clConcentrationWeight || 'N/A' }}</span>
+            </div>
+
+            <!-- Inspection Information -->
+            <h4 class="subsection-title">Inspection Information</h4>
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Suppress Inspection Date:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.suppressInspDateWaterCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Date:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.useExpertInspDateWaterCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="detail-field">
+              <label class="field-label">Expert Inspection Date:</label>
+              <span class="field-value">{{ selectedWaterCorrosionMeasurement.expertInspDateWaterCorrosion || 'N/A' }}</span>
+            </div>
+
+            <div class="form-row">
+              <div class="detail-field">
+                <label class="field-label">Use Expert Inspection Task:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.useExpertInspTaskWaterCorrosion || 'N/A' }}</span>
+              </div>
+
+              <div class="detail-field">
+                <label class="field-label">Expert Inspection Task:</label>
+                <span class="field-value">{{ selectedWaterCorrosionMeasurement.expertInspTaskWaterCorrosion || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="detail-field" *ngIf="selectedWaterCorrosionMeasurement.notes">
+              <label class="field-label">Notes:</label>
+              <span class="field-value multiline">{{ selectedWaterCorrosionMeasurement.notes }}</span>
+            </div>
+            </div>
+          </div>
+
+          <!-- No data template -->
+          <ng-template #noWaterCorrosionData>
+            <div class="form-section">
+              <h3 class="section-title">Water Corrosion Measurements</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <p>No water corrosion measurement data available for this part.</p>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="MIC">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="micData && micData.length > 0; else noMicData">
+            <h3 class="section-title">MIC Measurements</h3>
+            
+            <!-- Measurements Table -->
+            <div class="measurements-table-container">
+              <table mat-table [dataSource]="micData" class="measurements-table">
+                
+                <!-- Measurement Date Column -->
+                <ng-container matColumnDef="measurementDate">
+                  <th mat-header-cell *matHeaderCellDef>Measurement Date</th>
+                  <td mat-cell *matCellDef="let measurement">
+                    {{ (measurement.measurementDate | date: 'medium') || 'N/A' }}
+                  </td>
+                </ng-container>
+
+                <!-- MIC Allocated Column -->
+                <ng-container matColumnDef="micAllocated">
+                  <th mat-header-cell *matHeaderCellDef>MIC Allocated</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.micAllocated || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- MIC Active Column -->
+                <ng-container matColumnDef="micActive">
+                  <th mat-header-cell *matHeaderCellDef>MIC Active</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.micActive || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Use Expert PoF Column -->
+                <ng-container matColumnDef="useExpertPofMic">
+                  <th mat-header-cell *matHeaderCellDef>Use Expert PoF</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.useExpertPofMic || 'N/A' }}</td>
+                </ng-container>
+
+                <!-- Expert PoF Column -->
+                <ng-container matColumnDef="expertPofMic">
+                  <th mat-header-cell *matHeaderCellDef>Expert PoF</th>
+                  <td mat-cell *matCellDef="let measurement">{{ measurement.expertPofMic || 'N/A' }}</td>
+                </ng-container>
+
+                <tr mat-header-row *matHeaderRowDef="micColumns"></tr>
+                <tr mat-row *matRowDef="let measurement; columns: micColumns;"
+                    [class.selected-row]="selectedMicMeasurement === measurement"
+                    (click)="selectMicMeasurement(measurement)"
+                    class="clickable-row">
+                </tr>
+              </table>
+            </div>
+
+            <!-- Measurement Details Panel (shown when a row is selected) -->
+            <div class="measurement-details-panel" *ngIf="selectedMicMeasurement">
+              <h4 class="details-panel-title">
+                <mat-icon>info</mat-icon>
+                Measurement Details
+              </h4>
+
+              <!-- Basic MIC Information -->
+            <h4 class="subsection-title">Basic Information</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Measurement ID:</label>
+                <span class="field-value">{{ selectedMicMeasurement.measurementId || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Part ID:</label>
+                <span class="field-value">{{ selectedMicMeasurement.partId || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Measurement Date:</label>
+                <span class="field-value">{{ (selectedMicMeasurement.measurementDate | date: 'medium') || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- MIC Assessment -->
+            <h4 class="subsection-title">MIC Assessment</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">MIC Allocated:</label>
+                <span class="field-value">{{ selectedMicMeasurement.micAllocated || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">MIC Active:</label>
+                <span class="field-value">{{ selectedMicMeasurement.micActive || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Expert POF MIC -->
+            <h4 class="subsection-title">Expert POF MIC</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Use Expert POF MIC:</label>
+                <span class="field-value">{{ selectedMicMeasurement.useExpertPofMic || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Expert POF MIC:</label>
+                <span class="field-value">{{ selectedMicMeasurement.expertPofMic || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Inspection Date Control -->
+            <h4 class="subsection-title">Inspection Date Control</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Suppress Inspection Date MIC:</label>
+                <span class="field-value">{{ selectedMicMeasurement.suppressInspDateMic || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Use Expert Inspection Date MIC:</label>
+                <span class="field-value">{{ selectedMicMeasurement.useExpertInspDateMic || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field full-width">
+                <label class="field-label">Expert Inspection Date MIC:</label>
+                <span class="field-value">{{ (selectedMicMeasurement.expertInspDateMic | date: 'medium') || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <h4 class="subsection-title">Notes</h4>
+            <div class="form-row">
+              <div class="form-field full-width">
+                <label class="field-label">Notes:</label>
+                <span class="field-value">{{ selectedMicMeasurement.notes || 'N/A' }}</span>
+              </div>
+            </div>
+            </div>
+          </div>
+
+          <ng-template #noMicData>
+            <div class="form-section">
+              <h3 class="section-title">MIC Measurements</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <span>No MIC measurement data available for this part.</span>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+      <mat-tab label="Other Deg.">
+        <div class="tab-content">
+          <div class="form-section" *ngIf="otherDegradationData; else noOtherDegradationData">
+            <h3 class="section-title">Other Degradation Measurements</h3>
+            
+            <!-- Basic Information -->
+            <h4 class="subsection-title">Basic Information</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Measurement ID:</label>
+                <span class="field-value">{{ otherDegradationData.measurementId || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Part ID:</label>
+                <span class="field-value">{{ otherDegradationData.partId || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Measurement Date:</label>
+                <span class="field-value">{{ (otherDegradationData.measurementDate | date: 'medium') || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Degradation Details -->
+            <h4 class="subsection-title">Degradation Details</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Other Degradation Active:</label>
+                <span class="field-value">{{ otherDegradationData.otherDegradationActive || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Other Degradation Type:</label>
+                <span class="field-value">{{ otherDegradationData.otherDegradationType || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Expert POF -->
+            <h4 class="subsection-title">Expert POF</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Expert POF:</label>
+                <span class="field-value">{{ otherDegradationData.expertPof || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Expert Mean:</label>
+                <span class="field-value">{{ otherDegradationData.expertMean || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Expert SD:</label>
+                <span class="field-value">{{ otherDegradationData.expertSd || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Expert COV:</label>
+                <span class="field-value">{{ otherDegradationData.expertCov || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Inspection Controls -->
+            <h4 class="subsection-title">Inspection Controls</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Suppress Inspection Date Other:</label>
+                <span class="field-value">{{ otherDegradationData.suppressInspDateOther || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Use Expert Inspection Date Other:</label>
+                <span class="field-value">{{ otherDegradationData.useExpertInspDateOther || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Expert Inspection Date Other:</label>
+                <span class="field-value">{{ (otherDegradationData.expertInspDateOther | date: 'medium') || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Use Expert Inspection Task Other:</label>
+                <span class="field-value">{{ otherDegradationData.useExpertInspTaskOther || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field full-width">
+                <label class="field-label">Expert Inspection Task Other:</label>
+                <span class="field-value">{{ otherDegradationData.expertInspTaskOther || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <!-- Initial Damage -->
+            <h4 class="subsection-title">Initial Damage</h4>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Initial Damage Date:</label>
+                <span class="field-value">{{ (otherDegradationData.initialDamageDate | date: 'medium') || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Initial Damage Mean:</label>
+                <span class="field-value">{{ otherDegradationData.initialDamageMean || 'N/A' }}</span>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label class="field-label">Initial Damage SD:</label>
+                <span class="field-value">{{ otherDegradationData.initialDamageSd || 'N/A' }}</span>
+              </div>
+              <div class="form-field">
+                <label class="field-label">Initial Damage COV:</label>
+                <span class="field-value">{{ otherDegradationData.initialDamageCov || 'N/A' }}</span>
+              </div>
+            </div>
+          </div>
+
+          <ng-template #noOtherDegradationData>
+            <div class="form-section">
+              <h3 class="section-title">Other Degradation Measurements</h3>
+              <div class="no-data-message">
+                <mat-icon>info</mat-icon>
+                <span>No other degradation measurement data available for this part.</span>
+              </div>
+            </div>
+          </ng-template>
+        </div>
+      </mat-tab>
+
+    </mat-tab-group>
+  </mat-dialog-content>
+</div>

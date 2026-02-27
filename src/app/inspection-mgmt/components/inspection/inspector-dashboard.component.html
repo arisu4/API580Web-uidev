@@ -1,0 +1,56 @@
+<div class="dashboard-container">
+  <mat-toolbar color="primary">
+    <mat-icon>dashboard</mat-icon>
+    <span class="toolbar-title">Inspector Dashboard</span>
+    <span class="spacer"></span>
+    <a mat-button [routerLink]="['/inspection/list']">View All Tasks</a>
+  </mat-toolbar>
+
+  <mat-divider></mat-divider>
+  
+  @if (loading) {
+	  <div class="spinner-container">
+	    <mat-spinner></mat-spinner>
+	  </div>
+  } @else {
+  <div class="status-grid">
+    @for (status of taskStatuses; track status.title) {
+      <mat-card class="status-card" [style.background-color]="status.backgroundColor">
+        <mat-card-header>
+          <div mat-card-avatar class="card-icon-container">
+            <mat-icon [color]="status.color" class="card-icon">{{ status.icon }}</mat-icon>
+          </div>
+          <mat-card-title>{{ status.title }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <p class="count-display">{{ status.count }}</p>
+        </mat-card-content>
+        <mat-card-actions>
+          @if (status.title !== 'Total Inspections') {
+            <a mat-flat-button [color]="status.color"
+               [routerLink]="['/inspection/list']"
+               [queryParams]="{ status: status.routeStatusKey }">
+              Details
+            </a>
+          } @else {
+            <a mat-flat-button [color]="status.color"
+               [routerLink]="['/inspection/list']">
+               View All
+            </a>
+          }
+        </mat-card-actions>
+      </mat-card>
+    } @empty {
+      <p>No task data available.</p>
+    }
+  </div>
+  }
+
+  <mat-divider></mat-divider>
+  <!--  
+  <div class="recent-activity">
+    <h3>Recent Task Submissions</h3>
+    <p>A table or list of the latest tasks would go here.</p>
+  </div>
+  -->
+</div>

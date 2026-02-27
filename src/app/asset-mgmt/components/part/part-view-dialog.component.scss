@@ -1,0 +1,387 @@
+// Part View Dialog Styles
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px 0 24px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 0;
+  overflow: hidden;
+  
+  h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #333;
+    font-size: 20px;
+    font-weight: 500;
+    
+    mat-icon {
+      color: #1976d2;
+      font-size: 24px;
+    }
+  }
+
+  .close-button {
+    color: black;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    
+    &:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+
+  p {
+    margin-top: 16px;
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+.dialog-content {
+  padding: 20px 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  
+  // Custom scrollbar styling to match create dialog
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 4px;
+  }
+  
+  &::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+  }
+}
+
+.view-part-tabs {
+  width: 100%;
+  min-height: 400px;
+
+
+  // Tab header styling
+  ::ng-deep .mat-mdc-tab-header {
+    border-bottom: 2px solid #e3f2fd;
+    background: #fafafa;
+    
+    .mat-mdc-tab-label-container {
+      .mdc-tab {
+        min-width: 90px;
+        padding: 0 12px;
+        height: 48px;
+        font-size: 13px;
+        font-weight: 500;
+        
+        &.mdc-tab--active {
+          .mdc-tab__text-label {
+            color: #1976d2;
+          }
+        }
+
+        &[aria-disabled="true"] {
+          .mdc-tab__text-label {
+            color: #bdbdbd;
+          }
+        }
+      }
+    }
+
+    .mat-mdc-tab-header-pagination {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  // Tab content styling - simplified to allow outer scrollbar to work
+  ::ng-deep .mat-mdc-tab-body-wrapper {
+    .mat-mdc-tab-body {
+      .mat-mdc-tab-body-content {
+        padding: 0;
+        overflow: visible;
+      }
+    }
+  }
+}
+
+.tab-content {
+  padding: 24px;
+  min-height: 350px;
+  background: #fafafa;
+
+  .form-section {
+    background: white;
+    border-radius: 8px;
+    padding: 24px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+
+    .section-title {
+      margin: 0 0 20px 0;
+      color: #1976d2;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border-bottom: 2px solid #e3f2fd;
+      padding-bottom: 8px;
+    }
+
+    .subsection-title {
+      margin: 24px 0 16px 0;
+      color: #1976d2;
+      font-size: 1rem;
+      font-weight: 500;
+      opacity: 0.9;
+      border-left: 3px solid #e3f2fd;
+      padding-left: 12px;
+    }
+
+    .no-data-message {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      text-align: center;
+      color: #666;
+      
+      mat-icon {
+        font-size: 48px;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 16px;
+        color: #999;
+      }
+      
+      p {
+        margin: 0;
+        font-size: 16px;
+        
+        @media (max-width: 768px) {
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+
+.detail-field {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  .field-label {
+    font-weight: 500;
+    color: #424242;
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .field-value {
+    color: #666;
+    font-size: 14px;
+    padding: 8px 12px;
+    background: #f5f5f5;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+    min-height: 20px;
+    display: block;
+
+    &.multiline {
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      min-height: 60px;
+    }
+
+    &:empty::before {
+      content: "N/A";
+      color: #999;
+      font-style: italic;
+    }
+  }
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}
+
+.coming-soon {
+  text-align: center;
+  color: #999;
+  font-style: italic;
+  padding: 40px 20px;
+  background: #f9f9f9;
+  border-radius: 4px;
+  border: 1px dashed #ddd;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #e0e0e0;
+  background: #fafafa;
+  margin: 20px -24px -24px -24px;
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 120px;
+    
+    mat-icon {
+      font-size: 18px;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .dialog-header {
+    padding: 12px 16px 8px 16px;
+    margin: -16px -16px 0 -16px;
+
+    h2 {
+      font-size: 1.1rem;
+    }
+  }
+
+  .tab-content {
+    padding: 16px;
+  }
+
+  .dialog-actions {
+    padding: 12px 16px;
+    margin: 16px -16px -16px -16px;
+  }
+}
+
+// CO2 Corrosion Measurements Table Styles
+.measurements-table-container {
+  margin: 20px 0 30px 0;
+  overflow-x: auto;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  .measurements-table {
+    width: 100%;
+    background: white;
+
+    th {
+      background-color: #f5f5f5;
+      font-weight: 600;
+      font-size: 13px;
+      color: #424242;
+      padding: 12px 16px;
+      text-align: left;
+      border-bottom: 2px solid #e0e0e0;
+    }
+
+    td {
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #616161;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .clickable-row {
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #f5f9fc;
+      }
+
+      &.selected-row {
+        background-color: #e3f2fd;
+        
+        td {
+          color: #0d47a1;
+          font-weight: 500;
+        }
+      }
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+.measurement-details-panel {
+  margin-top: 30px;
+  padding: 24px;
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+
+  .details-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1976d2;
+    border-bottom: 2px solid #e3f2fd;
+    padding-bottom: 12px;
+
+    mat-icon {
+      font-size: 20px;
+      height: 20px;
+      width: 20px;
+    }
+  }
+}
+
+// Print styles
+@media print {
+  .dialog-header .close-button,
+  .dialog-actions {
+    display: none;
+  }
+
+  .tab-content {
+    background: white;
+    box-shadow: none;
+  }
+
+  .measurements-table-container {
+    box-shadow: none;
+  }
+
+  .clickable-row.selected-row {
+    background-color: #f0f0f0 !important;
+  }
+}

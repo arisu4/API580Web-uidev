@@ -1,0 +1,124 @@
+<div class="dlr-container">
+  <div class="register-container">
+    <!-- Search Section -->
+    <div class="search-container">
+      <mat-form-field appearance="outline" class="search-input">
+        <mat-label>Filter DLR Items</mat-label>
+        <input 
+          matInput 
+          (keyup)="applyFilter($event)" 
+          placeholder="Filter by Tag, Method, or Status" 
+          #input>
+        <mat-icon matSuffix>search</mat-icon>
+      </mat-form-field>
+      
+      <div class="action-buttons">
+        <!-- <button 
+          mat-icon-button 
+          color="primary" 
+          (click)="openAddEditDialog()"
+          class="add-icon-btn"
+          matTooltip="Add DLR Item"> -->
+          <!-- <mat-icon>add</mat-icon> -->
+             <!-- <mat-icon>add_circle</mat-icon> -->
+        <!-- </button> -->
+
+         <button 
+          mat-icon-button 
+        
+          (click)="openAddEditDialog()"
+          class="add-icon-btn"
+          matTooltip="Add DLR Item">
+          <!-- <mat-icon>add</mat-icon> -->
+             <mat-icon class="custom-add-icon">add_circle</mat-icon>
+        </button>
+        
+	      <app-excel-uploader
+			  [uploadAction]="uploadDLRAction"
+	          (uploadSuccess)="refreshData()"
+			  [isLoading]="uploading"
+			  tooltipText="Upload DLR"
+			  [maxSizeInMB]="15">
+		  </app-excel-uploader>
+        
+      </div>
+    </div>
+    
+    @if (loading) {
+      <div class="spinner-container">
+        <mat-spinner></mat-spinner>
+      </div>
+    } @else {
+      <div class="table-container">
+        <table mat-table [dataSource]="dataSource" matSort class="data-table">
+
+      <ng-container matColumnDef="dlrNumber">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> DLR No. </th>
+        <td mat-cell *matCellDef="let element"> {{element.dlrNumber}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="partName">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Part Name </th>
+        <td mat-cell *matCellDef="let element"> 
+            @if(loadingPartId === element.partId) {       	
+        		<div><mat-spinner diameter="20"></mat-spinner></div>
+		    } @else {
+		    	<a class="part-link" (click)="viewPartDetails(element.partId)">
+		        	{{element.partName}}
+		      	</a>
+		    }
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="nextActionDate">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> NRAD </th>
+        <td mat-cell *matCellDef="let element"> {{element.nextActionDate | date:'d MMM, y'}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="remainingLifeDays">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Life Left (Days) </th>
+        <td mat-cell *matCellDef="let element">
+          <span [class.alert-danger]="element.remainingLifeDays < 90" 
+                [class.alert-warning]="element.remainingLifeDays >= 90 && element.remainingLifeDays < 365">
+            {{element.remainingLifeDays}}
+          </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+        <td mat-cell *matCellDef="let element"> 
+            <span [ngClass]="{'alert-danger': element.status === 'Expired', 'alert-warning': element.status === 'Pending Intervention'}">
+                {{element.status}}
+            </span>
+        </td>
+      </ng-container>
+      
+      <ng-container matColumnDef="wrappingDone">
+        <th mat-header-cell *matHeaderCellDef mat-sort-header> Wrapping? </th>
+        <td mat-cell *matCellDef="let element"> 
+            <span [ngClass]="{'alert-warning': element.repairCompletionStatus === 'NOT DONE'}">
+                {{element.repairCompletionStatus}}
+            </span>
+        </td>
+      </ng-container>
+
+      <ng-container matColumnDef="operations">
+        <th mat-header-cell *matHeaderCellDef> Operations </th>
+        <td mat-cell *matCellDef="let element"> 
+          <button mat-icon-button color="accent" (click)="openAddEditDialog(element)" title="Edit Item">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button color="warn" (click)="deleteItem(element.dlrId)" title="Remove from DLR (After permanent repair)">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </td>
+      </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+      </div>
+    }
+  </div>
+</div>

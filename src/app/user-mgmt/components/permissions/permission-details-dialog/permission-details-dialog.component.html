@@ -1,0 +1,48 @@
+<div class="dialog-container">
+  <div class="dialog-header">
+    <h2 mat-dialog-title class="dialog-title">
+      <mat-icon class="title-icon">security</mat-icon>
+      Permission Details
+    </h2>
+    <button mat-icon-button
+            class="close-button"
+            (click)="onClose()"
+            aria-label="Close dialog">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+
+  <div mat-dialog-content class="dialog-content">
+    <div class="table-container">
+      <table mat-table [dataSource]="dataSource" class="properties-table">
+        <!-- Property Column -->
+        <ng-container matColumnDef="property">
+          <th mat-header-cell *matHeaderCellDef class="property-header">Property</th>
+          <td mat-cell *matCellDef="let row" class="property-cell">
+            <strong>{{ row.property }}</strong>
+          </td>
+        </ng-container>
+
+        <!-- Value Column -->
+        <ng-container matColumnDef="value">
+          <th mat-header-cell *matHeaderCellDef class="value-header">Value</th>
+          <td mat-cell *matCellDef="let row" class="value-cell">
+            <span [class.na-value]="row.value === 'N/A'">{{ row.value }}</span>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+      </table>
+    </div>
+  </div>
+
+  <div mat-dialog-actions class="dialog-actions">
+    <button mat-raised-button
+            color="primary"
+            (click)="onClose()">
+      <mat-icon>check</mat-icon>
+      OK
+    </button>
+  </div>
+</div>

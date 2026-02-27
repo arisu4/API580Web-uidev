@@ -1,0 +1,57 @@
+<div class="user-management-container">
+  <!-- Show welcome card only when on the base /user route -->
+  <div *ngIf="showWelcomeCard">
+    <mat-card class="welcome-card">
+      
+      <mat-card-content>
+        <div class="welcome-message">
+          <h2>Welcome to User Management</h2>
+          <p>
+            This module provides complete user administration and role-based access control for the RBI Management System.
+          </p>
+          
+          <div class="features-grid">
+            <div class="feature-item" (click)="navigateToFeature('users')">
+              <!-- <mat-icon>person</mat-icon> -->
+              <mat-icon>account_circle</mat-icon>
+              <h3>User Administration</h3>
+              <p>Create, edit, and manage user accounts with detailed profiles</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('roles')">
+              <!-- <mat-icon>admin_panel_settings</mat-icon> -->
+              <mat-icon>manage_accounts</mat-icon>
+              <h3>Role Management</h3>
+              <p>Define and assign roles with granular permission controls</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('permissions')">
+              <!-- <mat-icon>security</mat-icon> -->
+              <mat-icon>verified_user</mat-icon>
+              <h3>Access Control</h3>
+              <p>Role-based access control for system features and data</p>
+            </div>
+            
+            <div class="feature-item">
+              <!-- <mat-icon>group</mat-icon> -->
+              <mat-icon>groups_2</mat-icon>
+              <h3>Team Management</h3>
+              <p>Organize users into teams and departments</p>
+            </div>
+          </div>
+          
+          <div class="getting-started">
+            <h3>Getting Started</h3>
+            <p>Click on the card or use the navigation menu on the left to explore different user management areas. 
+               Start by managing users or configuring roles and permissions for your organization.</p>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Router outlet for child components - only show when not showing welcome card -->
+  <div *ngIf="!showWelcomeCard">
+    <router-outlet></router-outlet>
+  </div>
+</div>

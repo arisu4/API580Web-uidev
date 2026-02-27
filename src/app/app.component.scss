@@ -1,0 +1,627 @@
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.login-layout {
+  height: 100vh;
+  width: 100vw;
+}
+
+.main-layout {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidenav-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 40px); // Account for footer height (8px padding * 2 + content height)
+}
+
+.sidenav {
+  // background: linear-gradient(180deg, #FFFFFF 0%, #FF1D1D 100%);
+  background: linear-gradient(180deg, #BB0000 0%, #590000 100%);
+
+
+  color: #424242;
+  min-height: 100%;
+  border-right: 1px solid #e0e0e0;
+  //box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+  
+  // Custom scrollbar styling for less prominence
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  &::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 3px;
+    
+    &:hover {
+      background: rgba(0, 0, 0, 0.2);
+    }
+  }
+  
+  // Firefox scrollbar styling
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.1) transparent;
+  
+  .logo {
+    padding: 16px;
+    //border-bottom: 1px solid #e0e0e0;
+    text-align: right;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // background-color: white;
+    
+    .mat-mdc-icon {
+      color: #1976d2;
+      font-size: 28px;
+      width: 28px;
+      height: 28px;
+    }
+    
+    .logo-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+      position: relative;
+      width: 100%;
+      
+      .logo-header {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        
+        .logo-image {
+          height: 48px;
+          width: auto;
+          object-fit: contain;
+          margin-left: -8px;
+        }
+      }
+      
+      .app-title {
+        font-size: 18px;
+        font-weight: 400;
+        // color: #1976d2;
+        color: rgba(255, 255, 255, 1);
+        margin: 0;
+      }
+      
+      .menu-label {
+        font-size: 12px;
+        font-weight: 500;
+        letter-spacing: 1px;
+        color: #666;
+        text-transform: uppercase;
+      }
+      
+      .home-icon {
+        position: absolute;
+        bottom: 1px;
+        right: 1px;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        border-radius: 50%;
+        
+        .mat-mdc-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+          color: #1976d2;
+        }
+        
+        &:hover {
+          background-color: rgba(25, 118, 210, 0.1);
+          
+          .mat-mdc-icon {
+            color: #0d47a1;
+          }
+        }
+      }
+    }
+  }
+
+  .mat-mdc-list-item {
+    color: #424242 !important;
+    margin-top: 1px;
+    margin-bottom: 0;
+    font-weight: 700;
+    
+    &:hover {
+      background-color: #ffb2b2;
+    }
+    
+    &.active {
+      // background-color: #e3f2fd;
+      // background-color: rgb(231, 126, 126);
+         background-color: rgb(70, 0, 0);
+;
+      border-left: 1px solid #1976d2;
+      color: #1976d2 !important;
+    }
+    
+    // Reduce spacing between icon and text
+    .mat-mdc-list-item-icon {
+      margin-right: 12px !important;
+    }
+  }
+
+  .mat-mdc-list-item-icon {
+    color: #fff !important;
+  }
+  
+  .mat-mdc-list-item.active .mat-mdc-list-item-icon {
+    color: #1976d2 !important;
+  }
+}
+
+.submenu {
+  padding-left: 8px;
+  background-color:transparent;
+  margin-top: 0;
+  margin-bottom: 0;
+
+  
+  .mat-mdc-list-item {
+    padding-left: 8px;
+    font-size: 10px;
+    color: #000 !important;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: 400;
+    min-height: 32px;
+    max-height: 48px;
+    line-height: 1.2;
+    
+    &:hover {
+      background-color: #ffb2b2;
+    }
+    
+    &.active {
+      // background-color: #e3f2fd;
+      // background:rgb(231 126 126);
+        background-color: rgb(70, 0, 0);
+      color: #1976d2 !important;
+      
+      .mat-mdc-list-item-icon {
+        // color: rgb(64 62 62) !important;
+         color:rgba(255, 255, 255, 1)  !important;
+      }
+    }
+    
+    .mat-mdc-list-item-icon {
+      margin-right: 4px !important;
+    }
+  }
+}
+
+//newly add 
+.mdc-list-item__primary-text{
+  // color:rgba(0, 0, 0, 1) !important;
+  color: rgba(255, 255, 255, 1) !important;
+}
+/* Kill MDC vertical layout */
+.menu-item .mat-mdc-list-item__content {
+  padding: 0 !important;
+}
+
+/* Our custom row */
+.menu-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+
+/* Left icon */
+.menu-icon {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+color: rgba(255, 255, 255, 1);
+}
+
+.menu-icon img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Text */
+.menu-label {
+  flex: 1;
+  white-space: nowrap;
+  // color: rgba(0, 0, 0, 1);
+  color: rgba(255, 255, 255, 1);
+}
+
+/* Right arrow */
+.expand-icon {
+  margin-left: auto;
+}
+
+
+//----------------
+
+.sub-submenu {
+  padding-left: 8px;
+  background-color: white;
+  margin-top: 0;
+  margin-bottom: 0;
+  
+  .mat-mdc-list-item.level-3 {
+    padding-left: 10px;
+    padding-right: 4px;
+    font-size: 10px;
+    color: #555 !important;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: 400;
+    min-height: 20px;
+    line-height: 1;
+    
+    &:hover {
+      background-color: #f5f5f5;
+    }
+    
+    &.active {
+      // background-color: #e3f2fd;
+      background-color: rgba(255, 29, 29, 1);
+      color: #1976d2 !important;
+      
+      .mat-mdc-list-item-icon {
+        color: #1976d2 !important;
+      }
+    }
+    
+    .mat-mdc-list-item-icon {
+      margin-right: 8px !important;
+    }
+  }
+}
+
+.sub-sub-submenu {
+  padding-left: 12px;
+  background-color: white;
+  margin-top: 0;
+  margin-bottom: 0;
+  
+  .mat-mdc-list-item.level-4 {
+    padding-left: 8px;
+    font-size: 10px;
+    color: #444 !important;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: 400;
+    min-height: 20px;
+    line-height: 1;
+    
+    &:hover {
+      background-color: #f5f5f5;
+    }
+    
+    &.active {
+      background-color: #e3f2fd;
+      color: #1976d2 !important;
+      
+      .mat-mdc-list-item-icon {
+        color: #1976d2 !important;
+      }
+    }
+    
+    .mat-mdc-list-item-icon {
+      margin-right: 8px !important;
+    }
+  }
+}
+
+.sub-sub-sub-submenu {
+  padding-left: 32px;
+  background-color: white;
+  margin-top: 0;
+  margin-bottom: 0;
+  
+  .mat-mdc-list-item.level-5 {
+    padding-left: 12px;
+    font-size: 11px;
+    color: #333 !important;
+    margin-top: 0;
+    margin-bottom: 0;
+    font-weight: 400;
+    min-height: 20px;
+    line-height: 1;
+    
+    &:hover {
+      background-color: #f5f5f5;
+    }
+    
+    &.active {
+      background-color: #e3f2fd;
+      color: #1976d2 !important;
+      
+      .mat-mdc-list-item-icon {
+        color: #1976d2 !important;
+      }
+    }
+    
+    .mat-mdc-list-item-icon {
+      margin-right: 8px !important;
+    }
+  }
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.header {
+  // background-color: white;
+  // background: linear-gradient(90deg, #FFFFFF 0%, #FF1D1D 100%);
+  background: linear-gradient(90deg, #BB0000 0%, #590000 100%);
+
+
+  // color: #424242;
+  // color: rgba(0, 0, 0, 1);
+  color: rgba(255, 255, 255, 1);
+  //border-bottom: 1px solid #e0e0e0;
+  //z-index: 10;
+  display: flex;
+  align-items: center;
+  
+  .toggle-btn {
+    margin-right: 16px;
+  }
+  
+  .breadcrumb-header {
+    font-size: 14px;
+    font-weight: 500;
+    // color: #666;
+    display: flex;
+    align-items: center;
+    
+    &::before {
+      content: '/';
+      margin-right: 8px;
+      color: #ddd;
+    }
+    
+    .breadcrumb-segment {
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    .breadcrumb-link {
+      cursor: pointer;
+      transition: color 0.2s ease;
+      
+      &:hover {
+        color: #1976d2;
+        text-decoration: underline;
+      }
+      
+      &.breadcrumb-current {
+        // color: #424242;
+        // color: rgba(0, 0, 0, 1);
+        color: rgba(255, 255, 255, 1);
+        font-weight: 600;
+        cursor: default;
+        
+        // &:hover {
+        //   color: #424242;
+        //   text-decoration: none;
+        // }
+      }
+    }
+    
+    .breadcrumb-separator {
+      margin: 0 8px;
+      color: #ddd;
+    }
+    
+    // Hide on mobile to save space
+    @media (max-width: 768px) {
+      display: none;
+    }
+  }
+}
+
+.content-area {
+  padding: 8px;
+  background-color: #f5f5f5;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0; // Allows flexbox child to shrink below content size
+  
+  .breadcrumb-mobile {
+    margin-bottom: 16px;
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+    display: none;
+    
+    .breadcrumb-segment {
+      display: inline-flex;
+      align-items: center;
+    }
+    
+    .breadcrumb-link {
+      cursor: pointer;
+      transition: color 0.2s ease;
+      
+      &:hover {
+        color: #1976d2;
+        text-decoration: underline;
+      }
+      
+      &.breadcrumb-current {
+        color: #424242;
+        font-weight: 600;
+        cursor: default;
+        
+        &:hover {
+          color: #424242;
+          text-decoration: none;
+        }
+      }
+    }
+    
+    .breadcrumb-separator {
+      margin: 0 6px;
+      color: #ddd;
+    }
+    
+    // Show only on mobile when header breadcrumb is hidden
+    @media (max-width: 768px) {
+      display: block;
+    }
+  }
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  
+  .mat-mdc-icon-button {
+    color: #424242;
+  }
+}
+
+// User info styles 
+
+.user-menu-info {
+  padding: 8px 16px !important;
+  
+  .user-menu-name {
+    font-size: 14px;
+    color: #0957a4;
+    margin-bottom: 4px;
+  }
+  .user-menu-userid {
+    font-size: 12px;
+    color: #1976d2;
+    margin-bottom: 4px;
+  }   
+  
+  .user-menu-email {
+    font-size: 12px;
+    color: #410cc6;
+    margin-bottom: 4px;
+  }
+  
+  .user-menu-roles {
+    font-size: 12px;
+    color: #056029;
+    font-weight: 500;
+  }
+  .user-menu-lastlogin {
+    font-size: 12px;
+    color: #500308;
+    margin-top: 4px;
+  }
+}
+
+.app-footer {
+  // background-color: #f5f5f5;
+  background:#3c3c3c;
+  // color: #424242;
+  color: rgba(0, 0, 0, 1);
+  padding: 4px 24px; // Further reduced padding from 8px to 4px for lower height
+  border-top: 1px solid #e0e0e0;
+  flex-shrink: 0; // Prevents footer from shrinking
+  width: 100%; // Ensure full width
+  z-index: 5; // Ensure it appears above other elements
+  
+  .footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    
+    .footer-left {
+      .copyright {
+        font-size: 10px;
+        // color: #666;
+        color:#fff;
+        // color: rgba(0, 0, 0, 1);
+      }
+    }
+    
+    .footer-center {
+      .company {
+        font-size: 10px;
+        // color: #424242;
+        // color: rgba(0, 0, 0, 1);
+        color: #fff;
+        font-weight: 500;
+      }
+    }
+    
+    .footer-right {
+      .version {
+        font-size: 10px;
+        // color: #757575;
+        // color: rgba(0, 0, 0, 1);
+        color: #fff;
+        font-style: italic;
+      }
+    }
+
+    
+  // Responsive layout for mobile
+  @media (max-width: 768px) {
+    padding: 3px 16px; // Further reduced padding for mobile
+    
+    .footer-content {
+      flex-direction: column;
+      gap: 2px; // Further reduced gap from 4px to 2px
+      text-align: center;
+      
+      .footer-left, 
+      .footer-center, 
+      .footer-right {
+        text-align: center;
+      }
+      
+      .footer-left .copyright {
+        font-size: 9px; // Slightly smaller font for mobile
+      }
+      
+      .footer-center .company {
+        font-size: 9px; // Slightly smaller font for mobile
+      }
+      
+      .footer-right .version {
+        font-size: 9px; // Slightly smaller font for mobile
+      }
+    }
+  }
+  }
+}
+
+
+
+// new code add changes 
+
+.mdc-list-item.mdc-list-item--with-trailing-meta .mdc-list-item__end{
+  color: #fff !important;
+}

@@ -1,0 +1,105 @@
+@if(asset) {
+  <div class="report-container">
+    <mat-card class="report-card">
+    
+      <mat-card-header>
+          <div class="flex justify-between items-center w-full p-4 border-b">          
+            <div>
+              <mat-card-title>API 580 Risk Assessment Report</mat-card-title>
+              <mat-card-subtitle>Risk analysis and inspection recommendations for fixed asset: {{ asset.assetName }}</mat-card-subtitle>
+            </div>
+            <button mat-raised-button color="primary" class="rounded-full shadow-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors" (click)="generatePdf()">
+              Generate PDF
+            </button>
+          </div>
+      </mat-card-header>
+            
+      <mat-card-content>
+
+        <mat-grid-list cols="2" rowHeight="500px" gutterSize="16px">
+          <mat-grid-tile>
+            <div class="data-section-content">
+              <h2>I. General Information</h2>
+              <mat-list>
+                <mat-list-item><strong>Report No:</strong> {{ asset.reportNo }}</mat-list-item>
+                <mat-list-item><strong>Date of Assessment:</strong> {{ asset.dateOfAssessment | date }}</mat-list-item>
+                <mat-list-item><strong>Risk Analyst:</strong> {{ asset.riskAnalyst }}</mat-list-item>
+                <mat-list-item><strong>Asset/Component Name:</strong> {{ asset.assetName }}</mat-list-item>
+                <mat-list-item><strong>Asset ID/Tag No:</strong> {{ asset.assetId }}</mat-list-item>
+                <mat-list-item><strong>Reference Inspection Report No:</strong> {{ asset.refInspectionReportNo }}</mat-list-item>
+              </mat-list>
+            </div>
+          </mat-grid-tile>
+          <mat-grid-tile>
+            <div class="data-section-content">
+              <h2>II. Risk Analysis and Assessment</h2>
+              
+              <div class="risk-sub-section">
+              
+                  <table class="w-full text-left rounded-xl overflow-hidden shadow-md risk-table">
+                    <thead class="bg-gray-200">
+                      <tr>
+                        <th class="p-4 text-gray-700">Metric</th>
+                        <th class="p-4 text-gray-700">Initial Risk Rating (Pre-Inspection)</th>
+                        <th class="p-4 text-gray-700">Updated Risk Analysis (Post-Inspection)</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr class="bg-white hover:bg-gray-100 transition-colors duration-200">
+                        <td class="p-4 font-medium text-gray-800">Probability of Failure (PoF)</td>
+                        <td class="p-4">{{ asset.initialPoF }}</td>
+                        <td class="p-4">{{ asset.updatedPoF }}</td>
+                      </tr>
+                      <tr class="bg-white hover:bg-gray-100 transition-colors duration-200">
+                        <td class="p-4 font-medium text-gray-800">Consequence of Failure (CoF)</td>
+                        <td class="p-4">{{ asset.initialCoF }}</td>
+                        <td class="p-4">{{ asset.updatedCoF }}</td>
+                      </tr>
+                      <tr class="bg-white hover:bg-gray-100 transition-colors duration-200">
+                        <td class="p-4 font-medium text-gray-800">Risk Score</td>
+                        <td class="p-4">{{ asset.initialRiskScore | number:'1.2-2' }}</td>
+                        <td class="p-4">{{ asset.finalRiskScore | number:'1.2-2' }}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                  <br>
+                                
+                <ul>
+                  <li><strong>Basis for PoF Update:</strong> {{ asset.pofBasis }}</li>
+                  <li><strong>Basis for CoF Update:</strong> {{ asset.cofBasis }}</li>
+                </ul>
+                
+               </div>
+              
+            </div>
+          </mat-grid-tile>
+        </mat-grid-list>
+
+        <mat-divider></mat-divider>
+
+        <div class="risk-matrix-container">
+          <h2>Risk Matrix Position</h2>
+          <highcharts-chart
+            [constructorType]="chartConstructor"
+            [options]="chartOptions"
+            [(update)]="updateFlag"
+            [oneToOne]="oneToOneFlag"
+            class="chart"
+          ></highcharts-chart>
+        </div>
+
+        <mat-divider></mat-divider>
+                
+        <div class="data-section-content">
+          <h2>III. Recommendations and Action Plan</h2>
+          <mat-list>
+            <mat-list-item><strong>Mitigation Actions:</strong> {{ asset.mitigationActions }}</mat-list-item>
+            <mat-list-item><strong>Justification:</strong> {{ asset.justification }}</mat-list-item>
+            <mat-list-item><strong>Revised Inspection Interval:</strong> {{ asset.revisedInspectionInterval }}</mat-list-item>
+          </mat-list>
+          
+          </div>
+      </mat-card-content>
+      </mat-card>
+  </div>
+}

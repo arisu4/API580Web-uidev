@@ -1,0 +1,53 @@
+<div class="inspection-container">
+  <mat-card class="welcome-card">
+    <mat-card-content>
+      <div class="welcome-message">
+        <h2>Welcome to Asset Inspection</h2>
+        <p>
+          This module provides advanced inspection planning, scheduling, and management capabilities based on risk assessment results.
+        </p>
+
+        <div class="features-grid">
+          <div class="feature-item" (click)="navigateTo('/inspection/planning')">
+            <mat-icon>event_note</mat-icon>
+            <h3>Inspection Planning</h3>
+            <p>Risk-based inspection planning and scheduling optimization</p>
+          </div>
+          
+          <div class="feature-item" (click)="navigateTo('/repair/anomalies')">
+            <!-- <mat-icon>fact_check</mat-icon> -->
+           <mat-icon>playlist_add_check_circle</mat-icon>
+            <h3>Anomaly Register</h3>
+            <p>Record, track, and manage observed deviation, defect, or damage mechanism</p>
+          </div>
+          
+          <div class="feature-item" (click)="navigateTo('/inspection/ndt')">
+            <mat-icon>build_circle</mat-icon>
+            <h3>NDT Management</h3>
+            <p>Non-destructive testing methods and technique selection</p>
+          </div>
+          
+          <div class="feature-item" (click)="navigateTo('/inspection/schedule')">
+            <mat-icon>today</mat-icon>
+            <h3>Schedule Management</h3>
+            <p>Inspection scheduling and resource allocation</p>
+          </div>
+          
+          <div class="feature-item">
+            <mat-icon>article</mat-icon>
+            <h3><a href="/inspection/reports">Inspection Reports</a></h3>
+            <p>Detailed inspection documentation and reporting</p>
+          </div>
+          
+          <div class="feature-item" (click)="navigateTo('/repair/dlr')">
+            <!-- <mat-icon>timer</mat-icon> -->
+            <mat-icon>schedule</mat-icon>
+            <h3>Defined Life Repair</h3>
+            <p>Track equipments and service life time</p>
+          </div>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+</div>

@@ -1,0 +1,120 @@
+<div class="um-dashboard-container">
+  <div class="dashboard-header">
+    <h1>
+      System Admin Dashboard indicative (with dummy data) ...
+    </h1>
+  </div>
+
+  <div class="dashboard-content">
+    <!-- Combined Statistics Section -->
+    <div class="dashboard-grid">
+      <!-- User Statistics Table -->
+      <mat-card class="stats-table-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>people</mat-icon>
+            User Statistics
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <table mat-table [dataSource]="userStatsTable" class="stats-table">
+            <!-- Category Column -->
+            <ng-container matColumnDef="category">
+              <th mat-header-cell *matHeaderCellDef>Category</th>
+              <td mat-cell *matCellDef="let stat" 
+                  [class.level-0]="stat.level === 0"
+                  [class.level-1]="stat.level === 1"
+                  [class.level-2]="stat.level === 2"
+                  [class.parent-row]="stat.isParent">
+                {{ stat.category }}
+              </td>
+            </ng-container>
+
+            <!-- Count Column -->
+            <ng-container matColumnDef="count">
+              <th mat-header-cell *matHeaderCellDef>Count</th>
+              <td mat-cell *matCellDef="let stat" 
+                  class="count-cell"
+                  [class.parent-row]="stat.isParent">
+                {{ stat.count }}
+              </td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="userStatsColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: userStatsColumns;"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- User Statistics Pie Chart -->
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>pie_chart</mat-icon>
+            User Activity
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <highcharts-chart
+            [Highcharts]="Highcharts"
+            [options]="userStatsChartOptions"
+            [updateFlag]="updateFlag"
+            style="width: 100%; display: block;">
+          </highcharts-chart>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Role Distribution Table -->
+      <mat-card class="role-table-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>assignment_ind</mat-icon>
+            Role Distribution
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <table mat-table [dataSource]="roleDistribution" class="role-table">
+            <!-- Role Name Column -->
+            <ng-container matColumnDef="roleName">
+              <th mat-header-cell *matHeaderCellDef>Role Name</th>
+              <td mat-cell *matCellDef="let role">{{ role.roleName }}</td>
+            </ng-container>
+
+            <!-- User Count Column -->
+            <ng-container matColumnDef="userCount">
+              <th mat-header-cell *matHeaderCellDef>Count</th>
+              <td mat-cell *matCellDef="let role">{{ role.userCount }}</td>
+            </ng-container>
+
+            <!-- Percentage Column -->
+            <ng-container matColumnDef="percentage">
+              <th mat-header-cell *matHeaderCellDef>%</th>
+              <td mat-cell *matCellDef="let role">{{ role.percentage }}%</td>
+            </ng-container>
+
+            <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          </table>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Role Pie Chart -->
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>pie_chart</mat-icon>
+            Role Distribution
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <highcharts-chart
+            [Highcharts]="Highcharts"
+            [options]="roleChartOptions"
+            [updateFlag]="updateFlag"
+            style="width: 100%; display: block;">
+          </highcharts-chart>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

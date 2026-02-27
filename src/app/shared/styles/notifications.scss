@@ -1,0 +1,36 @@
+/* Notification styles for snackbar messages */
+.success-snackbar {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.warning-snackbar {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+.info-snackbar {
+  background-color: #2196f3 !important;
+  color: white !important;
+}
+
+/* Alert bell notification menu styles */
+.notification-menu {
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+}
+
+.notification-menu .mat-mdc-menu-panel {
+  border-radius: 8px;
+}
+
+/* Badge positioning for alert bell */
+.alert-bell-button .mat-badge-content {
+  top: 8px;
+  right: 8px;
+}

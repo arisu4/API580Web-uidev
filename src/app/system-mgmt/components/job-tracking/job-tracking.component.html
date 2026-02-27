@@ -1,0 +1,174 @@
+<div class="job-tracking-container">
+  <!-- Search Section -->
+  <div class="search-container">
+    <div class="search-input-wrapper">
+      <mat-form-field appearance="outline" class="search-input">
+        <mat-label>Search jobs...</mat-label>
+        <input 
+          matInput 
+          [(ngModel)]="searchTerm" 
+          placeholder="Enter job name, status, or details"
+          (keyup.enter)="onSearch()"
+          (input)="onSearch()">
+        <mat-icon 
+          matSuffix 
+          class="search-icon-clickable" 
+          (click)="onSearch()"
+          matTooltip="Search">
+          search
+        </mat-icon>
+      </mat-form-field>
+    </div>
+    
+    <div class="action-buttons">
+      <button 
+        mat-icon-button 
+        (click)="loadJobs()"
+        class="refresh-icon-btn"
+        matTooltip="Refresh data">
+        <mat-icon>refresh</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-container">
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-container">
+      <mat-spinner></mat-spinner>
+      <p>Loading jobs...</p>
+    </div>
+
+    <!-- Table Content -->
+    <ng-container *ngIf="!loading">
+      <table mat-table [dataSource]="dataSource" class="data-table">
+      
+      <!-- Name Column -->
+      <ng-container matColumnDef="name">
+        <th mat-header-cell *matHeaderCellDef>Name</th>
+        <td mat-cell *matCellDef="let job">
+          <span [title]="job.name">{{ job.name || 'N/A' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Type Column -->
+      <ng-container matColumnDef="type">
+        <th mat-header-cell *matHeaderCellDef>Type</th>
+        <td mat-cell *matCellDef="let job">
+          <span [title]="job.type">{{ job.type || 'N/A' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Description Column -->
+      <ng-container matColumnDef="description">
+        <th mat-header-cell *matHeaderCellDef>Description</th>
+        <td mat-cell *matCellDef="let job">
+          <span [title]="job.description">{{ job.description || '-' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Submitted By Column -->
+      <ng-container matColumnDef="submittedBy">
+        <th mat-header-cell *matHeaderCellDef>Submitted By</th>
+        <td mat-cell *matCellDef="let job">
+          <span [title]="job.submittedBy">{{ job.submittedBy || 'N/A' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Submitted On Column -->
+      <ng-container matColumnDef="submittedOn">
+        <th mat-header-cell *matHeaderCellDef>Submitted On</th>
+        <td mat-cell *matCellDef="let job">
+          <span [title]="job.submittedOn">
+            {{ job.submittedOn ? (job.submittedOn | date:'short') : 'N/A' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Status Column -->
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let job">
+          <span 
+            class="status-badge"
+            [ngClass]="getStatusBadgeClass(job.status)">
+            {{ job.status || 'N/A' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Progress Column -->
+      <ng-container matColumnDef="progress">
+        <th mat-header-cell *matHeaderCellDef>Progress</th>
+        <td mat-cell *matCellDef="let job">
+          <span>{{ job.progress != null ? job.progress + '%' : '-' }}</span>
+        </td>
+      </ng-container>
+
+      <!-- Last Updated Column -->
+      <ng-container matColumnDef="lastUpdatedOn">
+        <th mat-header-cell *matHeaderCellDef>Last Updated</th>
+        <td mat-cell *matCellDef="let job">
+          <span [title]="job.lastUpdatedOn">
+            {{ job.lastUpdatedOn ? (job.lastUpdatedOn | date:'short') : '-' }}
+          </span>
+        </td>
+      </ng-container>
+
+      <!-- Actions Column -->
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let job">
+          <button 
+            mat-icon-button 
+            [matMenuTriggerFor]="actionMenu"
+            [matMenuTriggerData]="{job: job}"
+            class="action-menu-trigger">
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          
+          <mat-menu #actionMenu="matMenu">
+            <ng-template matMenuContent let-job="job">
+              <button mat-menu-item 
+                      (click)="onSelect(job)" 
+                      class="select-action"
+                      [class.selected-state]="isSelected(job)">
+                <mat-icon>{{ isSelected(job) ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+                <span>{{ isSelected(job) ? 'Deselect' : 'Select' }}</span>
+              </button>
+              <mat-divider></mat-divider>
+              <button mat-menu-item (click)="onView(job)">
+                <mat-icon>visibility</mat-icon>
+                <span>View Details</span>
+              </button>
+              <button mat-menu-item (click)="onRefresh(job)">
+                <mat-icon>refresh</mat-icon>
+                <span>Refresh Status</span>
+              </button>
+            </ng-template>
+          </mat-menu>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row 
+          *matRowDef="let row; columns: displayedColumns;" 
+          [class.selected-row]="isSelected(row)"></tr>
+    </table>
+    
+    <!-- Paginator -->
+    <mat-paginator 
+      [pageSize]="pageSize"
+      [pageSizeOptions]="pageSizeOptions"
+      showFirstLastButtons
+      aria-label="Select page">
+    </mat-paginator>
+
+      <!-- No data message -->
+      <div *ngIf="dataSource.data.length === 0" class="no-data">
+        <mat-icon>{{ getNoDataIcon() }}</mat-icon>
+        <p>{{ getNoDataMessage() }}</p>
+      </div>
+    </ng-container>
+  </div>
+</div>

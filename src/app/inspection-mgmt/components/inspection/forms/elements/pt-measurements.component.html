@@ -1,0 +1,99 @@
+@if (inspectionForm && ptIndications) {
+  <div [formGroup]="inspectionForm" class="measurements-wrapper">
+    
+    <div class="summary-container">
+      <div class="summary-card">
+        <span class="summary-label">Total Indications Found</span>
+        <span class="summary-value">
+          {{ ptIndications.length }} 
+          <span class="summary-unit">count</span>
+        </span>
+      </div>
+    </div>
+
+    <div class="table-container">
+      <div formArrayName="ptIndications" class="scrollable-area">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th style="width: 50px;">#</th>
+              <th>Location / Component</th>
+              <th style="width: 150px;">Type</th>
+              <th style="width: 100px;">Length (mm)</th>
+              <th style="width: 100px;">Width (mm)</th>
+              <th style="width: 140px;">Evaluation</th>
+              <th style="width: 60px;"></th> 
+            </tr>
+          </thead>
+          <tbody>
+            @for (group of ptIndications.controls; track group; let i = $index) {
+              <tr [formGroupName]="i" class="table-row">
+                <td class="cell-index">{{ i + 1 }}</td>
+
+                <td class="cell-input">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <input matInput formControlName="cmlTag" 
+                           [readonly]="isViewMode" 
+                           placeholder="Weld ID / Area"
+                           (paste)="onPaste($event, i)">
+                  </mat-form-field>
+                </td>
+
+                <td class="cell-input">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-select formControlName="indicationType">
+                      <mat-option value="Linear">Linear</mat-option>
+                      <mat-option value="Rounded">Rounded</mat-option>
+                      <mat-option value="Porosity">Porosity</mat-option>
+                      <mat-option value="Crack">Crack</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </td>
+
+                <td class="cell-input">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <input matInput type="number" formControlName="length" [readonly]="isViewMode" placeholder="0.0">
+                  </mat-form-field>
+                </td>
+
+                <td class="cell-input">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <input matInput type="number" formControlName="width" [readonly]="isViewMode" placeholder="0.0">
+                  </mat-form-field>
+                </td>
+
+                <td class="cell-input">
+                  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                    <mat-select formControlName="evaluation" 
+                                [class.reject-text]="group.get('evaluation')?.value === 'Reject'">
+                      <mat-option value="Accept">Acceptable</mat-option>
+                      <mat-option value="Reject">Rejectable</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </td>
+
+                <td class="cell-actions">
+                  @if (!isViewMode) {
+                    <button mat-icon-button color="warn" type="button" 
+                            (click)="removeIndication(i)" 
+                            [disabled]="ptIndications.length <= 1">
+                      <mat-icon>delete_outline</mat-icon>
+                    </button>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+
+        @if (!isViewMode) {
+          <div class="table-footer">
+            <button mat-flat-button color="primary" type="button" (click)="addIndication()">
+              <mat-icon>add</mat-icon> Add Indication
+            </button>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

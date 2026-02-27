@@ -1,0 +1,162 @@
+.anomaly-container {
+  background-color: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.register-container {
+  margin: 0 auto;
+}
+
+.search-container {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  
+  .search-input {
+    flex: 1;
+    max-width: 400px;
+    
+    .search-icon-clickable {
+      cursor: pointer;
+      color: #1976d2;
+      transition: color 0.2s ease;
+      
+      &:hover {
+        color: #1565c0;
+      }
+    }
+  }
+  
+  .action-buttons {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  
+}
+
+.table-container {
+  .data-table {
+    width: 100%;
+    
+    .mat-mdc-header-cell {
+      font-weight: 600;
+      // color: rgba(0, 0, 0, 1);
+      // color: #424242;
+      // background-color: lightcyan;
+      // background-color: #ef8a90;
+      color: #fff;
+      background-color: rgb(70 0 0);
+    }
+    
+    .mat-mdc-cell {
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .mat-mdc-row:hover {
+      background-color: #f9f9f9;
+    }
+    
+    .selected-row {
+      background-color: #e3f2fd !important;
+      border-left: 4px solid #1976d2;
+      
+      &:hover {
+        background-color: #bbdefb !important;
+      }
+    }
+  }
+}
+
+/* Severity Badges Styling */
+.severity-badge {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.75em;
+    color: white;
+}
+
+.severity-low {
+    background-color: #4caf50; /* Green */
+}
+
+.severity-medium {
+    background-color: #ff9800; /* Orange */
+}
+
+.severity-high {
+    background-color: #f44336; /* Red */
+}
+
+.severity-critical {
+    background-color: #9c27b0; /* Purple/Critical */
+}
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+// Action menu styling
+.action-menu-trigger {
+  color: #666;
+  transition: color 0.2s ease;
+  
+  &:hover {
+    color: #1976d2;
+    background-color: rgba(25, 118, 210, 0.04);
+  }
+}
+
+// Global menu styling
+:host ::ng-deep {
+  .mat-mdc-menu-panel {
+    min-width: 160px;
+    
+    .mat-mdc-menu-item {
+      min-height: 40px;
+      line-height: 40px;
+      
+      .mat-icon {
+        margin-right: 12px;
+        color: #666;
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+      }
+      
+      &:hover {
+        background-color: #f5f5f5;
+        
+        .mat-icon {
+          color: #1976d2;
+        }
+      }
+      
+      &.delete-action {
+        &:hover {
+          background-color: #ffebee;
+          color: #d32f2f;
+          
+          .mat-icon {
+            color: #d32f2f;
+          }
+        }
+      }
+    }
+    
+    .mat-divider {
+      margin: 4px 0;
+      border-top-color: #e0e0e0;
+    }
+  }
+}

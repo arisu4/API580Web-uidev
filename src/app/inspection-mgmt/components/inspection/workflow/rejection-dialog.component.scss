@@ -1,0 +1,22 @@
+/* Ensure dialog content is easily readable */
+.mat-typography {
+  padding: 10px 0;
+}
+
+/* Style for input fields to take full width */
+.full-width-input {
+  width: 100%;
+  // Adds some vertical spacing between fields
+  margin-bottom: 10px; 
+}
+
+/* Optional: Add a little emphasis to the title */
+[mat-dialog-title] {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding-bottom: 10px;
+}
+
+/* Style for the text areas */
+textarea {
+  resize: vertical; /* Allow resizing only vertically */
+}

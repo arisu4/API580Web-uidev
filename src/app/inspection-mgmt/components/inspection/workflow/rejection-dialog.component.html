@@ -1,0 +1,31 @@
+<h2 mat-dialog-title>Reject Inspection Line Item</h2>
+
+<mat-dialog-content class="mat-typography">
+  <p>Please provide the mandatory rejection reason and any supplementary notes.</p>
+  
+  <mat-form-field appearance="outline" class="full-width-input">
+    <mat-label>Rejection Reason</mat-label>
+    <textarea matInput 
+              [(ngModel)]="dataModel.rejectionReason" 
+              name="rejectionReason" 
+              rows="3" 
+              placeholder="e.g., Non-conforming dimension, failed NDT..."
+              required></textarea>
+    <mat-error *ngIf="!dataModel.rejectionReason">Rejection reason is required.</mat-error>
+  </mat-form-field>
+  
+  <mat-form-field appearance="outline" class="full-width-input">
+    <mat-label>Notes (Optional)</mat-label>
+    <textarea matInput 
+              [(ngModel)]="dataModel.notes" 
+              name="notes" 
+              rows="3" 
+              placeholder="Further details or actions taken."></textarea>
+  </mat-form-field>
+
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="warn" (click)="onReject()" [disabled]="!dataModel.rejectionReason">Reject & Log</button>
+</mat-dialog-actions>

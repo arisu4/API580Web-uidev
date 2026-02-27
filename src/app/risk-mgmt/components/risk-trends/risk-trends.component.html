@@ -1,0 +1,77 @@
+<mat-card class="risk-trends-card">
+  <mat-card-header>
+    <mat-card-title><mat-icon color="primary">list</mat-icon> Part Risk Trend Summary</mat-card-title>
+    <mat-card-subtitle>Overview of critical parts and their projected risk levels.</mat-card-subtitle>
+  </mat-card-header>
+  
+  <mat-card-content>
+    
+    <h3 class="data-summary-header">Critical Part Risk List</h3>
+    
+    <div class="table-wrapper">
+    
+    <table mat-table [dataSource]="dataSource" class="risk-data-table w-full">
+        
+      <ng-container matColumnDef="component">
+        <th mat-header-cell *matHeaderCellDef> Asset </th>
+        <td mat-cell *matCellDef="let element"> <strong>{{element.component}}</strong> </td>
+      </ng-container>
+
+      <ng-container matColumnDef="currentRiskLevel">
+        <th mat-header-cell *matHeaderCellDef> Current Risk </th>
+        <td mat-cell *matCellDef="let element"> 
+            <span [ngClass]="{
+                'text-green-600': element.currentRiskLevel === 'Low',
+                'text-yellow-600': element.currentRiskLevel === 'Medium',
+                'text-red-600 font-bold': element.currentRiskLevel === 'High'
+            }">
+                {{element.currentRiskLevel}}
+            </span>
+        </td>
+      </ng-container>
+      
+      <ng-container matColumnDef="thinningRate">
+        <th mat-header-cell *matHeaderCellDef> Thinning Rate </th>
+        <td mat-cell *matCellDef="let element"> {{element.thinningRate}} mm/yr </td>
+      </ng-container>
+
+      <ng-container matColumnDef="rid">
+        <th mat-header-cell *matHeaderCellDef> Recom. Insp. Date (RID) </th>
+        <td mat-cell *matCellDef="let element"> {{element.rid | date:'MMM d, y'}} </td>
+      </ng-container>
+
+      <ng-container matColumnDef="nonComplianceDate">
+        <th mat-header-cell *matHeaderCellDef> Projected Non-Compliance </th>
+        <td mat-cell *matCellDef="let element"> 
+            <span [ngClass]="{'text-red-500 font-medium': element.nonComplianceDate.getTime() < currentTimestamp}">
+                {{element.nonComplianceDate | date:'MMM d, y'}} 
+            </span>
+        </td>
+      </ng-container>
+      
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef> Actions </th>
+        <td mat-cell *matCellDef="let element">
+            <button mat-button color="primary" [routerLink]="['/risk/trends/', element.component]">
+                <mat-icon>visibility</mat-icon> Details
+            </button>
+        </td>
+      </ng-container>
+
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+    
+    </div>
+
+    <mat-divider class="my-6"></mat-divider>
+
+    <h3 class="data-summary-header">Risk Score Projection Over Time (Chart component temporarily removed)</h3>
+    <div style="padding: 20px; text-align: center; border: 1px solid #ccc; border-radius: 8px; margin-top: 16px; background-color: #f9f9f9;">
+        <p class="text-gray-600">Placeholder for the Highcharts Risk Trend Visualization.</p>
+        <p class="text-sm text-gray-400">The chart will be re-added once the Highcharts module loading issue is resolved.</p>
+    </div>
+
+  </mat-card-content>
+</mat-card>

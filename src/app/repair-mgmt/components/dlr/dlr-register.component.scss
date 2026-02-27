@@ -1,0 +1,134 @@
+/* src/app/dlr-register/dlr-register.component.scss */
+
+.dlr-container {
+  background-color: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.register-container {
+  margin: 0 auto;
+}
+
+.search-container {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  margin-bottom: 16px;
+  
+  .search-input {
+    flex: 1;
+    max-width: 400px;
+    
+    .search-icon-clickable {
+      cursor: pointer;
+      color: #1976d2;
+      transition: color 0.2s ease;
+      
+      &:hover {
+        color: #1565c0;
+      }
+    }
+  }
+  
+  .action-buttons {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  
+  .add-icon-btn {
+    color: #4caf50;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      color: #388e3c;
+      background-color: rgba(76, 175, 80, 0.08);
+      transform: scale(1.1);
+    }
+    
+    .mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.table-container {
+  .data-table {
+    width: 100%;
+    
+    .mat-mdc-header-cell {
+      font-weight: 600;
+      // color: rgba(0, 0, 0, 1);
+      // color: #424242;
+      // background-color: lightcyan;
+      // background-color: #ef8a90;
+      background-color: rgb(70 0 0);
+      color: #fff;
+    }
+    
+    .mat-mdc-cell {
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .mat-mdc-row:hover {
+      background-color: #f9f9f9;
+    }
+    
+    .selected-row {
+      background-color: #e3f2fd !important;
+      border-left: 4px solid #1976d2;
+      
+      &:hover {
+        background-color: #bbdefb !important;
+      }
+    }
+  }
+}
+
+/* --- Alerting Styles based on Remaining Life --- */
+
+/* Style for elements nearing expiration (e.g., < 90 days) */
+.alert-danger {
+    color: #c0392b; /* A deep red color */
+    font-weight: bold;
+    background-color: #f9ebea; /* Light red background for emphasis */
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* Style for elements needing attention (e.g., 90 to 365 days) */
+.alert-warning {
+    color: #f39c12; /* An orange color */
+    font-weight: 500;
+}
+
+/* Style for the operations column buttons */
+button.mat-icon-button {
+    margin-right: 4px;
+}
+
+.part-link {
+  color: blue;
+  cursor: pointer;
+  /* Ensure no underline by default */
+  text-decoration: none; 
+}
+
+/* This triggers when the mouse moves over the element */
+.part-link:hover {
+  text-decoration: underline;
+  /* Optional: change color slightly on hover for better UX */
+  color: darkblue; 
+}
+
+
+// new code change here 
+
+.custom-add-icon {
+  color: rgba(89, 0, 0, 1);
+}

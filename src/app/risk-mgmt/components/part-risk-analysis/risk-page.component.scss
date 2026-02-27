@@ -1,0 +1,256 @@
+
+/* Custom class for the mat-card-header */
+.risk-matrix-header {
+  /* Ensure the header itself is a flex container and spans full width */
+  display: flex;
+  justify-content: space-between; /* Pushes the first item (title) to the left and the last item (actions) to the right */
+  align-items: center; /* Vertically aligns the items */
+  width: 100%; /* Makes sure the flex container uses all available width */
+  padding-right: 16px; /* Material default padding, adjust if necessary */
+}
+
+/* Ensure the title doesn't interfere */
+.title {
+  /* You may need to remove margin-bottom if it's adding unwanted spacing */
+  margin-bottom: 0; 
+}
+
+/* Style for the button text spacing */
+.header-actions button span {
+    /* Add a little space between the icon and the text */
+    margin-left: 8px;
+}
+/* Parent Component's CSS (e.g., in app.component.scss or the component using the risk-matrix) */
+
+.risk-matrix-wrapper {
+  display: flex; /* Activate Flexbox */
+  flex-direction: column; /* Default for mobile (stacking) */
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ------------------------------------------------ */
+/* FIX for Laptops/Desktops (Side-by-Side) */
+/* ------------------------------------------------ */
+@media (min-width: 992px) {
+  .risk-matrix-wrapper {
+    flex-direction: row; /* FIX: Change direction to row for side-by-side */
+    flex-wrap: nowrap;
+    justify-content: space-evenly;
+    align-items: flex-start; /* Align matrices at the top */
+  }
+
+  /* Ensures each matrix component takes up a consistent fraction of the row */
+  .risk-matrix-card.small-matrix {
+    width: 30%; 
+    min-width: 220px; /* Prevent them from collapsing too much */
+  }
+}
+
+
+.risk-matrix-card {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 40px);
+  margin: 20px auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  text-align: center;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.matrix-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  height: calc(100% - 64px);
+}
+
+.matrix-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cof-axis-label {
+  text-align: center;
+  font-weight: bold;
+}
+
+.cof-labels-wrapper {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  font-weight: 500;
+  width: 100%;
+}
+
+.matrix-content {
+  display: flex;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.pof-axis-label {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  font-weight: bold;
+  white-space: nowrap;
+  align-self: center; /* Center the label vertically in the container */
+}
+
+.risk-grid-wrapper {
+  display: flex;
+  flex-grow: 1;
+  gap: 10px;
+  align-items: stretch; /* Stretch children to fill container height */
+}
+
+.pof-labels-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  text-align: right;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.risk-grid {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ccc;
+}
+
+.risk-level {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Style for the link wrapping the count */
+.risk-count-link {
+  text-decoration: none;
+}
+
+.risk-count {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: white;
+  cursor: pointer; /* Ensures the cursor indicates a clickable item */
+}
+
+mat-grid-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.pof-label, .cof-label {
+  padding: 5px;
+}
+
+/** Aggregate Tables */
+
+.table-container {
+  display: flex;
+  flex-direction: column; /* Stacks tables on smaller screens */
+  gap: 20px; /* Adds space between the tables */
+}
+
+@media (min-width: 768px) {
+  .table-container {
+    flex-direction: row; /* Puts tables in a row on larger screens */
+    justify-content: space-between; /* Distributes space evenly */
+  }
+}
+
+.aggregate-table {
+  width: 100%;
+  box-sizing: border-box; /* Ensures padding and border are included in the width */
+}
+
+@media (min-width: 768px) {
+  .aggregate-table {
+    width: 32%; /* Adjusts width for three tables in a row */
+  }
+}
+
+.aggregate-table {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.aggregate-table h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.aggregate-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.aggregate-table th,
+.aggregate-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+}
+
+.aggregate-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+/** Charts **/
+
+.charts-wrapper {
+  /* 1. Enable Flexbox */
+  display: flex;
+  
+  /* 2. Distribute space evenly (or space-between) */
+  justify-content: space-between; /* Changed from space-around for cleaner edges */
+  
+  /* CRITICAL CHANGE: Force nowrap (side-by-side) for desktop view. */
+  flex-wrap: nowrap; 
+  
+  /* 3. Add some top margin for separation */
+  margin-top: 16px; 
+}
+
+/* Ensure pie charts take up equal space and behave well */
+piechart-component {
+  /* CRITICAL CHANGE: Increase the basis slightly to 48% to maximize width, 
+     but ensure they shrink/grow equally. */
+  flex: 1 1 48%; 
+  
+  /* Adjust margin to only be vertical, letting flex handle horizontal spacing */
+  margin: 10px 0; 
+  
+  /* Ensure a minimum width so the charts don't disappear if the component is too small */
+  min-width: 250px; 
+}
+
+/* Optional: Add media query for small screens to stack charts vertically 
+   (Your existing logic here is correct for mobile) */
+@media (max-width: 768px) {
+  .charts-wrapper {
+    flex-direction: column; /* Stack them vertically */
+    align-items: center;    /* Center the stacked charts */
+    flex-wrap: wrap; /* Re-enable wrapping for when the direction is column */
+  }
+  
+  piechart-component {
+    flex: 1 1 100%; /* Take full width when stacked */
+    max-width: 400px; 
+  }
+}

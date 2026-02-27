@@ -1,0 +1,55 @@
+<div class="risk-analysis-container">
+  <mat-card class="welcome-card">
+    
+    <mat-card-content>
+      <div class="welcome-message">
+        <h2>Welcome to Risk Analysis</h2>
+        <p>
+          This module provides comprehensive risk analysis tools and methodologies for Risk-Based Inspection programs.
+        </p>
+        
+        <div class="features-grid">
+          <div class="feature-item" (click)="navigateToRiskAssessment()">
+            <mat-icon>add_chart</mat-icon>
+            <h3>Risk Assessment</h3>
+            <p>Comprehensive risk evaluation using industry-standard methodologies</p>
+          </div>
+          
+          <div class="feature-item" (click)="navigateToRiskMatrix()">
+            <mat-icon>grid_view</mat-icon>
+            <h3>Risk Matrix Definition</h3>
+            <p>Visual risk matrix for probability and consequence analysis</p>
+          </div>
+          
+          <div class="feature-item" (click)="navigateToRiskReports()">
+            <mat-icon>bar_chart_4_bars</mat-icon>
+               <!-- <img src="assets/image/Risk Report.png"/> -->
+            <h3>Risk Reports</h3>
+            <p>Detailed risk analysis reports and documentation</p>
+          </div>
+          
+          <div class="feature-item" (click)="navigateToRiskTrends()">
+            <mat-icon>query_stats</mat-icon>
+            <h3>Risk Trends</h3>
+            <p>Historical risk trend analysis and forecasting</p>
+          </div>
+        
+        <div class="feature-item">
+            <mat-icon>account_balance</mat-icon>
+            <h3><a [routerLink]="['/cost/cost-analysis']">Cost analysis</a></h3>
+            <p>Cost Benefit analysis</p>
+        </div>
+        
+        <div class="feature-item">
+            <mat-icon>view_comfy_alt</mat-icon>
+            <h3><a [routerLink]="['/risk/table']">Risk Table</a></h3>
+            <p>Full Risk Table</p>
+        </div>
+      
+      </div>
+      <!-- /Features Grid -->
+ 
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

@@ -1,0 +1,91 @@
+mat-card {
+  margin: 20px;
+}
+
+.loading-spinner, .error-message, .no-history-card mat-card-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  gap: 10px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+.error-message {
+  color: var(--mat-warn-color); // Uses Angular Material's warn color
+  background-color: #ffebee; // Light red background
+  border: 1px solid var(--mat-warn-color);
+  border-radius: 4px;
+  margin-top: 15px;
+}
+
+.history-table-container {
+  overflow-x: auto; // Allows horizontal scrolling for smaller screens
+  margin-top: 15px;
+  
+  .mat-mdc-header-cell {
+    font-weight: 600;
+    color: #424242;
+    background-color: lightskyblue;
+    white-space: nowrap;
+  }
+
+}
+
+table {
+  width: 100%;
+  min-width: 800px; // Ensure table is readable on small screens, allowing scroll
+}
+
+th.mat-header-cell, td.mat-cell {
+  padding: 8px 16px;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+
+// Styling for status badges
+.status-approved {
+  color: white;
+  background-color: #4caf50; // Green
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: white;
+  background-color: #ff9800; // Orange
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.status-completed {
+  color: white;
+  background-color: #2196f3; // Blue
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.status-in-progress {
+  color: white;
+  background-color: #9c27b0; // Purple
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.status-rejected {
+  color: white;
+  background-color: red; // Blue
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+// Full width input for filter
+.full-width-input {
+  width: 100%;
+}

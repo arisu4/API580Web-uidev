@@ -1,0 +1,136 @@
+<mat-card-content class="matrix-container">
+  
+  <div class="risk-matrix-wrapper">
+   
+     <risk-matrix 
+       	[title]="'Current Risk'"
+       	[type]="type" 
+       	[riskData]="riskData" 
+       	[pofCategories]="pofCategories"
+       	[cofCategories]="cofCategories"
+       	[selectedCells]="selectedCells">
+     </risk-matrix>
+     
+      <risk-matrix 
+        [title]="'Future Risk'" 
+        [type]="type"
+        [riskData]="futureRiskData" 
+        [pofCategories]="pofCategories"
+        [cofCategories]="cofCategories"
+        [selectedCells]="selectedCells">
+      </risk-matrix>
+      
+   </div>
+  
+    
+  <hr style="border-top: 1px solid #ccc; margin: 20px 0;">
+    
+  <!--  Aggregate Tables -->
+  <div class="table-container">
+
+	  <div class="aggregate-table">
+	    <h3>Total by PoF Category</h3>
+	    <table>
+	      <thead>
+	        <tr>
+	          <th>PoF Category</th>
+	          <th>Total Count</th>
+	          <th>%</th>
+	        </tr>
+	      </thead>
+	      <tbody>
+	        @for(pof of aggregatedPoFData; track pof) {
+	          <tr>
+	            <td [style.background-color]="getRiskColor(pof.pof_level)">{{ pof.pof_level }}</td>
+	            <td style="text-align: center;">
+	              <b><a
+	                [routerLink]="['/risk/parts/ranking']"
+	                [queryParams]="{ probability: pof.pof_level }">{{ pof.count }}</a></b>
+	            </td>
+	            <td>{{pof.pofLevelPercentage | number: '1.1-1'}}%</td>
+	          </tr>
+	        }
+	      </tbody>
+	    </table>
+	  </div>
+	
+	  <div class="aggregate-table">
+	    <h3>Total by CoF Category</h3>
+	    <table>
+	      <thead>
+	        <tr>
+	          <th>CoF Category</th>
+	          <th>Total Count</th>
+	          <th>%</th>
+	        </tr>
+	      </thead>
+	      <tbody>
+	        @for(cof of aggregatedCoFData; track cof) {
+	          <tr>
+	            <td [style.background-color]="getRiskColor(cof.cof_level)">{{ cof.cof_level }}</td>
+	            <td style="text-align: center;">
+	              <b><a
+	                [routerLink]="['/risk/parts/ranking']"
+	                [queryParams]="{ consequence: cof.cof_level, cof_type: type }">{{ cof.count }}</a></b>
+	            </td>
+	            <td>{{cof.cofLevelPercentage | number: '1.1-1'}}%</td>
+	          </tr>
+	        }
+	      </tbody>
+	    </table>
+	  </div>
+	
+	  <div class="aggregate-table">
+	    <h3>Total by Risk Category</h3>
+	    <table>
+	      <thead>
+	        <tr>
+	          <th>Risk Category</th>
+	          <th>Total Count</th>
+	          <th>%</th>
+	        </tr>
+	      </thead>
+	      <tbody>
+	        @for(risk of aggregatedRiskData; track risk) {
+	          <tr>
+	            <td [style.background-color]="getRiskColor(risk.risk_level)">{{ risk.risk_level }}</td>
+	            <td style="text-align: center;">
+	              <b><a
+	                [routerLink]="['/risk/parts/ranking']"
+	                [queryParams]="{ risk: risk.risk_level, cof_type: type }">{{ risk.count }}</a></b>
+	            </td>
+	            <td>{{risk.riskLevelPercentage | number: '1.1-1'}}%</td>
+	          </tr>
+	        }
+	      </tbody>
+	    </table>
+	  </div>
+
+  </div>
+  
+  <hr style="border-top: 1px solid #ccc; margin: 20px 0;">
+  
+  <!--  Pie Charts -->
+     <div class="chart-container">
+       <mat-card-title class="chart-title">Risk Distribution Comparison</mat-card-title>
+       <div class="charts-wrapper">
+            <piechart-component
+               [chartType]="'pie'"
+               [title]="'Current Risk Distribution'"
+               [data]="chartData.current.data"
+               [labels]="chartData.current.labels"
+               [colors]="chartData.current.colors">
+           </piechart-component>
+
+           <piechart-component
+               [chartType]="'pie'"
+               [title]="'Future Risk Distribution'"
+               [data]="chartData.future.data"
+               [labels]="chartData.future.labels"
+               [colors]="chartData.future.colors">
+           </piechart-component>
+       </div>
+   </div>
+      
+    
+</mat-card-content>

@@ -1,0 +1,33 @@
+
+:host {
+    display: block; // Ensures the component container behaves correctly
+}
+
+// Override or ensure the dialog content scrolls correctly if too large
+.mat-dialog-content {
+    padding: 0 24px 0 24px; // Align padding with standard dialog practices
+    overflow-y: auto; // Allows scrolling if content exceeds height
+}
+
+// Styles for the header icon/title
+.mat-dialog-title {
+    display: flex;
+    align-items: center;
+}
+
+// Adjust appearance of form fields if necessary
+mat-form-field {
+    width: 100%; // Ensure form fields take full column width
+}
+
+// Specific padding adjustment for the actions bar if border-t isn't enough
+.mat-dialog-actions {
+    // Ensuring actions align with the content padding
+    padding: 16px 24px 0px 24px;
+    margin-bottom: 0; // Remove default material margin
+}
+
+// Force number inputs to align text consistently (optional, but good practice)
+input[type="number"] {
+    text-align: left;
+}

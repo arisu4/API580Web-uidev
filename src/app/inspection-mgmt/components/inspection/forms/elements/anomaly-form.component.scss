@@ -1,0 +1,58 @@
+/* anomaly-entry-dialog.component.scss */
+
+
+// Global style adjustments for the form fields within this dialog
+.anomaly-dialog-content {
+    // Add some consistent vertical spacing
+    padding: 1rem; 
+
+    // Reduce the default top/bottom padding of Material form fields to make the form more compact.
+    mat-form-field {
+        width: 100%; // Ensure form fields correctly fill their grid column
+        
+        .mat-mdc-text-field-wrapper {
+            // Further reduce the field density
+            padding-top: 0.5em; 
+            padding-bottom: 0.5em;
+        }
+
+        // Fix the error message position for better spacing
+        .mat-mdc-form-field-subscript-wrapper {
+            padding: 0 0.5em; 
+        }
+    }
+}
+
+// Styling for the Flaw Sizing Data section
+.flaw-sizing-data {
+    margin-top: 1rem;
+    padding: 1rem;
+    border: 1px solid #e5e7eb; // gray-200
+    border-radius: 0.5rem;
+    background-color: #f9fafb; // gray-50
+}
+
+// Styling for each individual sizing data row
+.flaw-sizing-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem; // Spacing between the fields and button
+    padding: 0.5rem 0;
+
+    span {
+        font-weight: 500;
+        min-width: 60px; // Ensure space for Sizing #X
+    }
+    
+    // Ensure the form fields inside the flex container take their assigned space
+    mat-form-field {
+        flex-grow: 1;
+        margin: 0 !important;
+    }
+}
+
+// Styling for the MatDialogActions section
+mat-dialog-actions {
+    padding-top: 1rem;
+    border-top: 1px solid #e0e0e0;
+}

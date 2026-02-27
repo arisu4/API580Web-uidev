@@ -1,0 +1,96 @@
+events {
+    worker_connections 1024;
+}
+
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+    
+    # Logging
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
+    
+    access_log  /var/log/nginx/access.log  main;
+    error_log   /var/log/nginx/error.log;
+    
+    # Gzip compression
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_types
+        application/atom+xml
+        application/geo+json
+        application/javascript
+        application/x-javascript
+        application/json
+        application/ld+json
+        application/manifest+json
+        application/rdf+xml
+        application/rss+xml
+        application/xhtml+xml
+        application/xml
+        font/eot
+        font/otf
+        font/ttf
+        image/svg+xml
+        text/css
+        text/javascript
+        text/plain
+        text/xml;
+
+    server {
+        listen 80;
+        server_name localhost;
+        
+        # Detect HTTPS from load balancer
+        set $https_redirect off;
+        if ($http_x_forwarded_proto = "https") {
+            set $https_redirect on;
+        }
+        
+        # Trust X-Forwarded-* headers from GCE Load Balancer
+        set_real_ip_from 0.0.0.0/0;
+        real_ip_header X-Forwarded-For;
+        
+        # Force HTTPS scheme for redirects
+        absolute_redirect off;
+        port_in_redirect off;
+        
+        root /usr/share/nginx/html;
+        index index.html;
+
+        # Security headers
+        add_header X-Frame-Options "SAMEORIGIN" always;
+        add_header X-Content-Type-Options "nosniff" always;
+        add_header X-XSS-Protection "1; mode=block" always;
+        add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+        # Handle Angular routing with context path
+        location /rbi-ui/ {
+            alias /usr/share/nginx/html/;
+            
+            # Serve files directly, no directory matching to avoid trailing slash redirects
+            try_files $uri /index.html;
+        }
+        
+        # Redirect /rbi-ui to /rbi-ui/ - must come after /rbi-ui/ location
+        location = /rbi-ui {
+            return 301 https://$http_host/rbi-ui/;
+        }
+
+        # Fallback for root path (redirect to context path)
+        location = / {
+            return 301 /rbi-ui/;
+        }
+
+        # Health check endpoint
+        location /health {
+            access_log off;
+            return 200 "healthy\n";
+            add_header Content-Type text/plain;
+        }
+    }
+}

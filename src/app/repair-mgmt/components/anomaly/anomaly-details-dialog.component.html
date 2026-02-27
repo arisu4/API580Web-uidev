@@ -1,0 +1,72 @@
+<div class="dialog-header">
+    <h2 class="dialog-title">
+        Anomaly Details (ID: {{ data.anomalyId }})
+    </h2>
+    <button mat-icon-button (click)="onClose()">
+        <mat-icon>close</mat-icon>
+    </button>
+</div>
+
+<mat-dialog-content class="dialog-content">
+    <div class="detail-grid">
+        
+        <!-- ROW 1: Key Identifiers -->
+        <div class="detail-item">
+            <span class="detail-label">Part Name</span>
+            <span class="detail-value">{{ data.partName }} (ID: {{ data.partId }})</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Inspection Data ID</span>
+            <span class="detail-value">{{ data.inspectionDataId }}</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Anomaly Type</span>
+            <span class="detail-value">{{ data.anomalyType }}</span>
+        </div>
+
+        <!-- ROW 2: Status & Severity -->
+        <div class="detail-item">
+            <span class="detail-label">Severity</span>
+            <span 
+                class="severity-badge" 
+                [ngClass]="'severity-' + data.severity.toLowerCase().split(' ').join('')">
+                {{ data.severity }}
+            </span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Status</span>
+            <span class="detail-value">{{ data.status }}</span>
+        </div>
+        <div class="detail-item" *ngIf="data.closureDate">
+            <span class="detail-label">Closure Date</span>
+            <span class="detail-value">{{ data.closureDate | date:'shortDate' }}</span>
+        </div>
+        
+        <!-- ROW 3: Description (Full Row) -->
+        <div class="detail-item detail-full-row">
+            <span class="detail-label">Description</span>
+            <span class="detail-value">{{ data.description }}</span>
+        </div>
+
+        <!-- ROW 4: Recommended Action (Full Row) -->
+        <div class="detail-item detail-full-row">
+            <span class="detail-label">Recommended Action</span>
+            <span class="detail-value">{{ data.recommendedAction || 'N/A' }}</span>
+        </div>
+        
+        <!-- ROW 5: Closure/Notes -->
+        <div class="detail-item" *ngIf="data.closureReference">
+            <span class="detail-label">Closure Reference</span>
+            <span class="detail-value">{{ data.closureReference }}</span>
+        </div>
+        <div class="detail-item detail-full-row" *ngIf="data.engineerNotes">
+            <span class="detail-label">Engineer Notes</span>
+            <span class="detail-value">{{ data.engineerNotes }}</span>
+        </div>
+
+    </div>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-flat-button color="primary" (click)="onClose()">Close</button>
+</mat-dialog-actions>

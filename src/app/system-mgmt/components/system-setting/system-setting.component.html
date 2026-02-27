@@ -1,0 +1,53 @@
+<div class="system-setting-container">
+  
+  <!-- Welcome Content - Show only on main system page -->
+  <mat-card class="welcome-card" *ngIf="showWelcome">
+  
+    
+    <mat-card-content>
+      <div class="welcome-message">
+        <h2>Welcome to System Setting</h2>
+        <p>
+          This module provides comprehensive system configuration and administrative controls for the RBI Management System.
+        </p>
+        
+        <div class="features-grid">
+          <div class="feature-item clickable-card" (click)="navigateToMasterData()">
+            <!-- <mat-icon>dataset</mat-icon> -->
+            <!-- <mat-icon>dataset</mat-icon> -->
+            <mat-icon>view_list</mat-icon>
+            <h3>Master Data</h3>
+            <p>Manage system reference data and configuration tables</p>
+            <mat-icon class="navigate-icon">chevron_right</mat-icon>
+          </div>
+          <div class="feature-item">
+            <!-- <mat-icon>tune</mat-icon> -->
+            <mat-icon>settings_applications</mat-icon>
+            <h3>General Settings</h3>
+            <p>Configure system-wide preferences and default values</p>
+          </div>
+          
+          <div class="feature-item">
+            <!-- <mat-icon>backup</mat-icon> -->
+            <mat-icon>restore_page</mat-icon>
+            <h3>Backup & Restore</h3>
+            <p>Configure automated backups and data recovery options</p>
+          </div>
+          
+          <div class="feature-item clickable-card" (click)="navigateToJobTracking()">
+            <!-- <mat-icon>history</mat-icon> -->
+            <mat-icon>work</mat-icon>
+            <h3>Job Tracking</h3>
+            <p>Monitor and track background job execution history</p>
+            <mat-icon class="navigate-icon">chevron_right</mat-icon>
+          </div>
+
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  
+  <!-- Router Outlet for Child Routes -->
+  <router-outlet></router-outlet>
+  
+</div>

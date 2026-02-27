@@ -1,0 +1,261 @@
+<div class="container">
+  <mat-card class="risk-history-card">
+    <mat-card-header class="card-header-content">
+      <mat-card-title class="title">
+        Risk Assessment for Part: {{ partName }}
+      </mat-card-title>
+      <mat-card-subtitle class="subtitle">
+        Latest Assessment: {{ latestAssessmentDate | date }}
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="card-content-no-padding">
+      <mat-tab-group animationDuration="500ms" color="primary" mat-align-tabs="start" 
+                      class="mat-elevation-z2 rounded-b-lg">
+        
+        <!-- ---------------------------------------------------- -->
+        <!-- TAB 1: DETAILS (Latest Risk Assessment) -->
+        <!-- ---------------------------------------------------- -->
+        <mat-tab label="Details">
+          <div class="tab-content">
+            <h3 class="section-header">Latest Assessment Details</h3>
+
+            <!-- Key Metrics Grid -->
+            <div class="key-metrics-grid">
+              <!-- Current PoF -->
+              <div class="metric-box">
+                <div class="metric-label">Current PoF Category (1-5)</div>
+                <div class="metric-value" [ngClass]="getPofColor(latestAssessment?.currentPofCategory)">
+                  {{ latestAssessment?.currentPofCategory }}
+                </div>
+              </div>
+              <!-- Future PoF -->
+              <div class="metric-box">
+                <div class="metric-label">Future PoF Category (1-5)</div>
+                <div class="metric-value" [ngClass]="getPofColor(latestAssessment?.futurePofCategory)">
+                  {{ latestAssessment?.futurePofCategory }}
+                </div>
+              </div>
+              <!-- Next Reassessment -->
+              <div class="metric-box">
+                <div class="metric-label">Next Reassessment Due</div>
+                <div class="metric-value text-normal">
+                  {{ latestAssessment?.nextReassessmentDate | date: 'mediumDate' }}
+                </div>
+              </div>
+              <!-- Status -->
+              <div class="metric-box">
+                <div class="metric-label">Assessment Status</div>
+                <div class="metric-value text-normal status-green">
+                  {{ latestAssessment?.assessmentStatus }}
+                </div>
+              </div>
+            </div>
+
+            <!-- CoF and Risk Categories -->
+            <h4 class="sub-header">Consequence & Risk Summary</h4>
+            <div class="table-wrapper">
+              <mat-table [dataSource]="cofRiskDataSource" class="data-table">
+                <!-- Category Column -->
+                <ng-container matColumnDef="category">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> Category </mat-header-cell>
+                  <mat-cell *matCellDef="let element" class="medium-text"> {{ element.category }} </mat-cell>
+                </ng-container>
+
+                <!-- CoF Column -->
+                <ng-container matColumnDef="cof">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> CoF (A-E) </mat-header-cell>
+                  <mat-cell *matCellDef="let element"> {{ element.cof }} </mat-cell>
+                </ng-container>
+
+                <!-- Current Risk Column -->
+                <ng-container matColumnDef="currentRisk">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> Current Risk </mat-header-cell>
+                  <mat-cell *matCellDef="let element" [ngClass]="getRiskColor(element.currentRisk)">
+                    {{ element.currentRisk }}
+                  </mat-cell>
+                </ng-container>
+
+                <!-- Future Risk Column -->
+                <ng-container matColumnDef="futureRisk">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> Future Risk </mat-header-cell>
+                  <mat-cell *matCellDef="let element" [ngClass]="getRiskColor(element.futureRisk)">
+                    {{ element.futureRisk }}
+                  </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="['category', 'cof', 'currentRisk', 'futureRisk']"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: ['category', 'cof', 'currentRisk', 'futureRisk'];"></mat-row>
+              </mat-table>
+            </div>
+            
+            <hr>
+
+            <!-- PoF Group Details -->
+            <h4 class="sub-header spaced-top">Probability of Failure (PoF) Damange Mechanisms</h4>
+            <div class="table-wrapper">
+              <mat-table [dataSource]="latestAssessment?.pofGroups ?? []" class="data-table">
+                <ng-container matColumnDef="group">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> Damage Mechanism </mat-header-cell>
+                  <mat-cell *matCellDef="let element"> {{ element.damageMechanism }} </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="rate">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> Rate (Mean/SD) </mat-header-cell>
+                  <mat-cell *matCellDef="let element"> {{ element.rateMean | number:'1.2-5' }} / {{ element.rateSd | number:'1.2-5' }} </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="currPof">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> Current PoF (1-5) </mat-header-cell>
+                  <mat-cell *matCellDef="let element" [ngClass]="getPofColor(element.currentPofCategory)"> {{ element.currentPofCategory }} ({{ element.currentPof | number:'1.2-8' }}) </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="inspDate">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> Next Insp. Date </mat-header-cell>
+                  <mat-cell *matCellDef="let element"> {{ element.inspectionDate ? (element.inspectionDate | date:'shortDate') : 'N/A' }} </mat-cell>
+                </ng-container>
+                <ng-container matColumnDef="inspMethod">
+                  <mat-header-cell *matHeaderCellDef class="table-header-text"> Insp. Method </mat-header-cell>
+                  <mat-cell *matCellDef="let element"> {{ element.inspectionMethod || 'None' }} </mat-cell>
+                </ng-container>
+
+                <mat-header-row *matHeaderRowDef="['group', 'rate', 'currPof', 'inspDate', 'inspMethod']"></mat-header-row>
+                <mat-row *matRowDef="let row; columns: ['group', 'rate', 'currPof', 'inspDate', 'inspMethod'];"></mat-row>
+              </mat-table>
+            </div>
+            
+            <hr>
+
+            <!-- Recommendations -->
+            <h4 class="sub-header spaced-top">Mitigation & Inspection Recommendations</h4>
+            <div class="recommendations-grid">
+              <div class="recommendation-box">
+                <p class="recommendation-title">Inspection Plan Recommended:</p>
+                <p class="recommendation-text">{{ latestAssessment?.inspectionPlanRecommended }}</p>
+              </div>
+              <div class="recommendation-box">
+                <p class="recommendation-title">Other Mitigation Recommended:</p>
+                <p class="recommendation-text">{{ latestAssessment?.otherMitigationRecommended }}</p>
+              </div>
+            </div>
+          </div>
+        </mat-tab>
+
+        <!-- ---------------------------------------------------- -->
+        <!-- TAB 2: HISTORY (Trend Chart and All Records) -->
+        <!-- ---------------------------------------------------- -->
+        <mat-tab label="History">
+          <div class="tab-content">
+            <div class="chart-container">
+              <h3 class="section-header">Risk Level Trend (Overall)</h3>
+              <svg class="trend-chart" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet">
+                <!-- Grid Lines -->
+                <line x1="10" y1="180" x2="390" y2="180" stroke="#d1d5db" />
+                <line x1="10" y1="130" x2="390" y2="130" stroke="#d1d5db" />
+                <line x1="10" y1="80" x2="390" y2="80" stroke="#d1d5db" />
+                <line x1="10" y1="30" x2="390" y2="30" stroke="#d1d5db" />
+                
+
+                <!-- Labels for Y-axis (Risk Score) -->
+                <text x="5" y="185" text-anchor="end" class="chart-label">Low</text>
+                <text x="5" y="135" text-anchor="end" class="chart-label">Medium</text>
+                <text x="5" y="85" text-anchor="end" class="chart-label">Medium-High</text>
+                <text x="5" y="35" text-anchor="end" class="chart-label">High</text>
+
+                <!-- Line Path -->
+                <path [attr.d]="linePath" stroke="#3b82f6" fill="none" stroke-width="2" />
+
+                <!-- Data Points -->
+                @for(point of dataPoints; track point) {
+                  <circle 
+                    [attr.cx]="point.x" 
+                    [attr.cy]="point.y" 
+                    r="5" 
+                    [attr.fill]="getRiskHexColor(point.riskLevel)" 
+                    class="data-point" />
+                  <title>{{ point.date | date }} - {{ point.riskLevel }}</title>
+                  <!-- Labels for X-axis (Dates) -->
+                  <text [attr.x]="point.x" y="195" text-anchor="middle" class="chart-label rotate-45-translate-y">{{ point.date | date: 'MMM yy' }}</text>
+                }
+              </svg>
+            </div>
+
+            <h3 class="section-header">Historical Data</h3>            
+		    <div class="table-container">
+		      <mat-table [dataSource]="tableDataSource">
+		        <!-- Date Column -->
+		        <ng-container matColumnDef="date">
+		          <mat-header-cell *matHeaderCellDef> Date </mat-header-cell>
+		          <mat-cell *matCellDef="let element"> {{element.date | date}} </mat-cell>
+		        </ng-container>
+		
+		        <!-- PoF Column -->
+		        <ng-container matColumnDef="pof">
+		          <mat-header-cell *matHeaderCellDef> PoF </mat-header-cell>
+		          <mat-cell *matCellDef="let element" [ngStyle]="{'color': getRiskColor(element.partRisk.currentPofCategory)}">
+		              {{element.partRisk.currentPofCategory}} </mat-cell>
+		        </ng-container>
+		        
+		        <!-- CoF Type -->
+		        <ng-container matColumnDef="cofEconomic">
+		            <mat-header-cell *matHeaderCellDef>CoF Economic</mat-header-cell>
+		            <mat-cell *matCellDef="let element">
+		              {{ element.partRisk.cofEconomic }}
+		            </mat-cell>
+		        </ng-container>
+		        
+		
+		        <!-- CoF Column -->
+		        <ng-container matColumnDef="cofSafety">
+		          <mat-header-cell *matHeaderCellDef>CoF Safety</mat-header-cell>
+		          <mat-cell *matCellDef="let element" [ngStyle]="{'color': getRiskColor(element.partRisk.cofSafety)}">
+		          	{{element.partRisk.cofSafety}} </mat-cell>
+		        </ng-container>
+
+		        <!-- CoF Column -->
+		        <ng-container matColumnDef="cofEnvironment">
+		          <mat-header-cell *matHeaderCellDef>CoF Environment</mat-header-cell>
+		          <mat-cell *matCellDef="let element" [ngStyle]="{'color': getRiskColor(element.partRisk.cofEnvironment)}">
+		          	{{element.partRisk.cofEnvironment}} </mat-cell>
+		        </ng-container>
+		
+		        <!-- Risk Level Column -->
+		        <ng-container matColumnDef="riskLevel">
+		          <mat-header-cell *matHeaderCellDef> Risk </mat-header-cell>
+		          <mat-cell *matCellDef="let element" [ngStyle]="{'color': getRiskColor(element.partRisk.riskLevel)}">
+		          	{{element.partRisk.riskLevel}} </mat-cell>
+		        </ng-container>
+		        
+		        <!-- Update Reason -->
+		        <ng-container matColumnDef="updateReason">
+		          <mat-header-cell *matHeaderCellDef> Update Reason </mat-header-cell>
+		          <mat-cell *matCellDef="let element">
+		          	{{element.partRisk.updateReason}} </mat-cell>
+		        </ng-container>
+		        
+		        <!-- Updated by -->
+		        <ng-container matColumnDef="updatedBy">
+		          <mat-header-cell *matHeaderCellDef> Updated By </mat-header-cell>
+		          <mat-cell *matCellDef="let element">
+		          	{{element.partRisk.updatedBy}} </mat-cell>
+		        </ng-container>
+		        
+		
+		        <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+		        <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+		      </mat-table>
+		    </div>
+          </div>
+        </mat-tab>
+      </mat-tab-group>
+    </mat-card-content>
+  </mat-card>
+  
+</div>
+
+<hr>
+
+<div class="button-container">
+    <a [routerLink]="['/risk/parts/ranking']" mat-raised-button color="accent">
+      Back to Risk Ranking
+    </a>
+</div>
+  
+  

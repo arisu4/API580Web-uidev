@@ -1,0 +1,232 @@
+<div class="app-container">
+  <!-- Login Layout -->
+  <div *ngIf="!isAuthenticated" class="login-layout">
+    <router-outlet></router-outlet>
+  </div>
+
+  <!-- Main Application Layout (only when authenticated) -->
+  <div *ngIf="isAuthenticated" class="main-layout">
+    <!-- Sidebar -->
+    <mat-sidenav-container class="sidenav-container">
+      <mat-sidenav 
+        #sidenav 
+        [mode]="'side'" 
+        [opened]="!sidenavCollapsed"
+        class="sidenav"
+        [style.width]="sidenavCollapsed ? '60px' : '280px'">
+        
+        <div class="logo">
+          <mat-icon *ngIf="sidenavCollapsed">business</mat-icon>
+          <div *ngIf="!sidenavCollapsed" class="logo-content">
+            <div class="logo-header">
+              <img src="assets/phore-logo-small.png" alt="Logo" class="logo-image">
+              <span class="app-title">API580 : RBI</span>
+            </div>
+            <button mat-icon-button class="home-icon" (click)="navigateToHome()" matTooltip="Home">
+              <!-- <mat-icon>home</mat-icon> -->
+               <!-- <img src="/current-project/react-project/rbi/assets/image/Home.png"/> -->
+                 <img src="assets/image/Home.png"/>
+              
+            </button>
+          </div>
+        </div>
+
+        <mat-nav-list>
+
+          <div *ngFor="let item of allMenuItems">
+        
+            <!-- ===================== -->
+            <!-- SIMPLE ITEM (NO CHILDREN) -->
+            <!-- ===================== -->
+            <mat-list-item
+              *ngIf="!item.children"
+              class="menu-item"
+              [routerLink]="item.route"
+              routerLinkActive="active">
+        
+              <div class="menu-row">
+                <!-- ICON -->
+                <div class="menu-icon">
+                  <img *ngIf="item.iconImage" [src]="item.iconImage" />
+                  <mat-icon *ngIf="!item.iconImage">{{ item.icon }}</mat-icon>
+                </div>
+        
+                <!-- TEXT -->
+                <span class="menu-label" *ngIf="!sidenavCollapsed">
+                  {{ item.label }}
+                </span>
+              </div>
+        
+            </mat-list-item>
+        
+            <!-- ===================== -->
+            <!-- EXPANDABLE ITEM (HAS CHILDREN) -->
+            <!-- ===================== -->
+            <mat-list-item
+              *ngIf="item.children"
+              class="menu-item"
+              (click)="onMenuItemClick(item)">
+        
+              <div class="menu-row">
+                <!-- ICON -->
+                <div class="menu-icon">
+                  <img *ngIf="item.iconImage" [src]="item.iconImage" />
+                  <mat-icon *ngIf="!item.iconImage">{{ item.icon }}</mat-icon>
+                </div>
+        
+                <!-- TEXT -->
+                <span class="menu-label" *ngIf="!sidenavCollapsed">
+                  {{ item.label }}
+                </span>
+        
+                <!-- ARROW -->
+                <mat-icon matListItemMeta *ngIf="!sidenavCollapsed">
+                  {{ item.expanded ? '__' : '-|-' }}
+                </mat-icon>
+              </div>
+        
+            </mat-list-item>
+        
+            <!-- ===================== -->
+            <!-- SUB MENU -->
+            <!-- ===================== -->
+            <div
+              *ngIf="item.children && item.expanded && !sidenavCollapsed"
+              class="submenu">
+        
+             <mat-list-item
+  *ngFor="let child of item.children"
+  [routerLink]="child.route"
+  class="menu-item sub-item"
+  routerLinkActive="active">
+
+  <!-- ICON -->
+  <img
+    *ngIf="child.iconImage"
+    matListItemIcon
+    [src]="child.iconImage"
+    class="menu-img-icon"
+  />
+
+  <mat-icon
+    *ngIf="!child.iconImage"
+    matListItemIcon>
+    {{ child.icon }}
+  </mat-icon>
+
+  <!-- TEXT -->
+  <span matListItemTitle>
+    {{ child.label }}
+  </span>
+
+</mat-list-item>
+        
+            </div>
+        
+          </div>
+        
+        </mat-nav-list>
+        
+      </mat-sidenav>
+
+      <!-- Main content -->
+      <mat-sidenav-content class="main-content">
+        <!-- Header -->
+        <mat-toolbar class="header">
+          <button 
+            mat-icon-button 
+            (click)="toggleSidenav()"
+            class="toggle-btn">
+            <mat-icon>menu</mat-icon>
+          </button>
+
+          <!-- Breadcrumb moved next to hamburger menu -->
+          <div class="breadcrumb-header">
+            <span 
+              *ngFor="let segment of breadcrumbSegments; let last = last"
+              class="breadcrumb-segment">
+              <span 
+                class="breadcrumb-link"
+                [class.breadcrumb-current]="last"
+                (click)="onBreadcrumbClick(segment)">
+                {{ segment.label }}
+              </span>
+              <span *ngIf="!last" class="breadcrumb-separator"> / </span>
+            </span>
+          </div>
+
+          <span class="spacer" style="flex: 1;"></span>
+
+          <!-- Alert Bell Component -->
+          <app-alert-bell></app-alert-bell>
+
+          <!-- User menu with hover tooltip -->
+          <div class="user-menu">
+            <button 
+              mat-icon-button 
+              [matMenuTriggerFor]="userMenu"
+              [matTooltip]="getUserTooltip()"
+              matTooltipPosition="below"
+              aria-label="User menu">
+             <!-- <mat-icon>account_circle</mat-icon> --> 
+             <img src="assets/image/userprofile2.png"/>
+            </button>
+            <mat-menu #userMenu="matMenu">
+              <div mat-menu-item  class="user-menu-info">
+                <div>
+                  <div class="user-menu-name">{{ currentUser?.firstName }} {{ currentUser?.lastName }}</div>
+                  <div class="user-menu-userid">User ID: {{ currentUser?.username }}</div>
+                  <div class="user-menu-roles" *ngIf="userRoles.length > 0">Roles: {{ userRoles.join(', ') }}</div>
+                  <div class="user-menu-lastlogin" *ngIf="currentUser?.lastLoggedIn">Last Login: {{ currentUser?.lastLoggedIn | date:'dd-MMM-yyyy hh:mm a' }}</div>
+                </div>
+              </div>
+              <mat-divider></mat-divider>
+              <button mat-menu-item (click)="logout()">
+                <mat-icon>logout</mat-icon>
+                <span>Logout</span>
+              </button>
+            </mat-menu>
+          </div>
+        </mat-toolbar>
+
+        <!-- Content area -->
+        <div class="content-area">
+          <!-- Mobile breadcrumb fallback -->
+          <div class="breadcrumb-mobile">
+            <span 
+              *ngFor="let segment of breadcrumbSegments; let last = last"
+              class="breadcrumb-segment">
+              <span 
+                class="breadcrumb-link"
+                [class.breadcrumb-current]="last"
+                (click)="onBreadcrumbClick(segment)">
+                {{ segment.label }}
+              </span>
+              <span *ngIf="!last" class="breadcrumb-separator"> / </span>
+            </span>
+          </div>
+          
+          <!-- Router outlet for components -->
+          <router-outlet></router-outlet>
+        </div>
+      </mat-sidenav-content>
+    </mat-sidenav-container>
+    
+    <!-- Footer - positioned outside sidenav to extend full width -->
+    <footer class="app-footer">
+      <div class="footer-content">
+        <div class="footer-left">
+          <span class="copyright">
+            &copy; {{ currentYear }} API580 RBI Management System. All rights reserved.
+          </span>
+        </div>
+        <div class="footer-center">
+          <span class="company">Developed by PhoreSoft</span>
+        </div>
+        <div class="footer-right">
+          <span class="version">Version {{version.version}}, Build : {{version.buildTime}}</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>

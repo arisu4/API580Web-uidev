@@ -1,0 +1,169 @@
+/* risk-matrix.component.scss */
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.risk-matrix-card {
+  width: 100%;
+  max-width: none;
+  min-height: calc(100vh - 40px);
+  margin: 20px auto;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.title {
+  text-align: center;
+  font-size: 1.5em;
+  font-weight: bold;
+}
+
+.matrix-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  height: calc(100% - 64px);
+}
+
+.matrix-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.cof-axis-label {
+  text-align: center;
+  font-weight: bold;
+}
+
+.cof-labels-wrapper {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  font-weight: 500;
+  width: 100%;
+}
+
+.matrix-content {
+  display: flex;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.pof-axis-label {
+  writing-mode: vertical-lr;
+  text-orientation: mixed;
+  font-weight: bold;
+  white-space: nowrap;
+  align-self: center; /* Center the label vertically in the container */
+}
+
+.risk-grid-wrapper {
+  display: flex;
+  flex-grow: 1;
+  gap: 10px;
+  align-items: stretch; /* Stretch children to fill container height */
+}
+
+.pof-labels-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  text-align: right;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.risk-grid {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ccc;
+}
+
+.risk-level {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Style for the link wrapping the count */
+.risk-count-link {
+  text-decoration: none;
+}
+
+.risk-count {
+  font-size: 1.2em;
+  font-weight: bold;
+  color: white;
+  cursor: pointer; /* Ensures the cursor indicates a clickable item */
+}
+
+mat-grid-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+}
+
+.pof-label, .cof-label {
+  padding: 5px;
+}
+
+/** Aggregate Tables */
+
+.table-container {
+  display: flex;
+  flex-direction: column; /* Stacks tables on smaller screens */
+  gap: 20px; /* Adds space between the tables */
+}
+
+@media (min-width: 768px) {
+  .table-container {
+    flex-direction: row; /* Puts tables in a row on larger screens */
+    justify-content: space-between; /* Distributes space evenly */
+  }
+}
+
+.aggregate-table {
+  width: 100%;
+  box-sizing: border-box; /* Ensures padding and border are included in the width */
+}
+
+@media (min-width: 768px) {
+  .aggregate-table {
+    width: 32%; /* Adjusts width for three tables in a row */
+  }
+}
+
+.aggregate-table {
+  margin-top: 20px;
+  width: 100%;
+}
+
+.aggregate-table h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.aggregate-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.aggregate-table th,
+.aggregate-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: left;
+}
+
+.aggregate-table th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}

@@ -1,0 +1,111 @@
+<h2 mat-dialog-title>
+    {{ isViewMode ? 'View Anomaly Details' : (data.anomaly.anomalyId === -1 ? 'Add New Anomaly' : 'Edit Anomaly') }}
+</h2>
+
+<mat-dialog-content class="mat-typography anomaly-dialog-content">
+    <form [formGroup]="anomalyForm" class="p-2">
+        <h3 class="text-lg font-semibold mb-4 text-indigo-700">Anomaly Identification</h3>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+            
+            <mat-form-field appearance="outline">
+                <mat-label>Type of Flaw (RT)</mat-label>
+                <mat-select formControlName="anomalyType">
+                    @for (option of anomalyTypeOptions; track option) {
+                        <mat-option [value]="option">{{ option }}</mat-option>
+                    }
+                </mat-select>
+                <mat-error *ngIf="anomalyForm.get('anomalyType')?.invalid && anomalyForm.get('anomalyType')?.touched">Required</mat-error>
+            </mat-form-field>
+
+			<!-- Not required???
+            <mat-form-field appearance="outline">
+                <mat-label>Location (Weld Seam & Position)</mat-label>
+                <input matInput formControlName="location" placeholder="e.g., Weld 3, 10 o'clock">
+            </mat-form-field>
+            -->
+            
+            <mat-form-field appearance="outline">
+                <mat-label>Severity / Code Violation</mat-label>
+                <mat-select formControlName="severity">
+                    @for (option of severityOptions; track option) {
+                        <mat-option [value]="option">{{ option }}</mat-option>
+                    }
+                </mat-select>
+                <mat-error *ngIf="anomalyForm.get('severity')?.invalid && anomalyForm.get('severity')?.touched">Required</mat-error>
+            </mat-form-field>
+            
+            <!-- NOT REQUIRED???
+            <mat-form-field appearance="outline">
+                <mat-label>Mapped Damage Mechanism</mat-label>
+                <mat-select formControlName="damageMechanism">
+                    <mat-option value="Crevice Corrosion">Crevice Corrosion</mat-option>
+                    <mat-option value="Stress Corrosion Cracking (SCC)">SCC</mat-option>
+                    <mat-option value="Mechanical Fatigue">Mechanical Fatigue</mat-option>
+                    <mat-option value="None/N/A">None/N/A</mat-option>
+                </mat-select>
+            </mat-form-field>
+            -->
+        </div>
+
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Flaw Description (Linear/Volumetric, etc.)</mat-label>
+            <textarea matInput formControlName="description" rows="2"></textarea>
+            <mat-error *ngIf="anomalyForm.get('description')?.invalid && anomalyForm.get('description')?.touched">Required</mat-error>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="w-full">
+            <mat-label>Recommended Action</mat-label>
+            <textarea matInput formControlName="recommendedAction" rows="1"></textarea>
+        </mat-form-field>
+        
+        <!-- Not required???
+        <h3 class="text-lg font-semibold mt-6 mb-4 text-gray-700 border-t pt-4">Flaw Sizing Data</h3>
+
+        <div formArrayName="flawSizing" class="space-y-4">
+            @for (measurementGroup of flawSizing.controls; track measurementGroup; let j = $index) {
+                <div [formGroupName]="j" class="p-3 border rounded-lg bg-gray-50 flex items-center space-x-4">
+                    <span class="font-normal text-sm text-indigo-600 flex-shrink-0">Sizing #{{ j + 1 }}</span>
+                    
+                    <mat-form-field appearance="fill" class="w-1/3">
+                        <mat-label>Type</mat-label>
+                        <mat-select formControlName="measurementType">
+                            <mat-option value="Flaw Length">Flaw Length</mat-option>
+                            <mat-option value="Flaw Depth">Flaw Depth</mat-option>
+                            <mat-option value="Wall Thickness">Local Thickness</mat-option>
+                        </mat-select>
+                    </mat-form-field>
+
+                    <mat-form-field appearance="fill" class="w-1/3">
+                        <mat-label>Value (mm)</mat-label>
+                        <input matInput type="number" formControlName="measurementValue">
+                    </mat-form-field>
+
+                    @if (!isViewMode && flawSizing.length > 1) {
+                        <button mat-icon-button type="button" color="warn" (click)="removeFlawSizing(j)" title="Remove Sizing Data">
+                            <mat-icon>remove_circle_outline</mat-icon>
+                        </button>
+                    }
+                </div>
+            }
+        </div>
+        -->
+
+        @if (!isViewMode) {
+            <div class="mt-4">
+                <button mat-flat-button color="basic" type="button" (click)="addFlawSizing()">
+                    <mat-icon>add</mat-icon> Add Sizing Data Row
+                </button>
+            </div>
+        }
+    </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+    <button mat-button (click)="onCancel()" cdkFocusInitial>{{ isViewMode ? 'Close' : 'Cancel' }}</button>
+    @if (!isViewMode) {
+        <button mat-flat-button color="primary" [disabled]="anomalyForm.invalid" (click)="onSave()">
+            <mat-icon>save</mat-icon> Save Anomaly
+        </button>
+    }
+</mat-dialog-actions>

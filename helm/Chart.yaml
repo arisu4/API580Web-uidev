@@ -1,0 +1,18 @@
+apiVersion: v2
+name: ui-angular-rbi
+description: A Helm chart for UI Angular RBI - Risk-Based Inspection Management System
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+keywords:
+  - angular
+  - rbi
+  - inspection
+  - frontend
+  - ui
+home: https://github.com/your-organization/ui-angular-rbi
+sources:
+  - https://github.com/your-organization/ui-angular-rbi
+maintainers:
+  - name: RBI Team
+    email: rbi-team@yourcompany.com

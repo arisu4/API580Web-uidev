@@ -1,0 +1,126 @@
+.rt-container {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.rt-summary-header {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  .summary-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 10px 15px;
+    display: flex;
+    flex-direction: column;
+    min-width: 130px;
+
+    .label { font-size: 10px; color: #64748b; font-weight: 700; text-transform: uppercase; }
+    .value { font-size: 18px; font-weight: 700; 
+      &.critical { color: #dc2626; }
+      &.blue { color: #2563eb; }
+    }
+  }
+}
+
+.rt-table-wrapper {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  overflow: hidden; // Critical to prevent scrollbars
+}
+
+table.rt-profile-table {
+  width: 100%;
+  table-layout: fixed; // LOCKS COLUMNS
+  border-collapse: collapse;
+
+  th {
+    background: #f8fafc;
+    font-size: 14px;
+    font-weight: 700;
+    color: #475569;
+    padding: 10px 5px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+    
+    &.text-left { text-align: left; padding-left: 10px; }
+    &.border-l { border-left: 1px solid #e2e8f0; }
+    &.bg-blue { background: #eff6ff; color: #1d4ed8; }
+  }
+
+  // DEFINING NARROW COLUMNS
+  .col-idx { width: 35px; }
+  .col-tag { width: 26%; }
+  .col-num { width: 70px; }
+  .col-loss { width: 55px; }
+  .col-remarks { width: auto; }
+  .col-actions { width: 45px; }
+
+  td {
+    padding: 2px;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+    font-size: 12px;
+
+    &.border-l { border-left: 1px solid #f1f5f9; }
+    &.bg-blue-cell { background-color: #f0f7ff; }
+    &.muted-text { color: #94a3b8; }
+    .text-center { text-align: center; }
+  }
+}
+
+.rt-table-footer {
+  padding: 8px;
+  background: #f8fafc;
+  display: flex;
+  justify-content: flex-end;
+  border-top: 1px solid #e2e8f0;
+
+  button { font-size: 11px; height: 32px; line-height: 32px; 
+    mat-icon { font-size: 16px; width: 16px; height: 16px; margin-right: 4px; }
+  }
+}
+
+.tiny-action-btn {
+  transform: scale(0.7);
+  opacity: 0.6;
+  &:hover { opacity: 1; }
+}
+
+.rt-empty-state {
+  padding: 40px;
+  text-align: center;
+  border: 2px dashed #e2e8f0;
+  border-radius: 8px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+// STRIPPING MATERIAL OVERHEAD
+// 1. Target the actual input text
+::ng-deep .compact-field {
+  width: 100% !important;
+
+  // This targets the container that wraps the input
+  .mat-mdc-form-field-infix {
+    padding: 6px 0 !important; // Increased padding for 14px font
+    min-height: 34px !important;
+  }
+
+  // This targets the actual text typing area
+  input.mat-mdc-input-element {
+    font-size: 14px !important; // Your requested size
+    font-weight: 500 !important; 
+    line-height: 1.2 !important;
+    color: #1e293b !important; // Darker for better contrast
+  }
+
+  // Ensure the vertical alignment remains centered
+  .mat-mdc-form-field-flex {
+    align-items: center !important;
+    min-height: 34px !important;
+  }
+}

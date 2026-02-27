@@ -1,0 +1,97 @@
+/* ------------------------------------------------ */
+/* 1. Base Styles (Mobile First - Stacking) */
+/* ------------------------------------------------ */
+/* 1. Aligns the overall CoF axis label horizontally */
+.matrix-header.small-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center; /* Aligns to the right edge of the wrapper below */
+  width: calc(40px * 5); /* Width to match the grid below (e.g., 5 columns * 40px) */
+  margin:  0 auto 5px auto; /* Push CoF labels right to align over the matrix grid */
+  padding-right: 0; 
+}
+
+/* 2. Horizontal labels for CoF categories */
+.cof-labels-wrapper {
+  display: flex;
+  flex-direction: row; /* Must be row */
+  justify-content: space-around;
+  font-size: 10px;
+  width: 100%; 
+}
+
+.risk-matrix-card.small-matrix {
+  /* Set a fixed max width to control size on mobile/small screens */
+  max-width: 280px; /* INCREASED from previous suggestion (e.g., 250px) */
+  min-width: 250px; /* Ensure a minimum readable size */
+}
+
+
+/* The parent container for the PoF Axis, PoF Labels, and the Grid */
+.matrix-grid-area {
+  display: flex; /* FIX: Activate Flexbox */
+  flex-direction: row; /* FIX: PoF axis (left) next to the risk-grid-wrapper (right) */
+  align-items: flex-start;
+  padding: 5px;
+}
+
+/* The wrapper containing PoF category labels and the main mat-grid-list */
+.risk-grid-wrapper {
+  display: flex; /* Activate Flexbox */
+  flex-direction: row; /* FIX: PoF Category Labels (vertical) next to the main grid */
+  align-items: flex-start; 
+}
+
+/* Vertical PoF Category Labels */
+.pof-labels-wrapper {
+  display: flex;
+  flex-direction: column; /* Must be column */
+  justify-content: space-around;
+  font-size: 10px;
+  height: calc(40px * 5 + 5px); /* Match grid height (e.g., 200px) */
+  margin-right: 3px; 
+}
+
+/* The actual Mat Grid List */
+.risk-grid.small-grid {
+  width: calc(40px * 5 + 5px); /* Fixed width */
+  height: calc(40px * 5 + 5px); /* Fixed height */
+}
+
+/* Ensure the main PoF axis label is correctly rotated and placed */
+.pof-axis-label-short {
+  writing-mode: vertical-lr; 
+  transform: rotate(180deg);
+  font-size: 14px;
+  align-self: center; 
+  margin-right: 5px;
+  min-width: 15px; 
+  text-align: center;
+}
+
+/* Ensure the main "CoF" text is centered */
+.cof-axis-label-short {
+  font-size: 14px;
+  text-align: center; /* Center the label text */
+  margin-bottom: 5px;
+  align-self: center; /* Center align the CoF axis label */
+}
+
+.cof-label-short,
+.pof-label-short {
+  font-size: 12px; 
+  font-weight: bold; /* Make them stand out a little more */
+}
+
+.mat-grid-tile.selected-for-inspection {
+  /* Use a contrasting border to highlight the cell */
+  /* !important may be necessary to override Material's default styling */
+  border: 1px solid #007bff !important; /* Blue solid border */
+  border-style: dotted !important;
+  
+  /* Add an inner shadow or subtle overlay for more distinction */
+  box-shadow: inset 0 0 0 2px #007bff;
+  
+  /* Optional: slightly darker background shade */
+  opacity: 0.9; 
+}

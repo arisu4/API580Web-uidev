@@ -1,0 +1,96 @@
+<div class="p-4 bg-white rounded-lg shadow-xl max-w-xl mx-auto">
+  <h2 mat-dialog-title class="text-2xl font-semibold text-gray-800 border-b pb-2 mb-4 flex items-center">
+    <mat-icon color="primary" class="mr-2">location_on</mat-icon> {{ isEditMode ? 'Edit CML Record' : 'New CML Record' }}
+  </h2>
+
+  <form [formGroup]="cmlForm" (ngSubmit)="onSave()" class="grid grid-cols-1 md:grid-cols-2 gap-4" autocomplete="off">
+    <mat-dialog-content class="col-span-full grid grid-cols-1 md:grid-cols-2 gap-4">
+
+      <mat-form-field appearance="outline" class="col-span-1">
+        <mat-label>CML Tag</mat-label>
+        <input 
+          matInput 
+          formControlName="cmlTag" 
+          placeholder="e.g., CML-001A"
+          required
+        >
+        @if (cmlForm.get('cmlTag')?.hasError('required')) {
+          <mat-error>CML Tag is required.</mat-error>
+        }
+        </mat-form-field>
+
+      <mat-form-field appearance="outline" class="col-span-1">
+        <mat-label>Part ID (Asset/Component)</mat-label>
+        <input 
+          type="text"
+          placeholder="Search by ID or Name"
+          matInput 
+          formControlName="partId" 
+          [matAutocomplete]="partAuto" 
+          required
+        >
+        
+        <mat-autocomplete #partAuto="matAutocomplete" [displayWith]="displayPart">
+          @for (part of (filteredParts$ | async); track part.partId) {
+            <mat-option [value]="part.partId">
+              {{ part.partId }} - {{ part.partName }}
+            </mat-option>
+          }
+        </mat-autocomplete>
+
+        @if (cmlForm.get('partId')?.hasError('required')) {
+          <mat-error>Part ID is required.</mat-error>
+        }
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="col-span-1">
+        <mat-label>Nominal Thickness (mm)</mat-label>
+        <input matInput type="number" formControlName="nominalThickness" required min="0.0001" step="0.0001">
+        @if (cmlForm.get('nominalThickness')?.hasError('required')) {
+          <mat-error>Nominal thickness is required.</mat-error>
+        } @else if (cmlForm.get('nominalThickness')?.hasError('min')) {
+          <mat-error>Must be greater than zero.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="col-span-1">
+        <mat-label>Min. Required Thickness (mm)</mat-label>
+        <input matInput type="number" formControlName="minimumRequiredThickness" required min="0.0001" step="0.0001">
+        @if (cmlForm.get('minimumRequiredThickness')?.hasError('required')) {
+          <mat-error>Min. required thickness is required.</mat-error>
+        } @else if (cmlForm.get('minimumRequiredThickness')?.hasError('min')) {
+          <mat-error>Must be greater than zero.</mat-error>
+        }
+      </mat-form-field>
+      
+      <mat-form-field appearance="outline" class="col-span-full">
+		  <mat-label>Material of Construction</mat-label>
+		  <mat-select formControlName="materialOfConstruction">
+		    @for (material of materials; track material) {
+		      <mat-option [value]="material">{{ material }}</mat-option>
+		    }
+		  </mat-select>
+		</mat-form-field>
+		
+		<mat-form-field appearance="outline" class="col-span-full">
+		  <mat-label>Location Details</mat-label>
+		  <textarea matInput formControlName="locationDetails" rows="2"></textarea>
+		</mat-form-field>
+
+      <mat-form-field appearance="outline" class="col-span-full">
+        <mat-label>Description</mat-label>
+        <textarea matInput formControlName="description" rows="2"></textarea>
+      </mat-form-field>
+
+    </mat-dialog-content>
+
+    <mat-dialog-actions align="end" class="col-span-full border-t pt-4 mt-2">
+      <button mat-flat-button [mat-dialog-close]="false" class="mr-2">
+        <mat-icon>cancel</mat-icon> Cancel
+      </button>
+      <button mat-flat-button color="primary" type="submit" [disabled]="cmlForm.invalid">
+        <mat-icon>save</mat-icon> {{ isEditMode ? 'Update' : 'Create' }} CML
+      </button>
+    </mat-dialog-actions>
+  </form>
+</div>

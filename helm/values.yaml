@@ -1,0 +1,105 @@
+# Default values for ui-angular-rbi
+# This is a YAML-formatted file.
+
+# Deployment environment (minikube, gke, aws, etc)
+depenv: minikube
+
+replicaCount: 1
+
+image:
+  repository: ui-angular-rbi
+  pullPolicy: IfNotPresent
+  tag: "latest"
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+serviceAccount:
+  # Specifies whether a service account should be created
+  create: true
+  # Annotations to add to the service account
+  annotations: {}
+  # The name of the service account to use.
+  name: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  fsGroup: 2000
+
+securityContext:
+  capabilities:
+    drop:
+    - ALL
+  readOnlyRootFilesystem: true
+  runAsNonRoot: true
+  runAsUser: 1000
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+ingress:
+  enabled: true
+  className: "nginx"
+  annotations:
+    nginx.ingress.kubernetes.io/ssl-redirect: "false"
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "false"
+  hosts:
+    - host: demo.rbi.phoresoft.com
+      paths:
+        - path: /rbi-ui
+          pathType: Prefix
+  tls: []
+
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 500m
+    memory: 512Mi
+
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}
+
+# Health checks
+healthCheck:
+  enabled: true
+  path: /health
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 5
+  failureThreshold: 3
+  successThreshold: 1
+
+# Environment variables
+env: []
+  # - name: API_URL
+  #   value: "https://api.example.com"
+
+# Config map for environment-specific configurations
+config:
+  # Add configuration for Angular base href and context path
+  enabled: true
+  data:
+    # Angular base href for routing
+    BASE_HREF: "/rbi-ui/"
+    # Context path for the application
+    CONTEXT_PATH: "/rbi-ui"
+    # API endpoint configuration
+    API_BASE_URL: "http://demo.rbi.phoresoft.com/rbi-api"
+    # Environment
+    ENVIRONMENT: "production"

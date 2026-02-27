@@ -1,0 +1,338 @@
+.profile-container {
+  padding: 2px 2px;
+  margin: 0 auto;
+}
+
+mat-card {
+  margin-bottom: 0;
+}
+
+mat-card-header {
+  padding: 2px 4px;
+}
+
+.tab-content {
+  padding: 12px 0;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  gap: 8px 32px;
+
+  p {
+    margin: 0;
+    color: #666;
+    font-size: 16px;
+  }
+}
+
+.profile-form {
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e0e0e0;
+
+    h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: #333;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+
+      button {
+        mat-icon {
+          font-size: 16px;
+          width: 32px;
+          height: 32px;
+        }
+      }
+    }
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 32px;
+
+    .half-width {
+      width: 100%;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+  }
+
+  mat-form-field {
+    width: 100%;
+
+    &.error input {
+      border-color: #f44336;
+    }
+  }
+
+  mat-hint {
+    font-size: 12px;
+    color: #666;
+  }
+}
+
+.password-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 10px 10px !important;
+}
+
+.password-card {
+  max-width: 450px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 16px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  animation: slideUp 0.5s ease-out;
+}
+
+.password-header {
+  background: rgba(255, 255, 255, 0.95);//linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: rgb(14, 8, 8);
+  padding: 1rem 1rem 1rem;
+  text-align: center;
+
+  .password-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    margin: 0 0 0 0;
+  }
+
+  .password-subtitle {
+    margin: 0;
+    opacity: 0.9;
+    font-size: 16px;
+  }
+}
+
+.password-form {
+  padding: 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+
+  .full-width {
+    width: 100%;
+  }
+
+  mat-form-field {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .button-container {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    margin-top: 0.4rem;
+  }
+
+  .submit-button {
+    flex: 1;
+    height: 36px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    position: relative;
+    box-shadow: 0 3px 6px rgba(102, 126, 234, 0.3);
+    
+    &:hover:not([disabled]) {
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+      transform: translateY(-1px);
+    }
+    
+    .button-spinner {
+      display: inline-block;
+      margin: 0 auto;
+    }
+  }
+
+  .reset-link {
+    flex: 1;
+    color: #1976d2;
+    font-weight: 500;
+    
+    &:hover:not([disabled]) {
+      background-color: rgba(25, 118, 210, 0.04);
+      color: #1565c0;
+    }
+  }
+
+  .password-requirements {
+    margin: 12px 0 0 0;
+    padding: 12px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    //border-left: 4px solid #667eea;
+
+    p {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      color: #333;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+      list-style: none;
+
+      li {
+        margin: 4px 0;
+        font-size: 12px;
+        color: #666;
+        position: relative;
+        padding-left: 20px;
+
+        &:before {
+          content: '✓';
+          position: absolute;
+          left: 0;
+          color: #667eea;
+          font-weight: bold;
+        }
+      }
+    }
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .password-tab {
+    padding: 20px 10px !important;
+    min-height: 400px;
+  }
+  
+  .password-card {
+    border-radius: 12px;
+  }
+  
+  .password-header {
+    padding: 1.5rem 1rem 1rem;
+    
+    .password-title {
+      font-size: 1.5rem;
+    }
+  }
+  
+  .password-form {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .password-card {
+    border-radius: 8px;
+  }
+  
+  .password-header {
+    padding: 1rem;
+  }
+  
+  .password-form {
+    padding: 1rem;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .profile-form .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-form .form-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+
+    .action-buttons {
+      width: 100%;
+      justify-content: flex-end;
+    }
+  }
+}
+
+// Tab styling
+::ng-deep {
+  .mat-mdc-tab-group {
+    .mat-mdc-tab-header {
+      background-color: #f9f5f9;
+    }
+
+    .mat-mdc-tab-labels {
+      .mat-mdc-tab {
+        border-radius: 8px 8px 0 0;
+        margin-right: 4px;
+        overflow: hidden;
+
+        &.mdc-tab--active {
+          background-color: #f1f5f1;
+        }
+      }
+    }
+
+    // Disable sliding animation and use pop-up effect
+    .mat-mdc-tab-body-wrapper {
+      .mat-mdc-tab-body {
+        &.mat-mdc-tab-body-active {
+          animation: popUp 0.3s ease-out;
+        }
+      }
+    }
+  }
+}
+
+@keyframes popUp {
+  0% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// Snackbar styles
+::ng-deep {
+  .success-snackbar {
+    background-color: #4caf50 !important;
+    color: white !important;
+  }
+
+  .error-snackbar {
+    background-color: #f44336 !important;
+    color: white !important;
+  }
+}

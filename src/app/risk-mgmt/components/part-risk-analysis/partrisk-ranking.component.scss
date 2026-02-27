@@ -1,0 +1,206 @@
+:host {
+  display: block;
+  font-family: 'Inter', sans-serif;
+}
+
+.risk-ranking-card {
+  background-color: white;
+  border-radius: 8px;
+  padding: 0px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0px;
+  background-color: white;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.last-assessed {
+  font-size: 0.8rem;
+  color: #757575;
+  margin-top: 1px;
+}
+
+.search-and-edit-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0px;
+  
+  .action-buttons {
+    display: flex;
+    gap: 2px;
+    align-items: center;
+  }
+  
+  .import-export-btn,
+  .edit-icon-btn,
+  .save-icon-btn {
+    width: 40px;
+    height: 40px;
+    transition: all 0.2s ease;
+    
+    &:hover:not(:disabled) {
+      background-color: rgba(25, 118, 210, 0.04);
+      transform: scale(1.1);
+    }
+    
+    &:disabled {
+      color: rgba(0, 0, 0, 0.26);
+      cursor: not-allowed;
+    }
+  }
+}
+
+// Menu item styling
+:host ::ng-deep {
+  .mat-mdc-menu-panel {
+    .import-menu-item,
+    .export-menu-item {
+      &.mat-mdc-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.2s ease;
+        
+        .mat-icon {
+          color: #757575;
+          transition: color 0.2s ease;
+        }
+        
+        span {
+          font-weight: 500;
+        }
+        
+        &:hover:not([disabled]) {
+          background-color: rgba(25, 118, 210, 0.08);
+          
+          .mat-icon {
+            color: #1976d2;
+          }
+          
+          span {
+            color: #1976d2;
+          }
+        }
+        
+        &[disabled] {
+          opacity: 0.5;
+          cursor: not-allowed;
+          
+          .mat-icon,
+          span {
+            color: rgba(0, 0, 0, 0.26);
+          }
+        }
+      }
+    }
+    
+    .import-menu-item {
+      .mat-icon {
+        &:not([disabled]):hover {
+          color: #4caf50;
+        }
+      }
+      
+      &:hover:not([disabled]) {
+        .mat-icon {
+          color: #4caf50 !important;
+        }
+        
+        span {
+          color: #4caf50 !important;
+        }
+      }
+    }
+    
+    .export-menu-item {
+      .mat-icon {
+        &:not([disabled]):hover {
+          color: #ff9800;
+        }
+      }
+      
+      &:hover:not([disabled]) {
+        .mat-icon {
+          color: #ff9800 !important;
+        }
+        
+        span {
+          color: #ff9800 !important;
+        }
+      }
+    }
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  
+  mat-table {
+    width: 100%;
+    box-shadow: none;
+  }
+}
+
+.bold-header-row mat-header-cell {
+  font-weight: 600;
+  color: #424242;
+  background-color: lightcyan;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.asset-link {
+  cursor: pointer;
+  color: #1a73e8; /* A standard link color */
+  text-decoration: underline;
+}
+
+mat-cell, mat-header-cell {
+  padding: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
+}
+
+mat-row:hover {
+  background-color: #f9f9f9;
+}
+
+mat-cell {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.bold-header-row {
+  mat-header-cell {
+    background-color: lightcyan;
+    font-weight: 600;
+    color: #424242;
+    border-bottom: none;
+  }
+}
+
+
+.button-container {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 24px;
+}
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}

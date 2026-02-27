@@ -1,0 +1,307 @@
+/* --- BASE STYLES --- */
+.form-separator {
+    border-color: #d1d5db; 
+}
+
+.full-width-textarea {
+  display: block;
+  width: 100%;
+}
+
+h2 {
+    color: #1f2937;
+    margin-bottom: 1.5rem;
+}
+
+.part-highlight {
+  background-color: #fef3c7; /* Light Amber */
+  color: #92400e;            /* Dark Amber text */
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid #fcd34d;
+  font-family: monospace;    /* Good for technical part numbers */
+}
+
+:host .tab-header { 
+    color: #1f2937;
+    margin-bottom: 1.8rem;
+    font-size: 1.1rem; /* Add size for completeness */
+    font-weight: bold; /* Add weight for completeness */
+}
+
+/* --- TABS & HEADER STYLES --- */
+mat-tab-group {
+    .mat-tab-header {
+        border-bottom: 1px solid #e0e0e0;
+    }
+    .mat-tab-body-content {
+        padding: 0;
+    }
+    .mat-tab-body {
+        width: 100%;
+    }
+}
+
+/* --- SECTION STYLES: CML, READINGS, ANOMALIES --- */
+
+/* Style for the shared CML selection block (Context for the inspection) */
+.bg--50 {
+    border-left: 5px solid theme('colors.indigo.500'); 
+    background-color: theme('colors.indigo.50');
+    padding: 1rem;
+    border-radius: theme('borderRadius.lg');
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* 1. STYLES FOR THICKNESS READINGS CONTAINER (Routine Data) */
+.bg-gray-50 { 
+    border: 1px solid theme('colors.gray.300');
+    border-radius: theme('borderRadius.lg');
+    padding: 1rem;
+}
+
+/* Target the individual thickness-reading-input component's row */
+thickness-reading-input {
+    display: block; 
+    margin-bottom: 10px;
+
+    .reading-row {
+        transition: background-color 0.2s;
+        &:hover {
+            background-color: theme('colors.gray.100');
+        }
+    }
+}
+
+
+/* 2. STYLES FOR ANOMALIES CONTAINER (Critical Data) */
+.bg-red-50 {
+    border: 1px solid theme('colors.red.300');
+    background-color: theme('colors.red.50');
+    border-radius: theme('borderRadius.lg');
+    padding: 1rem;
+}
+
+/* Target the individual anomaly component (part-anomaly) */
+part-anomaly {
+    display: block;
+    margin-bottom: 15px; 
+    
+    /* Target the inner container of the anomaly component to apply the card styling */
+    .anomaly-group-container {
+        border-left: 4px solid theme('colors.red.500'); 
+        padding: 1.5rem;
+        background-color: #fff;
+        border: 1px solid theme('colors.red.200');
+        border-radius: theme('borderRadius.md');
+        box-shadow: 0 2px 4px rgba(255, 0, 0, 0.1);
+        
+        &:hover {
+             box-shadow: 0 4px 8px rgba(255, 0, 0, 0.2);
+        }
+    }
+}
+
+/* --- GENERAL ARRAY ITEM STYLES (Applies to buttons/icons) --- */
+.remove-btn {
+    z-index: 10;
+    &:hover {
+        color: red !important;
+    }
+}
+
+
+/* Step Container - For Wizard Interface */
+
+
+// --- Add this to rt-inspection-form.component.scss ---
+
+.wizard-steps-container {
+    // 1. Force the container to be a Flexbox, overriding any default block display.
+    display: flex !important;
+    
+    // 2. Ensure children are laid out horizontally.
+    flex-direction: row !important;
+    
+    // 3. Prevent wrapping if space is tight.
+    flex-wrap: nowrap !important;
+    
+    // 4. Ensure it takes full width for spacing to work.
+    width: 100%; 
+}
+
+.step-container {
+    // 5. Ensure each step is treated as a flex item and takes 20% width.
+    flex-basis: 20%;
+    flex-shrink: 0;
+    flex-grow: 1;
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+// Ensure the helper element for the line connector is positioned correctly.
+.wizard-steps-container > .absolute {
+    position: absolute;
+    top: 15px; // Adjust to center vertically
+    z-index: 5; 
+}
+
+
+.reading-row-table {
+    
+    // Target the table data cells that contain the form fields
+    .reading-field-cell {
+        
+        // Ensure the container is sized to force compactness
+        mat-form-field {
+            margin: 0 !important;
+            padding: 0 !important;
+            
+            // Critical: Override the default massive vertical padding of the Material field wrapper
+            .mat-mdc-text-field-wrapper {
+                padding-top: 0 !important;
+                padding-bottom: 0 !important;
+            }
+            
+            // Ensure the content area itself is compact
+            .mat-mdc-form-field-flex {
+                align-items: center;
+                min-height: 48px; /* Standard input height */
+            }
+            
+            // Crucially manage the space for the error message
+            .mat-mdc-form-field-subscript-wrapper {
+                height: 18px; /* Fixed height for error messages */
+                line-height: 18px;
+                margin-top: -5px; /* Pull the error message up slightly */
+            }
+        }
+    }
+}
+
+
+/* --- STYLES FOR ANOMALY TABLE (STEP 3) --- */
+
+/* --- STYLES FOR ANOMALY TABLE (STEP 3) --- */
+
+.anomaly-table-container {
+    // Ensures the table is centered within this large border block
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    
+    overflow: hidden; 
+    padding: 0; 
+    
+    // Ensure the header text above the table takes full width
+    p {
+        width: 100%;
+        padding: 1rem;
+    }
+}
+
+table.anomaly-table {
+    /* CRITICAL CHANGE: Set table width to 80% */
+    width: 80%; 
+    
+    border-collapse: separate; 
+    border-spacing: 0; 
+    
+    // Set column widths here (5% + 25% + 15% + 45% + 10% = 100% of the 80% table width)
+    
+    thead {
+        .bg-red-100 {
+            background-color: #fee2e2;
+            color: #b91c1c; 
+        }
+        
+        th {
+            font-weight: 600;
+            padding: 0.75rem 1rem;
+            border: 1px solid #fca5a5; 
+        }
+        th:first-child { border-left: none; }
+        th:last-child { border-right: none; }
+    }
+
+    tbody {
+        tr {
+            transition: background-color 0.15s ease-in-out;
+            
+            &.hover\:bg-red-50:hover {
+                background-color: #fef2f2;
+            }
+            
+            td {
+                padding: 0.75rem 1rem;
+                vertical-align: middle;
+                border: 1px solid #fecaca; 
+                border-top: none; 
+            }
+
+            td:first-child { border-left: none; }
+            td:last-child { border-right: none; }
+        }
+        
+        tr:last-child td {
+            border-bottom: none;
+        }
+    }
+    
+    border: 1px solid #fecaca; 
+    border-radius: 0.5rem;
+    
+}
+
+
+.summary-container {
+  display: flex;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.summary-card {
+  background-color: #f0f7ff;
+  border: 1px solid #cce3ff;
+  border-radius: 8px;
+  padding: 8px 16px; /* Slightly reduced padding for horizontal layout */
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  
+  /* NEW: Use flexbox to align label and value side-by-side */
+  display: flex; 
+  align-items: baseline; /* Aligns text by the bottom edge */
+  gap: 12px;             /* Space between label and value */
+}
+
+.summary-label {
+  /* CHANGE: Removed display: block */
+  font-size: 11px;
+  font-weight: 600;
+  color: #0056b3;
+  text-transform: uppercase;
+  white-space: nowrap;   /* Prevents the label from wrapping */
+}
+
+.summary-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: #002d5c;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.summary-unit {
+  font-size: 12px;
+  font-weight: 400;
+  color: #6688aa;
+}
+
+
+/* Highlight for Minimum Value */
+.is-min {
+  background-color: #fff1f1 !important;
+  color: #d32f2f !important;
+  font-weight: bold;
+}

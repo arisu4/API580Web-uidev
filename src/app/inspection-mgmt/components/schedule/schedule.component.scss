@@ -1,0 +1,340 @@
+.inspection-container {
+  background-color: white;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.search-container {
+	display: flex;
+	  gap: 16px;
+	  align-items: flex-end; 
+	  margin-bottom: 16px;
+	  width: 100%;
+
+	  .search-input {
+	    flex: 1;
+	    max-width: 400px;
+	    // Fixes the vertical alignment of mat-form-field to match buttons
+	    margin-bottom: -1.25em; 
+
+	    .search-icon-clickable {
+	      cursor: pointer;
+	      color: #1976d2;
+	      transition: color 0.2s ease;
+	      
+	      &:hover {
+	        color: #1565c0;
+	      }
+	    }
+	  }
+
+	  .header-right-group {
+	    display: flex;
+	    align-items: center; // Vertical center cost and buttons
+	    gap: 24px;
+	    margin-left: auto; 
+	    flex-shrink: 0;
+	  }
+
+	  .cost-summary-chip {
+	    display: flex;
+	    flex-direction: column;
+	    align-items: flex-end; 
+	    padding: 6px 16px;
+	    background: linear-gradient(135deg, #ffffff 0%, #f1f8e9 100%);
+	    border-right: 4px solid #2e7d32; 
+	    border-radius: 4px;
+	    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+	    white-space: nowrap; 
+	    min-width: fit-content;
+	  }
+
+	  .cost-label {
+	    font-size: 10px;
+	    letter-spacing: 1px;
+	    color: #666;
+	    font-weight: 700;
+	    text-transform: uppercase;
+	    white-space: nowrap;
+	  }
+
+	  .cost-value {
+	    font-size: 1.4rem;
+	    color: #1b5e20;
+	    font-weight: 800;
+	    font-family: 'Roboto Mono', monospace;
+	    line-height: 1.2;
+	  }
+
+	  .action-buttons {
+	    display: flex;
+	    gap: 8px;
+	    flex-shrink: 0;
+	  }
+	  
+  .edit-icon-btn {
+    transition: all 0.2s ease;
+    
+    &:hover:not(:disabled) {
+      background-color: rgba(25, 118, 210, 0.08);
+      transform: scale(1.1);
+    }
+    
+    .mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+  
+  .save-icon-btn {
+    transition: all 0.2s ease;
+    
+    &:hover:not(:disabled) {
+      background-color: rgba(25, 118, 210, 0.08);
+      transform: scale(1.1);
+    }
+    
+    .mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+  
+  .add-icon-btn {
+    color: #4caf50;
+    transition: all 0.2s ease;
+    
+    &:hover {
+      color: #388e3c;
+      background-color: rgba(76, 175, 80, 0.08);
+      transform: scale(1.1);
+    }
+    
+    .mat-icon {
+      font-size: 24px;
+      width: 24px;
+      height: 24px;
+    }
+  }
+}
+
+.table-container {
+  .data-table {
+    width: 100%;
+    
+    .mat-mdc-header-cell {
+      font-weight: 600;
+      // color: rgba(0, 0, 0, 1);
+      // color: #424242;
+      // background-color: lightcyan;
+      // background-color: #ef8a90;
+      background-color: rgb(70 0 0);
+      color: #fff;
+    }
+    
+    .mat-mdc-cell {
+      border-bottom: 1px solid #e0e0e0;
+    }
+    
+    .mat-mdc-row:hover {
+      background-color: #f9f9f9;
+    }
+    
+    .selected-row {
+      background-color: #e3f2fd !important;
+      border-left: 4px solid #1976d2;
+      
+      &:hover {
+        background-color: #bbdefb !important;
+      }
+    }
+  }
+}
+
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  
+  &.status-scheduled {
+    background-color: #e3f2fd;
+    color: #1976d2;
+  }
+  
+  &.status-progress {
+    background-color: #fff3e0;
+    color: #f57c00;
+  }
+  
+  &.status-completed {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+  }
+}
+
+.priority-badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  
+  &.priority-low {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+  }
+  
+  &.priority-medium {
+    background-color: #fff3e0;
+    color: #f57c00;
+  }
+  
+  &.priority-high {
+    background-color: #ffebee;
+    color: #d32f2f;
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  
+  mat-spinner {
+    margin-bottom: 16px;
+  }
+  
+  p {
+    color: #666;
+    font-size: 16px;
+    margin: 0;
+  }
+}
+
+.no-data {
+  text-align: center;
+  padding: 48px 24px;
+  color: #666;
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  p {
+    margin: 0 0 24px 0;
+    font-size: 16px;
+    line-height: 1.5;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  
+  .create-first-button {
+    margin-top: 8px;
+    
+    mat-icon {
+      margin-right: 8px;
+      font-size: 20px;
+      width: 20px;
+      height: 20px;
+      opacity: 1;
+    }
+  }
+}
+
+// Action menu styling
+.action-menu-trigger {
+  color: #666;
+  transition: color 0.2s ease;
+  
+  &:hover {
+    color: #1976d2;
+    background-color: rgba(25, 118, 210, 0.04);
+  }
+}
+
+// Global menu styling
+:host ::ng-deep {
+  .mat-mdc-menu-panel {
+    min-width: 160px;
+    
+    .mat-mdc-menu-item {
+      min-height: 40px;
+      line-height: 40px;
+      
+      .mat-icon {
+        margin-right: 12px;
+        color: #666;
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+      }
+      
+      &:hover {
+        background-color: #f5f5f5;
+        
+        .mat-icon {
+          color: #1976d2;
+        }
+      }
+      
+      &.delete-action {
+        &:hover {
+          background-color: #ffebee;
+          color: #d32f2f;
+          
+          .mat-icon {
+            color: #d32f2f;
+          }
+        }
+      }
+      
+      &.select-action {
+        &.selected-state {
+          background-color: #e3f2fd;
+          color: #1976d2;
+          
+          .mat-icon {
+            color: #1976d2;
+          }
+          
+          &:hover {
+            background-color: #bbdefb;
+          }
+        }
+        
+        &:not(.selected-state):hover {
+          background-color: #f5f5f5;
+          
+          .mat-icon {
+            color: #1976d2;
+          }
+        }
+      }
+    }
+    
+    .mat-divider {
+      margin: 4px 0;
+      border-top-color: #e0e0e0;
+    }
+  }
+}
+
+
+
+// new code add
+
+.custom-add-icon {
+  color: rgba(89, 0, 0, 1);
+}

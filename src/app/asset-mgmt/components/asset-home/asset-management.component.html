@@ -1,0 +1,82 @@
+<div class="asset-management-container">
+  <!-- Hidden file input for import -->
+  <input #fileInput type="file" accept=".xlsx,.xls" style="display: none" (change)="onFileSelected($event)" />
+  
+  <!-- Show welcome card only when on the base /asset-home route (before redirect) -->
+  <div *ngIf="showWelcomeCard" >
+    <mat-card class="welcome-card">
+      
+      
+      <mat-card-content>
+        <div class="welcome-message">
+          <h2>Welcome to Asset Management</h2>
+          <p>
+            This module provides comprehensive tools to manage your facility's physical assets including:
+            facilities, process units, corrosion loops, equipment, assets, and individual parts.
+          </p>
+          
+          <div class="features-grid">
+            <div class="feature-item" (click)="navigateToFeature('facilities')">
+              <!-- <mat-icon>factory</mat-icon> -->
+              <img src="assets/image/facilisties.png"/>
+              <h3>Facilities</h3>
+              <p>Manage your industrial facilities and their configurations</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('process-units')">
+              <!-- <mat-icon>engineering</mat-icon> -->
+              <img src="assets/image/processunit.png"/>
+              <h3>Process Units</h3>
+              <p>Organize and monitor your process units within each facility</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('corrosion-loops')">
+              <!-- <mat-icon>loop</mat-icon> -->
+              <img src="assets/image/corrosionloops.png"/>
+              <h3>Corrosion Loops</h3>
+              <p>Track corrosion loops and their associated equipment</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('equipment')">
+              <!-- <mat-icon>precision_manufacturing</mat-icon> -->
+              <img src="assets/image/equipment.png"/>
+              <h3>Equipment</h3>
+              <p>Maintain detailed records of individual equipment items</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('assets')">
+              <!-- <mat-icon>local_offer</mat-icon> -->
+              <img src="assets/image/assets.png"/>
+              <h3>Assets</h3>
+              <p>Manage physical assets and their hierarchical relationships</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('parts')">
+              <!-- <mat-icon>category</mat-icon> -->
+              <img src="assets/image/parts.png"/>
+              <h3>Parts</h3>
+              <p>Track individual parts and components within assets</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('import-data')">
+              <!-- <mat-icon>upload_file</mat-icon> -->
+              <img src="assets/image/importdata.png"/>
+              <h3>Import Data</h3>
+              <p>Upload and import asset data from Excel files</p>
+            </div>
+            
+            <div class="feature-item" (click)="navigateToFeature('export-data')">
+              <!-- <mat-icon>download</mat-icon> -->
+              <img src="assets/image/exportdata.png"/>
+              <h3>Export Data</h3>
+              <p>Download and export asset data to Excel templates</p>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Router outlet for child components -->
+  <router-outlet></router-outlet>
+</div>

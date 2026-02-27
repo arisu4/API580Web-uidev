@@ -1,0 +1,45 @@
+/* excel-uploader.component.scss */
+
+/* Styles for the button itself */
+.add-icon-btn {
+  /* Ensures the button size is consistent */
+  width: 40px; 
+  height: 40px; 
+  padding: 0; 
+  /* Sets the size of the Material icon inside */
+  ::ng-deep .mat-icon { 
+    font-size: 24px;
+    height: 24px;
+    width: 24px;
+    line-height: 24px;
+  }
+}
+
+/* When the spinner is visible (isLoading = true) */
+.mat-icon-button {
+  /* Ensure the spinner is perfectly centered where the icon usually sits */
+  & .mat-spinner {
+    position: absolute; /* Allows precise positioning */
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%); /* Centers the spinner */
+  }
+  
+  /* When the button is disabled and loading, we prevent the default 'disabled' styling 
+     from hiding the spinner if it's set to low opacity */
+  &[disabled] {
+    /* Optional: You may want to adjust opacity for feedback, or rely on the [disabled] input */
+  }
+}
+
+/* Style for the snackbar (optional, but good practice to show how errors look) */
+:host ::ng-deep {
+  .error-snackbar {
+    background: #d32f2f; /* Material Red 700 */
+    color: white;
+  }
+  .info-snackbar {
+    background: #1976d2; /* Material Blue 700 */
+    color: white;
+  }
+}

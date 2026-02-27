@@ -1,0 +1,224 @@
+/* Global Styles */
+html, body { 
+  height: 100%; 
+  margin: 0; 
+  font-family: Roboto, "Helvetica Neue", sans-serif; 
+}
+
+/* Import notification styles */
+@import './app/shared/styles/notifications.scss';
+
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 280px;
+  background-color: #1976d2;
+  color: white;
+  transition: width 0.3s ease;
+  overflow-y: auto;
+}
+
+.sidebar.collapsed {
+  width: 60px;
+}
+
+.main-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.header {
+  height: 64px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.content-area {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+  background-color: #f5f5f5;
+}
+
+.breadcrumb {
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #666;
+}
+
+.search-container {
+  margin-bottom: 24px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.search-input {
+  flex: 1;
+  max-width: 400px;
+}
+
+.data-table {
+  background-color: white;
+  border-radius: 4px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.menu-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+.menu-item.active {
+  background-color: rgba(255, 255, 255, 0.2);
+  border-left-color: #ffc107;
+}
+
+.submenu {
+  padding-left: 32px;
+}
+
+.submenu .menu-item {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+
+.user-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo {
+  padding: 16px;
+  font-size: 18px;
+  font-weight: 500;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.mat-mdc-table {
+  width: 100%;
+}
+
+.mat-mdc-header-cell {
+  font-weight: 600;
+  color: #424242;
+}
+
+.mat-mdc-cell {
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.toggle-btn {
+  margin-right: 16px;
+}
+
+/* Snackbar Styles */
+.success-snackbar {
+  background-color: #4caf50 !important;
+  color: white !important;
+}
+
+.error-snackbar {
+  background-color: #f44336 !important;
+  color: white !important;
+}
+
+.warning-snackbar {
+  background-color: #ff9800 !important;
+  color: white !important;
+}
+
+.info-snackbar {
+  background-color: #2196f3 !important;
+  color: white !important;
+}
+
+/* Dialog Panel Styles */
+.process-unit-details-dialog-panel,
+.process-unit-edit-dialog-panel,
+.facility-details-dialog-panel,
+.facility-edit-dialog-panel,
+.corrosion-loop-details-dialog-panel,
+.corrosion-loop-edit-dialog-panel {
+  .mat-mdc-dialog-container {
+    padding: 0;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+}
+
+
+/* Status for inspection items*/
+.status-badge {
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  
+  &.status-scheduled {
+    background-color: #e3f2fd;
+    color: #1976d2;
+  }
+  
+  &.status-progress {
+    background-color: #fff3e0;
+    color: #f57c00;
+  }
+  
+  &.status-completed {
+    background-color: #e8f5e8;
+    color: #2e7d32;
+  }
+  
+  &.status-rejected { /* NEW STYLE */
+      background-color: #ffebee;
+      color: #c62828; /* Red for Rejected */
+  }
+  
+  &.status-approved { /* RECOMMENDED STYLE */
+      background-color: #e0f7fa; /* Light Cyan/Teal Background */
+      color: #00838f; /* Dark Cyan/Teal Text */
+  }
+}
+
+
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+}
+
+.part-link {
+  color: blue;
+  cursor: pointer;
+  /* Ensure no underline by default */
+  text-decoration: none; 
+}
+
+/* This triggers when the mouse moves over the element */
+.part-link:hover {
+  text-decoration: underline;
+  /* Optional: change color slightly on hover for better UX */
+  color: darkblue; 
+}

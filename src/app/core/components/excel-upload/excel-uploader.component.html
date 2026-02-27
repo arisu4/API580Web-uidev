@@ -1,0 +1,22 @@
+  <button
+    mat-icon-button
+    color="primary"
+    (click)="triggerFileInput()"
+    class="add-icon-btn"
+    [matTooltip]="tooltipText"
+    [disabled]="disabled || isLoading">
+    
+    @if (!isLoading) {
+      <mat-icon>file_upload</mat-icon>
+    } @else {
+      <mat-spinner [diameter]="20" color="primary"></mat-spinner>
+    }
+    
+  </button>
+
+<input
+  type="file"
+  #fileInput
+  (change)="onFileSelected($event)"
+  accept=".xlsx,.xls"
+  style="display: none;">

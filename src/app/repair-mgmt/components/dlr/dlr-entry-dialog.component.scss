@@ -1,0 +1,102 @@
+/**
+ * Stylesheet for DlrEntryDialogComponent
+ * Focuses on custom material overrides and subtle visual enhancements.
+ */
+
+// Target the main dialog panel when the component is rendered
+.mat-mdc-dialog-container {
+  padding: 0; // Remove default padding since we use padding inside the div
+}
+
+// Close button styling
+h2[mat-dialog-title] {
+  position: relative;
+  
+  .close-button {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+    
+    &:hover {
+      color: #d32f2f;
+      background-color: rgba(211, 47, 47, 0.08);
+    }
+  }
+}
+
+// Styling for the overall dialog structure
+.dialog-content-container {
+  // Styles applied to the template's outer <div>
+  padding: 1.5rem;
+  background-color: #ffffff;
+}
+
+// Enhancements for Mat Form Fields
+mat-form-field {
+  width: 100%; // Ensure all fields stretch to fill their grid column
+  
+  // Custom focus ring and border color for a corporate feel
+  .mat-mdc-form-field-appearance-outline {
+    .mat-mdc-form-field-wrapper {
+      padding-bottom: 0; // Remove extra bottom padding
+    }
+
+    .mat-mdc-form-field-flex {
+      border-radius: 6px; // Slightly rounded corners
+      background-color: #f7f9fc; // Very light blue/gray background for input areas
+    }
+
+    // Border color when unfocused
+    .mat-mdc-form-field-subscript-wrapper {
+        padding: 0;
+    }
+  }
+}
+
+// Styling for the date picker input, making it consistent
+.mat-mdc-datepicker-toggle {
+    color: #1e88e5; /* Primary blue for the calendar icon */
+}
+
+// Styling for the action buttons in the footer
+mat-dialog-actions {
+  padding: 0.5rem 0;
+  padding-right: 16px;
+  
+  button {
+    min-width: 120px;
+    font-weight: 600;
+    border-radius: 4px;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    
+    // Primary Button (Save/Update)
+    &[color="primary"] {
+      background-color: #1e88e5;
+      color: white;
+      &:hover {
+        background-color: #1565c0;
+        box-shadow: 0 4px 8px rgba(30, 136, 229, 0.4);
+      }
+    }
+    
+    // Cancel Button
+    &.mat-mdc-button {
+        color: #607d8b; /* Blue-gray text */
+        background-color: #eceff1; /* Light gray background */
+        &:hover {
+            background-color: #cfd8dc;
+        }
+    }
+
+    mat-icon {
+      margin-right: 4px;
+    }
+  }
+}
+
+// Ensure the title bar separator is clean
+.border-b {
+  border-bottom-color: #e0e0e0;
+}

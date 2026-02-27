@@ -1,0 +1,229 @@
+<div class="inspection-container">
+  <mat-card class="risk-ranking-card">
+    <mat-card-content>
+      <!-- Filter Dropdowns -->
+      <div class="filter-row">
+        <mat-form-field appearance="outline" class="filter-dropdown">
+          <mat-label>Facility</mat-label>
+          <mat-select [(ngModel)]="selectedFacility" (selectionChange)="onFacilityChange()">
+            <mat-option [value]="null">All facilities</mat-option>
+            <mat-option *ngFor="let facility of facilityOptions" [value]="facility">
+              {{ facility }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-dropdown">
+          <mat-label>Process Unit</mat-label>
+          <mat-select [(ngModel)]="selectedProcessUnit" (selectionChange)="onProcessUnitChange()"
+            [disabled]="!selectedFacility">
+            <mat-option [value]="null">All process units</mat-option>
+            <mat-option *ngFor="let pu of getFilteredProcessUnits()" [value]="pu">
+              {{ pu }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-dropdown">
+          <mat-label>Circuit/Equipment</mat-label>
+          <mat-select [(ngModel)]="selectedCircuitOrEquipment" (selectionChange)="onCircuitOrEquipmentChange()"
+            [disabled]="!selectedProcessUnit">
+            <mat-option [value]="null">All circuits/equipment</mat-option>
+            <mat-option *ngFor="let coe of getFilteredCircuitOrEquipments()" [value]="coe">
+              {{ coe }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-dropdown">
+          <mat-label>Asset</mat-label>
+          <mat-select [(ngModel)]="selectedAsset" (selectionChange)="onAssetChange()"
+            [disabled]="!selectedCircuitOrEquipment">
+            <mat-option [value]="null">All assets</mat-option>
+            <mat-option *ngFor="let asset of getFilteredAssets()" [value]="asset">
+              {{ asset }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="search-field">
+          <mat-label>Search</mat-label>
+          <input 
+            matInput 
+            [value]="searchTerm()" 
+            (input)="applyFilter($event)"
+            placeholder="Search inspections...">
+          <mat-icon matSuffix>search</mat-icon>
+        </mat-form-field>
+
+        <div class="action-buttons">
+          <!-- <button 
+            mat-icon-button 
+            color="warn" 
+            (click)="clearFilter()" 
+            matTooltip="Clear Filter"
+            class="import-export-btn">
+            <mat-icon>filter_alt_off</mat-icon>
+          </button> -->
+
+           <button 
+            mat-icon-button 
+            (click)="clearFilter()" 
+            matTooltip="Clear Filter"
+            class="import-export-btn">
+            <mat-icon class="custom-add-icon">filter_alt_off</mat-icon>
+          </button>
+
+          <!-- <a 
+            mat-icon-button 
+            color="accent" 
+            routerLink="/risk/parts/ranking"
+            matTooltip="Add New Inspection"
+            class="import-export-btn"> -->
+            <!-- <mat-icon>add</mat-icon> -->
+            <!-- <mat-icon>add_circle</mat-icon>
+          </a> -->
+
+          <a 
+            mat-icon-button 
+            color="accent" 
+            routerLink="/risk/parts/ranking"
+            matTooltip="Add New Inspection"
+            class="import-export-btn">
+            <!-- <mat-icon>add</mat-icon> -->
+            <!-- <mat-icon >add_circle</mat-icon> -->
+            <mat-icon class="custom-add-icon">add_circle</mat-icon>
+          </a>
+
+          <button 
+            mat-icon-button 
+            color="primary" 
+            [disabled]="selection.selected.length === 0" 
+            (click)="onEdit()"
+            [matTooltip]="'Edit Selected (' + selection.selected.length + ')'"
+            class="edit-icon-btn">
+            <mat-icon>edit</mat-icon>
+          </button>
+
+          <button 
+            mat-icon-button 
+            color="primary" 
+            [disabled]="!edited" 
+            (click)="onSaveClick()"
+            matTooltip="Save Changes"
+            class="save-icon-btn">
+            <mat-icon>save</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      @if (loading) {
+        <div class="spinner-container">
+          <mat-spinner></mat-spinner>
+        </div>
+      } @else {
+        <!-- Data Table -->
+        <div class="table-container">
+          <mat-table [dataSource]="dataSource" class="data-table">
+            <!-- Checkbox Column -->
+            <ng-container matColumnDef="select">
+              <mat-header-cell *matHeaderCellDef>
+                <mat-checkbox
+                
+                  (change)="$event ? masterToggle() : null"
+                  [checked]="selection.hasValue() && isAllSelected()"
+                  [indeterminate]="selection.hasValue() && !isAllSelected()">
+                </mat-checkbox>
+              </mat-header-cell>
+              <mat-cell *matCellDef="let row">
+                <mat-checkbox
+               
+                  (click)="$event.stopPropagation()"
+                  (change)="$event ? selection.toggle(row) : null"
+                  [checked]="selection.isSelected(row)">
+                </mat-checkbox>
+              </mat-cell>
+            </ng-container>
+
+            <!-- Part Name Column -->
+            <ng-container matColumnDef="partName">
+              <mat-header-cell *matHeaderCellDef>Part Name</mat-header-cell>
+              <mat-cell *matCellDef="let element">
+                @if(loadingPartId === element.partId) {
+                  <div><mat-spinner diameter="20"></mat-spinner></div>
+                } @else {
+                  <a class="part-link" (click)="viewPartDetails(element.partId)">
+                    {{element.partName}}
+                  </a>
+                }
+              </mat-cell>
+            </ng-container>
+
+            <!-- Inspection Type Column -->
+            <ng-container matColumnDef="inspectionType">
+              <mat-header-cell *matHeaderCellDef>Inspection Type</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.inspectionType }}</mat-cell>
+            </ng-container>
+
+            <!-- Scheduled Date Column -->
+            <ng-container matColumnDef="scheduledDate">
+              <mat-header-cell *matHeaderCellDef>Scheduled Date</mat-header-cell>
+              <mat-cell *matCellDef="let element">{{ element.nextDueDate | date:'EEE MMM d yyyy' }}</mat-cell>
+            </ng-container>
+
+            <!-- Status Column -->
+            <ng-container matColumnDef="status">
+              <mat-header-cell *matHeaderCellDef>Status</mat-header-cell>
+              <mat-cell *matCellDef="let element">
+                <span 
+                  class="status-badge" 
+                  [class.status-scheduled]="element.inspectionStatus === 'Pending'"
+                  [class.status-rejected]="element.inspectionStatus === 'Rejected'"
+                  [class.status-progress]="element.inspectionStatus === 'In Progress'"
+                  [class.status-completed]="element.inspectionStatus === 'Completed'">
+                  {{ element.inspectionStatus }}
+                </span>
+              </mat-cell>
+            </ng-container>
+
+            <!-- Actions Column -->
+            <ng-container matColumnDef="actions">
+              <mat-header-cell *matHeaderCellDef>Actions</mat-header-cell>
+              <mat-cell *matCellDef="let element">
+                <button 
+                  mat-icon-button 
+                  [matMenuTriggerFor]="actionMenu"
+                  [matMenuTriggerData]="{inspection: element}"
+                  class="action-menu-trigger">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+                
+                <mat-menu #actionMenu="matMenu">
+                  <ng-template matMenuContent let-inspection="inspection">
+                    @if (inspection.inspectionStatus === 'Pending') {
+                      <button mat-menu-item (click)="onEdit()">
+                        <mat-icon>edit</mat-icon>
+                        <span>Edit</span>
+                      </button>
+                      <mat-divider></mat-divider>
+                      <button mat-menu-item (click)="onDelete(inspection)" class="delete-action">
+                        <mat-icon>delete</mat-icon>
+                        <span>Delete</span>
+                      </button>
+                    }
+                  </ng-template>
+                </mat-menu>
+              </mat-cell>
+            </ng-container>
+
+            <mat-header-row *matHeaderRowDef="displayedColumns" class="bold-header-row"></mat-header-row>
+            <mat-row *matRowDef="let row; columns: displayedColumns;"></mat-row>
+          </mat-table>
+          
+          <!-- Paginator for handling multiple pages of data -->
+          <mat-paginator [pageSizeOptions]="[10, 20, 50]" showFirstLastButtons></mat-paginator>
+        </div>
+      }
+    </mat-card-content>
+  </mat-card>
+</div>

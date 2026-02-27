@@ -1,0 +1,108 @@
+
+mat-card-header {
+    // FIX: This ensures the title and the button are pushed to opposite ends.
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    // Add margin below the header, as requested in the DLR style
+    margin-bottom: 20px; 
+}
+
+mat-form-field {
+    width: 100%;
+    margin-bottom: 15px;
+}
+
+// --- Mat Table Styling ---
+
+table {
+    width: 100%;
+    /* Ensures the table columns are fixed when filtered */
+    table-layout: fixed; 
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    // Apply box-shadow and border-radius for visual appeal
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+
+    // Direct style for Material header cell 
+    .mat-mdc-header-cell {
+        font-weight: 600;
+        // color: rgba(0, 0, 0, 1);
+        // color: #424242;
+       // background-color: lightcyan;  Retained from DLR example if you want the color strip
+    //    background-color: #ef8a90;
+    background-color: rgb(70 0 0);
+    color: #fff;
+        white-space: nowrap;
+    }
+}
+
+/* Style for the header row */
+th.mat-header-cell {
+    background-color: #f0f0f0;
+    font-weight: 600;
+    color: #333;
+    padding: 12px 8px;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+}
+
+/* Style for the data rows */
+td.mat-cell {
+    padding: 10px 8px;
+    font-size: 0.9rem;
+}
+
+/* Specific CML Column Widths (Adjusted for number fields) */
+.mat-column-cmlTag {
+    flex: 0 0 120px;
+}
+.mat-column-partId {
+    flex: 0 0 80px;
+}
+.mat-column-nominalThickness,
+.mat-column-minimumRequiredThickness {
+    flex: 0 0 120px;
+    text-align: right; /* Align numbers to the right */
+    padding-right: 16px;
+}
+.mat-column-operations {
+    flex: 0 0 100px;
+}
+
+
+// --- Alerting Styles (for Minimum Required Thickness) ---
+
+/* Style for thickness when it is below/equal to minimum required (CRITICAL) */
+.alert-danger {
+    color: #c0392b; /* A deep red color */
+    font-weight: bold;
+    background-color: #f9ebea; /* Light red background for emphasis */
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+
+/* Style for the operations column buttons */
+button.mat-icon-button {
+    margin-right: 4px;
+}
+
+// Spinner Container
+.spinner-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px; 
+    width: 100%;
+}
+
+
+// new add here 
+
+.add-btn {
+  background-color: #F00 !important;
+  color: #fff !important;
+}

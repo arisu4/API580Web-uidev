@@ -1,0 +1,120 @@
+<div class="process-unit-create-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>Create New {{ getDisplayName('unitName', 'Process Unit') }}</h2>
+    <button 
+      mat-icon-button 
+      (click)="onCancel()"
+      class="close-button"
+      [disabled]="isSubmitting"
+      matTooltip="Close">
+      <mat-icon>close</mat-icon>
+    </button>
+  </div>
+  
+  <div mat-dialog-content class="dialog-content">
+    <div class="create-info-display">
+      <mat-icon class="info-icon">precision_manufacturing</mat-icon>
+      <span class="info-text">Fill in the details to create a new {{ getDisplayName('unitName', 'process unit').toLowerCase() }}</span>
+    </div>
+    
+    <form [formGroup]="createForm" class="process-unit-form">
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('unitName', 'Unit Name') }} *</mat-label>
+          <input 
+            matInput 
+            formControlName="unitName" 
+            [placeholder]="'Enter ' + getDisplayName('unitName', 'unit name').toLowerCase()"
+            [disabled]="isSubmitting">
+          <mat-error *ngIf="createForm.get('unitName')?.hasError('required')">
+            {{ getDisplayName('unitName', 'Unit name') }} is required
+          </mat-error>
+          <mat-error *ngIf="createForm.get('unitName')?.hasError('minlength')">
+            {{ getDisplayName('unitName', 'Unit name') }} must be at least 2 characters
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('description', 'Description') }}</mat-label>
+          <textarea 
+            matInput 
+            formControlName="description" 
+            [placeholder]="'Enter ' + getDisplayName('description', 'description').toLowerCase()"
+            rows="2"
+            [disabled]="isSubmitting">
+          </textarea>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('areaName', 'Area Name') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="areaName" 
+            [placeholder]="'Enter ' + getDisplayName('areaName', 'area name').toLowerCase()"
+            [disabled]="isSubmitting">
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ getDisplayName('facilityName', 'Facility') }} *</mat-label>
+          <mat-select formControlName="facilityId" [disabled]="isSubmitting">
+            <mat-option value="">Select a {{ getDisplayName('facilityName', 'facility').toLowerCase() }}</mat-option>
+            <mat-option *ngFor="let facility of facilities" [value]="facility.facilityId">
+              {{ facility.facilityName }}
+            </mat-option>
+          </mat-select>
+          <mat-hint *ngIf="selectedFacility">Pre-selected from current {{ getDisplayName('facilityName', 'facility').toLowerCase() }} selection</mat-hint>
+          <mat-error *ngIf="createForm.get('facilityId')?.hasError('required')">
+            {{ getDisplayName('facilityName', 'Facility') }} selection is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="form-row">
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>{{ getDisplayName('operatingConditionPressure', 'Operating Pressure') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="operatingConditionPressure" 
+            placeholder="e.g., 150 psi"
+            [disabled]="isSubmitting">
+          <mat-hint>Include units (psi, bar, etc.)</mat-hint>
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline" class="half-width">
+          <mat-label>{{ getDisplayName('operatingConditionTemperature', 'Operating Temperature') }}</mat-label>
+          <input 
+            matInput 
+            formControlName="operatingConditionTemperature" 
+            placeholder="e.g., 300°F"
+            [disabled]="isSubmitting">
+          <mat-hint>Include units (°F, °C, K)</mat-hint>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  
+  <div mat-dialog-actions class="dialog-actions">
+    <button 
+      mat-button 
+      (click)="onCancel()"
+      class="cancel-button"
+      [disabled]="isSubmitting">
+      Cancel
+    </button>
+    <button 
+      mat-raised-button 
+      color="primary"
+      (click)="onSubmit()"
+      class="submit-button"
+      [disabled]="createForm.invalid || isSubmitting">
+      <mat-spinner diameter="20" *ngIf="isSubmitting" class="button-spinner"></mat-spinner>
+      {{ isSubmitting ? 'Creating...' : 'Create ' + getDisplayName('unitName', 'Process Unit') }}
+    </button>
+  </div>
+</div>

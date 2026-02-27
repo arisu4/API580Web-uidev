@@ -1,0 +1,149 @@
+<div class="user-container">
+  <!-- Search Section -->
+  <div class="search-container">
+    <div class="search-input-wrapper">
+      <mat-form-field appearance="outline" class="search-input">
+        <mat-label>Search users...</mat-label>
+        <input 
+          matInput 
+          [(ngModel)]="searchTerm" 
+          placeholder="Enter username, name, email, or phone"
+          (keyup.enter)="onSearch()"
+          (input)="onSearch()">
+        <mat-icon 
+          matSuffix 
+          class="search-icon-clickable" 
+          (click)="onSearch()"
+          matTooltip="Search">
+          search
+        </mat-icon>
+      </mat-form-field>
+    </div>
+    
+    <div class="action-buttons">
+      <button 
+        mat-icon-button 
+        (click)="loadUsers()"
+        class="refresh-icon-btn"
+        matTooltip="Refresh data">
+        <mat-icon>refresh</mat-icon>
+      </button>
+      <button 
+        *ngIf="canCreate()"
+        mat-icon-button 
+        (click)="openCreateDialog()"
+        class="add-icon-btn"
+        matTooltip="Create new user">
+        <!-- <mat-icon>add</mat-icon> -->
+         <mat-icon>add_circle</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <mat-spinner></mat-spinner>
+    <p>Loading users...</p>
+  </div>
+
+  <!-- Data Table -->
+  <div class="table-container" *ngIf="!loading">
+    <table mat-table [dataSource]="filteredData" class="data-table">
+      
+      <!-- Dynamic Columns -->
+      <ng-container *ngFor="let column of columnDefinitions" [matColumnDef]="column.key">
+        <th mat-header-cell *matHeaderCellDef>{{ column.label }}</th>
+        <td mat-cell *matCellDef="let element">
+          <!-- Actions Column -->
+          <ng-container *ngIf="column.type === 'actions'">
+            <button 
+              mat-icon-button 
+              [matMenuTriggerFor]="actionMenu"
+              [matMenuTriggerData]="{user: element}"
+              class="action-menu-trigger">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            
+            <mat-menu #actionMenu="matMenu">
+              <ng-template matMenuContent let-user="user">
+                <button mat-menu-item 
+                        (click)="onSelect(user)" 
+                        class="select-action"
+                        [class.selected-state]="isSelected(user)">
+                  <mat-icon>{{ isSelected(user) ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+                  <span>{{ isSelected(user) ? 'Deselect' : 'Select' }}</span>
+                </button>
+                <mat-divider></mat-divider>
+                <button mat-menu-item (click)="onView(user)">
+                  <mat-icon>visibility</mat-icon>
+                  <span>View Details</span>
+                </button>
+                <button *ngIf="canUpdate()" mat-menu-item (click)="onEdit(user)">
+                  <mat-icon>edit</mat-icon>
+                  <span>Edit</span>
+                </button>
+                <mat-divider *ngIf="canUpdate() || canDelete()"></mat-divider>
+                <button *ngIf="canDelete()" mat-menu-item (click)="onDelete(user)" class="delete-action">
+                  <mat-icon>delete</mat-icon>
+                  <span>Delete</span>
+                </button>
+              </ng-template>
+            </mat-menu>
+          </ng-container>
+          
+          <!-- Status Column with Badge -->
+          <ng-container *ngIf="column.key === 'status'">
+            <span 
+              class="status-badge" 
+              [class.status-active]="element.status === 'ACTIVE'"
+              [class.status-inactive]="element.status !== 'ACTIVE'">
+              {{ element.status || 'N/A' }}
+            </span>
+          </ng-container>
+          
+          <!-- Date Column -->
+          <ng-container *ngIf="column.type === 'date'">
+            <span [title]="element.lastLoggedIn">
+              {{ element.lastLoggedIn ? (element.lastLoggedIn | date:'short') : 'Never' }}
+            </span>
+          </ng-container>
+          
+          <!-- Regular Data Columns -->
+          <ng-container *ngIf="column.type !== 'actions' && column.key !== 'status' && column.type !== 'date'">
+            <span [title]="getColumnValue(element, column.key)">
+              {{ getColumnValue(element, column.key) || 'N/A' }}
+            </span>
+          </ng-container>
+        </td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row 
+          *matRowDef="let row; columns: displayedColumns;" 
+          [class.selected-row]="isSelected(row)"></tr>
+    </table>
+
+    <!-- No data message -->
+    <div *ngIf="filteredData.length === 0" class="no-data">
+      <mat-icon>{{ getNoDataIcon() }}</mat-icon>
+      <p>{{ getNoDataMessage() }}</p>
+      <!-- <button 
+        *ngIf="dataSource.length === 0 && !searchTerm && canCreate()" 
+        mat-raised-button 
+        color="primary" 
+        (click)="openCreateDialog()"
+        class="create-first-button">
+        <mat-icon>add</mat-icon>
+        Create Your First User
+      </button> -->
+      <button 
+      *ngIf="dataSource.length === 0 && !searchTerm && canCreate()" 
+      mat-raised-button 
+      (click)="openCreateDialog()"
+      class="create-first-button">
+      <mat-icon>add</mat-icon>
+      Create Your First User
+    </button>
+    </div>
+  </div>
+</div>

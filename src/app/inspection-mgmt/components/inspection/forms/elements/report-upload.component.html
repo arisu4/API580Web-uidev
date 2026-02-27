@@ -1,0 +1,49 @@
+<div class="p-3 border rounded-lg shadow-sm bg-gray-50 flex items-center justify-between gap-4 flex-nowrap">
+    <div class="flex items-center gap-2 text-sm whitespace-nowrap">
+        <p class="text-gray-600 m-0">Upload inspection report (Excel/CSV):</p>
+    </div>
+
+    <div class="flex items-center gap-4 flex-grow justify-end min-w-0">
+        
+        @if (!uploadFile) {
+            <input type="file" 
+                (change)="onNewFileSelected($event)" 
+                accept=".xlsx, .xls, .csv"
+                class="text-sm file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700 cursor-pointer">
+        } 
+        @else {
+            <div>
+                <mat-icon color="primary" class="scale-75">attach_file</mat-icon>
+                <span class="text-sm font-medium truncate max-w-[250px]">
+                    {{ uploadFile.name }} 
+                </span>
+                <span class="text-xs text-gray-400">
+                    ({{ (uploadFile.size / 1024 / 1024) | number:'1.2-2' }} MB)
+                </span>
+                
+                &nbsp; &nbsp;
+                
+                <span>
+                	<button 
+			            mat-flat-button 
+			            color="primary" 
+			            type="button" 
+			            class="flex-shrink-0 min-w-[160px]"
+			            (click)="triggerDataParsing()" 
+			            [disabled]="!uploadFile || isViewMode || loading">
+			            
+			            <div class="flex items-center justify-center gap-2">
+			                @if (loading) {
+			                    <mat-spinner diameter="20" strokeWidth="3" color="accent"></mat-spinner>
+			                    <span>Parsing...</span>
+			                } @else {
+			                    <mat-icon>cloud_upload</mat-icon>
+			                    <span>Upload & Parse</span>
+			                }
+			            </div>
+			        </button>
+                </span>
+            </div>
+        }
+	</div>
+</div>

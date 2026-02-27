@@ -1,0 +1,12 @@
+{{- if .Values.config.enabled -}}
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ui-angular-rbi.fullname" . }}-config
+  labels:
+    {{- include "ui-angular-rbi.labels" . | nindent 4 }}
+data:
+  {{- with .Values.config.data }}
+  {{- toYaml . | nindent 2 }}
+  {{- end }}
+{{- end }}

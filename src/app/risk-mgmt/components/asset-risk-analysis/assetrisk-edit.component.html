@@ -1,0 +1,30 @@
+<div mat-dialog-title class="dialog-title">
+  <div class="header-container">
+    <h2>Edit Asset Risks</h2>
+    <span class="asset-count">{{ data.count }} asset(s) selected</span>
+  </div>
+</div>
+<div mat-dialog-content class="dialog-content">
+  <form [formGroup]="editForm">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Probability of Failure (PoF)</mat-label>
+      <mat-select formControlName="pof">
+        @for (value of pofValues; track value) {
+          <mat-option [value]="value">{{ value }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Consequence of Failure (CoF)</mat-label>
+      <mat-select formControlName="cof">
+        @for (value of cofValues; track value) {
+          <mat-option [value]="value">{{ value }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </form>
+</div>
+<div mat-dialog-actions class="dialog-actions">
+  <button mat-button (click)="onCancel()">Cancel</button>
+  <button mat-raised-button color="primary" (click)="onApply()" [disabled]="editForm.invalid">Apply</button>
+</div>

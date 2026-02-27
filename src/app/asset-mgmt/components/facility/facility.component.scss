@@ -1,0 +1,356 @@
+.facility-container {
+  background-color: white;
+  border-radius: 8px;
+  padding: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  
+  // Mobile responsive
+  @media (max-width: 768px) {
+    padding: 12px;
+    margin: 8px;
+    border-radius: 4px;
+  }
+}
+
+.search-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  
+  // Mobile responsive
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    margin-bottom: 16px;
+  }
+  
+  .search-input {
+    flex: 1;
+    max-width: 400px;
+    
+    // Mobile responsive
+    @media (max-width: 768px) {
+      max-width: 100%;
+      width: 100%;
+    }
+    
+    .mat-mdc-form-field-wrapper {
+      padding-bottom: 0;
+    }
+    
+    .search-icon-btn {
+      color: #1976d2;
+      transition: color 0.2s ease;
+      
+      &:hover {
+        color: #1565c0;
+        background-color: rgba(25, 118, 210, 0.04);
+      }
+    }
+  }
+  
+  .refresh-container {
+    margin-left: auto;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    
+    // Mobile responsive
+    @media (max-width: 768px) {
+      margin-left: 0;
+      justify-content: center;
+      width: 100%;
+    }
+  }
+  
+  .add-icon-btn,
+  .upload-icon-btn,
+  .import-export-btn,
+  .refresh-icon-btn {
+    width: 40px;
+    height: 40px;
+    transition: all 0.2s ease;
+    
+    &:hover:not(:disabled) {
+      background-color: rgba(25, 118, 210, 0.04);
+    }
+    
+    &:disabled {
+      color: rgba(0, 0, 0, 0.26);
+    }
+  }
+  
+  .add-icon-btn {
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+  
+
+  
+  .upload-icon-btn {
+    &:hover:not(:disabled) {
+      transform: scale(1.1);
+    }
+    
+    .spinner-icon {
+      animation: spin 1s linear infinite;
+    }
+  }
+  
+  .import-export-btn {
+    &:hover:not(:disabled) {
+      transform: scale(1.1);
+    }
+    
+    .spinner-icon {
+      animation: spin 1s linear infinite;
+    }
+  }
+  
+  .refresh-icon-btn {
+    &:hover:not(:disabled) {
+      transform: rotate(180deg);
+    }
+  }
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  
+  p {
+    margin-top: 16px;
+    color: #666;
+    font-size: 14px;
+  }
+}
+
+.no-data {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  color: #666;
+  
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+  
+  p {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+.table-container {
+  overflow-x: auto;
+  
+  @media (max-width: 768px) {
+    margin: 0 -12px;
+    border-radius: 0;
+  }
+  
+  .data-table {
+    width: 100%;
+    
+    .mat-mdc-header-cell {
+      font-weight: 600;
+      color: rgba(255, 255, 255, 1);
+      // color: #424242;
+      // background-color: lightcyan;
+      // background-color: rgba(255, 38, 38, 1);
+      // background-color: #ef8a90;
+      background-color: rgb(70 0 0);
+      white-space: nowrap;
+      text-align: left; /* Left align all headers by default */
+    }
+    
+    .mat-mdc-cell {
+      border-bottom: 1px solid #e0e0e0;
+      text-align: left; /* Left align all cells by default */
+    }
+    
+    /* Target only the last column for center alignment */
+    .mat-mdc-header-cell:last-child,
+    .mat-mdc-cell:last-child {
+      text-align: center;
+    }
+    
+    .mat-mdc-row:hover {
+      background-color: #f9f9f9;
+    }
+	    
+    // Selected row styling
+    .mat-mdc-row.selected-row {
+      background-color: #e8f5e8 !important;
+      border-left: 4px solid #4caf50;
+      
+      .mat-mdc-cell {
+        border-bottom-color: #c8e6c9;
+        font-weight: 500;
+      }
+      
+      &:hover {
+        background-color: #e1f5e1 !important;
+      }
+    }
+    
+    // Action menu button styling
+    .action-menu-trigger {
+      transition: all 0.2s ease;
+      
+      &:hover {
+        background-color: rgba(25, 118, 210, 0.04);
+        transform: scale(1.1);
+      }
+    }
+  }
+}
+
+// Menu item styling
+:host ::ng-deep {
+  .mat-mdc-menu-panel {
+    .select-action {
+      &.mat-mdc-menu-item {
+        .mat-icon {
+          transition: color 0.2s ease;
+        }
+        
+        // Selected state styling
+        &.selected-state {
+          background-color: rgba(76, 175, 80, 0.08);
+          
+          .mat-icon {
+            color: #4caf50;
+          }
+          
+          span {
+            color: #2e7d32;
+            font-weight: 500;
+          }
+        }
+        
+        // Unselected state styling
+        &:not(.selected-state) {
+          .mat-icon {
+            color: #757575;
+          }
+          
+          &:hover {
+            .mat-icon {
+              color: #4caf50;
+            }
+          }
+        }
+      }
+    }
+    
+    // Import/Export menu item styling
+    .import-menu-item,
+    .export-menu-item {
+      &.mat-mdc-menu-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        transition: all 0.2s ease;
+        
+        .mat-icon {
+          color: #757575;
+          transition: color 0.2s ease;
+        }
+        
+        span {
+          font-weight: 500;
+        }
+        
+        &:hover:not([disabled]) {
+          background-color: rgba(25, 118, 210, 0.08);
+          
+          .mat-icon {
+            color: #1976d2;
+          }
+          
+          span {
+            color: #1976d2;
+          }
+        }
+        
+        &[disabled] {
+          opacity: 0.5;
+          cursor: not-allowed;
+          
+          .mat-icon,
+          span {
+            color: rgba(0, 0, 0, 0.26);
+          }
+        }
+      }
+    }
+    
+    .import-menu-item {
+      .mat-icon {
+        &:not([disabled]):hover {
+          color: #4caf50;
+        }
+      }
+      
+      &:hover:not([disabled]) {
+        .mat-icon {
+          color: #4caf50 !important;
+        }
+        
+        span {
+          color: #4caf50 !important;
+        }
+      }
+    }
+    
+    .export-menu-item {
+      .mat-icon {
+        &:not([disabled]):hover {
+          color: #ff9800;
+        }
+      }
+      
+      &:hover:not([disabled]) {
+        .mat-icon {
+          color: #ff9800 !important;
+        }
+        
+        span {
+          color: #ff9800 !important;
+        }
+      }
+    }
+  }
+}
+
+// Keyframe animations
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+
+// new code add here 
+
+.custom-add-icon {
+  color: rgba(89, 0, 0, 1);
+}
+
+.custom-icon {
+  width: 30px;
+  height: 30px;
+  fill: rgba(89, 0, 0, 1);
+}
